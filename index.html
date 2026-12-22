@@ -76,16 +76,19 @@
   input.wide { width: 100%; max-width: 520px; }
   .status-line { font-size: 11px; color: var(--muted); margin-top: 8px; }
   .setup-box { max-width: 560px; margin: 40px auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+  .err-text { color: var(--over-text); font-size: 13px; font-weight: 700; margin-top: 6px; }
   @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } .card.span2, .card.span4 { grid-column: span 2; } }
   @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } .card.span2, .card.span4 { grid-column: span 1; } .big { font-size: 28px; } }
 </style>
 </head>
 <body>
 <div id="setupView" class="setup-box hidden">
-  <h2 style="margin-bottom:8px;">初回接続設定</h2>
-  <p class="sub" style="margin-bottom:12px;">GASでデプロイしたウェブアプリURL（/exec で終わるURL）を貼り付けてください。この端末のブラウザ内にのみ保存されます。</p>
+  <h2 style="margin-bottom:8px;">初回接続・ロック解除</h2>
+  <p class="sub" style="margin-bottom:12px;">GASのウェブアプリURLと、スプレッドシートで設定した合言葉を入力してください（この端末にのみ保存されます）。</p>
   <div class="form-row"><input id="setupUrl" class="wide" type="url" placeholder="https://script.google.com/macros/s/.../exec" /></div>
-  <div class="form-row"><button class="primary" onclick="saveGasUrl()">接続して開始</button></div>
+  <div class="form-row"><input id="setupPw" class="wide" type="password" placeholder="合言葉（パスワード）" /></div>
+  <div class="form-row"><button class="primary" onclick="saveGasAuth()">接続して開始</button></div>
+  <div id="setupErr" class="err-text"></div>
 </div>
 
 <div id="appView" class="wrap hidden">
@@ -209,10 +212,10 @@
       </div>
       <div class="form-row" style="margin-top:16px;">
         <button onclick="copyShareUrl()">家族・タブレット用の自動設定リンクをコピー</button>
-        <button onclick="resetGasUrl()">接続URLを変更</button>
+        <button onclick="resetGasAuth()">接続URL・合言葉を変更</button>
         <span class="sub" id="shareMsg"></span>
       </div>
-      <div class="sub" style="margin-top:8px;">※奥さんのiPhoneやリビングタブレットには上の「自動設定リンク」を1回送って開いてもらうと、URL手入力なしでそのまま接続されます。</div>
+      <div class="sub" style="margin-top:8px;">※この自動設定リンクには合言葉も含まれるので、夫婦以外には送らないでください。</div>
     </div>
   </section>
 
@@ -221,7 +224,9 @@
 
 <script>
   var GAS_URL = '';
+  var GAS_PW = '';
   var DATA = null;
+  var TIMERS_STARTED = false;
 
   (function initAppleIcon() {
     try {
@@ -243,26 +248,44 @@
     if (localStorage.getItem('darkMode') === '1') { document.body.classList.add('dark'); }
     var params = new URLSearchParams(window.location.search);
     var urlParam = params.get('api');
+    var pwParam = params.get('pw');
     if (urlParam && urlParam.indexOf('https://script.google.com/') === 0) {
       localStorage.setItem('gasUrl', urlParam);
+      if (pwParam !== null) { localStorage.setItem('gasPw', pwParam); }
       window.history.replaceState({}, '', window.location.pathname);
     }
     GAS_URL = localStorage.getItem('gasUrl') || '';
+    GAS_PW = localStorage.getItem('gasPw') || '';
   } catch (e) {}
 
-  function saveGasUrl() {
+  function showSetup(errMsg) {
+    document.getElementById('appView').classList.add('hidden');
+    document.getElementById('setupView').classList.remove('hidden');
+    document.getElementById('setupUrl').value = GAS_URL;
+    document.getElementById('setupPw').value = GAS_PW;
+    document.getElementById('setupErr').textContent = errMsg || '';
+  }
+  function saveGasAuth() {
     var v = document.getElementById('setupUrl').value.trim();
-    if (v.indexOf('https://script.google.com/') !== 0) { alert('正しいGASのURLを貼ってください'); return; }
+    var p = document.getElementById('setupPw').value.trim();
+    if (v.indexOf('https://script.google.com/') !== 0) {
+      document.getElementById('setupErr').textContent = '正しいGASのURLを貼ってください';
+      return;
+    }
     localStorage.setItem('gasUrl', v);
+    localStorage.setItem('gasPw', p);
     GAS_URL = v;
+    GAS_PW = p;
+    document.getElementById('setupErr').textContent = '';
     startApp();
   }
-  function resetGasUrl() {
-    localStorage.removeItem('gasUrl');
-    location.reload();
+  function resetGasAuth() {
+    localStorage.removeItem('gasPw');
+    GAS_PW = '';
+    showSetup('');
   }
   function copyShareUrl() {
-    var share = window.location.origin + window.location.pathname + '?api=' + encodeURIComponent(GAS_URL);
+    var share = window.location.origin + window.location.pathname + '?api=' + encodeURIComponent(GAS_URL) + '&pw=' + encodeURIComponent(GAS_PW);
     if (navigator.clipboard) {
       navigator.clipboard.writeText(share).then(function() {
         document.getElementById('shareMsg').textContent = 'コピーしました！そのままLINE等で送れます';
@@ -393,11 +416,15 @@
     }).join('');
   }
   function postApi(body, cb) {
+    body.pw = GAS_PW;
     fetch(GAS_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(body)
-    }).then(function(r) { return r.json(); }).then(cb).catch(function(err) {
+    }).then(function(r) { return r.json(); }).then(function(res) {
+      if (res && res.error === 'UNAUTHORIZED') { showSetup('合言葉が違います。確認して再入力してください。'); return; }
+      cb(res);
+    }).catch(function(err) {
       document.getElementById('statusLine').textContent = '送信エラー: ' + err.message;
     });
   }
@@ -423,8 +450,12 @@
   function loadData(forceSync) {
     if (!GAS_URL) return;
     document.getElementById('statusLine').textContent = forceSync ? 'ぴよログから最新取得中...' : '更新中...';
-    var url = GAS_URL + '?api=1' + (forceSync ? '&sync=1' : '') + '&t=' + Date.now();
+    var url = GAS_URL + '?api=1&pw=' + encodeURIComponent(GAS_PW) + (forceSync ? '&sync=1' : '') + '&t=' + Date.now();
     fetch(url).then(function(r) { return r.json(); }).then(function(res) {
+      if (res && res.error === 'UNAUTHORIZED') {
+        showSetup('合言葉が必要です（または合言葉が違います）。');
+        return;
+      }
       DATA = res;
       renderAll();
     }).catch(function(err) {
@@ -456,16 +487,19 @@
   function startApp() {
     document.getElementById('setupView').classList.add('hidden');
     document.getElementById('appView').classList.remove('hidden');
-    tickClock();
-    setInterval(tickClock, 1000);
-    setInterval(renderAll, 30000);
-    setInterval(function() { loadData(false); }, 5 * 60 * 1000);
-    setInterval(loadWeather, 30 * 60 * 1000);
+    if (!TIMERS_STARTED) {
+      TIMERS_STARTED = true;
+      tickClock();
+      setInterval(tickClock, 1000);
+      setInterval(renderAll, 30000);
+      setInterval(function() { loadData(false); }, 5 * 60 * 1000);
+      setInterval(loadWeather, 30 * 60 * 1000);
+      loadWeather();
+    }
     loadData(false);
-    loadWeather();
   }
   if (GAS_URL) { startApp(); }
-  else { document.getElementById('setupView').classList.remove('hidden'); }
+  else { showSetup(''); }
 </script>
 </body>
 </html>
