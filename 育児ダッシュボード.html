@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="育児ログ" />
+<meta name="theme-color" id="themeColorMeta" content="#f4f2ee" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" id="appleIcon" href="icon.svg" />
+<title>育児ダッシュボード</title>
+<style>
+  :root {
+    --bg: #f4f2ee; --card: #ffffff; --text: #161a1d; --muted: #586069; --border: #e2ddd3;
+    --accent: #3b66f5; --warn-bg: #fff1d6; --warn-text: #a15200; --over-bg: #ffe2e2; --over-text: #c21818;
+    --feed-bg: #fff1e8; --diaper-bg: #e5f5ef; --env-bg: #e9f2fc; --sleep-bg: #eef2e8; --poop-bg: #f7f1e3;
+  }
+  body.dark {
+    --bg: #111315; --card: #1a1e23; --text: #f3f5f8; --muted: #9aa4b2; --border: #2a313a;
+    --warn-bg: #3b2d12; --warn-text: #fbbf24; --over-bg: #421a1e; --over-text: #f87171;
+    --feed-bg: #291f1b; --diaper-bg: #172823; --env-bg: #162330; --sleep-bg: #1f251c; --poop-bg: #262218;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--text); min-height: 100%; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; padding: 8px 10px 18px; line-height: 1.3; }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+  .h-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .clock { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .badge { font-size: 13px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); }
+  .sync-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .spinner { width: 13px; height: 13px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .controls { display: flex; gap: 6px; align-items: center; }
+  button { border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 6px 11px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button.sm { padding: 4px 8px; font-size: 12px; border-radius: 8px; }
+  button.danger { color: var(--over-text); }
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px; display: flex; flex-direction: column; justify-content: space-between; }
+  .card.feed { background: var(--feed-bg); }
+  .card.diaper { background: var(--diaper-bg); }
+  .card.env { background: var(--env-bg); }
+  .card.sleep { background: var(--sleep-bg); }
+  .card.poop { background: var(--poop-bg); }
+  .c6 { grid-column: span 6; }
+  .c7 { grid-column: span 7; }
+  .c5 { grid-column: span 5; }
+  .c12 { grid-column: span 12; }
+  .label { font-size: 14px; font-weight: 800; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .hero-num { font-size: 46px; font-weight: 900; line-height: 1.05; margin: 4px 0 4px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .hero-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .meta-line { font-size: 14px; font-weight: 600; color: var(--text); margin-top: 2px; }
+  .sub { font-size: 12px; color: var(--muted); }
+  .pill { display: inline-block; padding: 4px 10px; border-radius: 8px; font-size: 14px; font-weight: 800; }
+  .pill.ok { background: rgba(16,185,129,0.16); color: #047857; }
+  body.dark .pill.ok { color: #34d399; }
+  .pill.warn { background: var(--warn-bg); color: var(--warn-text); }
+  .pill.over { background: var(--over-bg); color: var(--over-text); }
+  .kpi-row { display: flex; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
+  .kpi-chip { background: rgba(127,127,127,0.1); padding: 4px 9px; border-radius: 8px; font-size: 13px; font-weight: 700; }
+  .env-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0 4px; }
+  .env-box { background: rgba(127,127,127,0.09); border-radius: 10px; padding: 6px 8px; }
+  .env-lbl { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .env-val { font-size: 26px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .right-stack { display: flex; flex-direction: column; gap: 8px; }
+  .right-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: 1; }
+  .w-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 5px; }
+  .w-day { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 6px; border-radius: 9px; background: rgba(127,127,127,0.08); font-size: 12px; }
+  .w-ic { font-size: 20px; }
+  .stat-big { font-size: 28px; font-weight: 900; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .bar-chart { display: flex; align-items: flex-end; gap: 4px; height: 126px; margin-top: 8px; padding-bottom: 18px; }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; position: relative; }
+  .bar { width: 78%; background: var(--accent); border-radius: 4px 4px 0 0; min-height: 3px; }
+  .bar-top { font-size: 10px; font-weight: 700; color: var(--text); text-align: center; line-height: 1.15; margin-bottom: 2px; white-space: nowrap; }
+  .bar-lbl { position: absolute; bottom: -17px; font-size: 10px; color: var(--muted); font-weight: 600; }
+  .stock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 8px; margin-top: 8px; }
+  .stock-item { background: rgba(127,127,127,0.08); border-radius: 10px; padding: 9px 10px; }
+  .growth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+  .form-row { display: flex; gap: 6px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
+  input { border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 5px 8px; border-radius: 8px; font-size: 14px; width: 120px; }
+  input.wide { width: 100%; max-width: 520px; }
+  .hidden { display: none !important; }
+  .setup-box { max-width: 520px; margin: 36px auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+  .err-text { color: var(--over-text); font-size: 13px; font-weight: 700; margin-top: 6px; }
+  .legend { display: flex; gap: 10px; font-size: 11px; color: var(--muted); flex-wrap: wrap; }
+  @media (max-width: 820px) {
+    .c6, .c7, .c5 { grid-column: span 12; }
+    .growth-grid { grid-template-columns: 1fr; }
+    .hero-num { font-size: 38px; }
+  }
+  @media (max-width: 480px) {
+    .right-pair { grid-template-columns: 1fr; }
+    .env-val { font-size: 21px; }
+  }
+</style>
+</head>
+<body>
+<div id="setupView" class="setup-box hidden">
+  <h2 style="margin-bottom:8px;">初回接続・ロック解除</h2>
+  <p class="sub" style="margin-bottom:10px;">GASのウェブアプリURLと、スプレッドシートで設定した合言葉を入力してください。</p>
+  <div class="form-row"><input id="setupUrl" class="wide" type="url" placeholder="https://script.google.com/macros/s/.../exec" /></div>
+  <div class="form-row"><input id="setupPw" class="wide" type="password" placeholder="合言葉（パスワード）" /></div>
+  <div class="form-row"><button class="primary" onclick="saveGasAuth()">接続して開始</button></div>
+  <div id="setupErr" class="err-text"></div>
+</div>
+
+<div id="appView" class="wrap hidden">
+  <header>
+    <div class="h-left">
+      <div class="clock" id="clock">--/--(-) --:--</div>
+      <div class="badge" id="babyDays">生後 -- 日</div>
+      <div class="sync-pill" id="syncPill"><span class="spinner"></span><span>読み込み中</span></div>
+    </div>
+    <div class="controls">
+      <button id="btnSettings" onclick="toggleSettings()">⚙️ 設定</button>
+      <button onclick="toggleDark()">🌙</button>
+      <button class="primary" onclick="loadData(true)">更新</button>
+    </div>
+  </header>
+
+  <main id="mainPage" class="grid">
+    <div class="card feed c6">
+      <div class="label">
+        <span>🍼 ミルク・授乳（前回から）</span>
+        <span id="feedTodayMini" class="sub" style="font-weight:700;">--</span>
+      </div>
+      <div class="hero-row">
+        <div class="hero-num" id="feedElapsed">--</div>
+        <div id="feedNext"></div>
+      </div>
+      <div class="meta-line" id="feedDetail">--</div>
+      <div class="kpi-row">
+        <span class="kpi-chip" id="feedAvgInt">平均間隔 --</span>
+        <span class="kpi-chip" id="feedRecMl">おすすめ量 --</span>
+      </div>
+    </div>
+
+    <div class="card diaper c6">
+      <div class="label">
+        <span>🧷 おむつ替え（前回から）</span>
+        <span class="sub" id="diaperLastKind">--</span>
+      </div>
+      <div class="hero-row">
+        <div class="hero-num" id="diaperElapsed">--</div>
+        <div id="diaperNext"></div>
+      </div>
+      <div class="meta-line" id="diaperDetail">--</div>
+      <div class="kpi-row">
+        <span class="kpi-chip" id="diaperAvgInt">平均間隔 --</span>
+      </div>
+    </div>
+
+    <div class="card env c7">
+      <div class="label">
+        <span>🌡 室温・湿度・柏の外気温（過去12h〜先12h）</span>
+        <span class="sub" id="envMeta">--</span>
+      </div>
+      <div class="env-nums">
+        <div class="env-box">
+          <div class="env-lbl">室温（寝室）</div>
+          <div class="env-val" id="nowRoomTemp">--.-℃</div>
+        </div>
+        <div class="env-box">
+          <div class="env-lbl">室内湿度</div>
+          <div class="env-val" id="nowRoomHum">--%</div>
+        </div>
+        <div class="env-box">
+          <div class="env-lbl">柏 外気温</div>
+          <div class="env-val" id="nowOutTemp">--.-℃</div>
+        </div>
+      </div>
+      <svg id="envChart" viewBox="0 0 420 125" style="width:100%;height:122px;"></svg>
+      <div class="legend">
+        <span><strong style="color:#ef4444;">━</strong> 室温(℃)</span>
+        <span><strong style="color:#3b82f6;">━</strong> 外気温 実績</span>
+        <span><strong style="color:#3b82f6;">┄</strong> 外気温 予測</span>
+        <span><strong style="color:#10b981;">━</strong> 室内湿度(%)</span>
+      </div>
+    </div>
+
+    <div class="right-stack c5">
+      <div class="card" style="padding:9px 11px;">
+        <div class="label"><span>🌤 柏市の天気</span><span class="sub" id="weatherMeta">--</span></div>
+        <div class="w-row" id="weatherRow"></div>
+      </div>
+      <div class="right-pair">
+        <div class="card sleep">
+          <div class="label"><span>😴 今日の睡眠</span></div>
+          <div class="stat-big" id="sumSleep">--</div>
+          <div class="sub" id="avgSleep" style="font-weight:700;">7日平均 --</div>
+        </div>
+        <div class="card poop">
+          <div class="label"><span>💩 今日のおしっこ・うんち</span></div>
+          <div class="stat-big" id="sumDiaper">-- / --</div>
+          <div class="sub" id="avgDiaper" style="font-weight:700;">7日平均 --</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card c12">
+      <div class="label">
+        <span>📊 直近14日間のミルク推移（合計量 / 回数）</span>
+        <span class="sub">棒の上：ml / 回数</span>
+      </div>
+      <div class="bar-chart" id="chartMilk14"></div>
+    </div>
+
+    <div class="card c12">
+      <div class="label">
+        <span>📦 ミルク・おむつ在庫管理</span>
+        <button class="sm" onclick="toggleAddStock()">＋ 品目を追加</button>
+      </div>
+      <div id="addStockBox" class="form-row hidden" style="margin-top:8px;padding:8px;background:rgba(127,127,127,0.08);border-radius:10px;">
+        <input id="newStName" placeholder="品目名(例:おしりふき)" style="width:150px;" />
+        <input id="newStQty" type="number" placeholder="残量" style="width:76px;" />
+        <input id="newStUnit" placeholder="単位(袋等)" style="width:76px;" />
+        <input id="newStUse" type="number" placeholder="1日消費" style="width:82px;" />
+        <button class="primary sm" onclick="addStockItem()">追加</button>
+      </div>
+      <div class="stock-grid" id="stockList"></div>
+    </div>
+
+    <div class="card c12">
+      <div class="label">
+        <span>📈 成長曲線（男の子・母子手帳 3〜97%帯）</span>
+        <div style="display:flex;gap:4px;">
+          <button class="sm" onclick="setGrowthRange(3)">0-3ヶ月</button>
+          <button class="sm" onclick="setGrowthRange(6)">0-6ヶ月</button>
+          <button class="sm" onclick="setGrowthRange(12)">0-12ヶ月</button>
+        </div>
+      </div>
+      <div class="growth-grid">
+        <div>
+          <div class="sub" style="font-weight:700;margin-bottom:4px;" id="weightTitle">体重 (kg)</div>
+          <svg id="svgWeight" viewBox="0 0 360 175" style="width:100%;height:175px;"></svg>
+        </div>
+        <div>
+          <div class="sub" style="font-weight:700;margin-bottom:4px;" id="heightTitle">身長 (cm)</div>
+          <svg id="svgHeight" viewBox="0 0 360 175" style="width:100%;height:175px;"></svg>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section id="settingsPage" class="grid hidden">
+    <div class="card c12">
+      <div class="label"><span>⚙️ 目安時間・基本設定</span></div>
+      <div class="form-row"><label style="width:190px;">生年月日</label><input id="cfgBday" type="date" style="width:160px;" /></div>
+      <div class="form-row"><label style="width:190px;">授乳・ミルク目安（分）</label><input id="cfgFeed" type="number" /></div>
+      <div class="form-row"><label style="width:190px;">おむつ目安（分）</label><input id="cfgDiaper" type="number" /></div>
+      <div class="form-row"><label style="width:190px;">何分前に注意表示するか</label><input id="cfgWarn" type="number" /></div>
+      <div class="form-row">
+        <button class="primary" onclick="saveConfig()">設定を保存</button>
+        <span class="sub" id="cfgMsg"></span>
+      </div>
+      <div class="form-row" style="margin-top:16px;">
+        <button onclick="copyShareUrl()">家族・タブレット用の自動設定リンクをコピー</button>
+        <button onclick="resetGasAuth()">接続URL・合言葉を変更</button>
+        <span class="sub" id="shareMsg"></span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  var GAS_URL = '';
+  var GAS_PW = '';
+  var DATA = null;
+  var WEATHER = null;
+  var TIMERS_STARTED = false;
+  var GROWTH_MONTHS = 3;
+  var WAKE_LOCK = null;
+  var SHOW_SETTINGS = false;
+
+  var BOY_W_P3  = [2.29,3.53,4.41,5.12,5.67,6.10,6.44,6.73,6.96,7.16,7.34,7.51,7.68];
+  var BOY_W_P50 = [2.98,4.49,5.56,6.38,7.00,7.47,7.86,8.18,8.45,8.68,8.90,9.10,9.30];
+  var BOY_W_P97 = [3.78,5.58,6.86,7.80,8.48,9.01,9.45,9.81,10.12,10.39,10.64,10.88,11.12];
+  var BOY_H_P3  = [45.0,50.9,54.5,57.5,59.9,61.9,63.6,65.0,66.3,67.4,68.4,69.4,70.3];
+  var BOY_H_P50 = [49.0,54.5,58.2,61.4,63.9,66.0,67.8,69.3,70.6,71.8,72.9,73.9,75.0];
+  var BOY_H_P97 = [53.0,58.4,62.2,65.6,68.3,70.4,72.3,73.9,75.3,76.6,77.7,78.9,80.0];
+
+  (function initAppleIcon() {
+    try {
+      var c = document.createElement('canvas');
+      c.width = 180; c.height = 180;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#4a6cf7'; ctx.fillRect(0, 0, 180, 180);
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(90, 98, 52, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1f2428';
+      ctx.beginPath(); ctx.arc(72, 88, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(108, 88, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f97316';
+      ctx.beginPath(); ctx.moveTo(90, 96); ctx.lineTo(80, 112); ctx.lineTo(100, 112); ctx.closePath(); ctx.fill();
+      document.getElementById('appleIcon').href = c.toDataURL('image/png');
+    } catch (e) {}
+  })();
+
+  function applyThemeColor() {
+    var isDark = document.body.classList.contains('dark');
+    var meta = document.getElementById('themeColorMeta');
+    if (meta) meta.setAttribute('content', isDark ? '#111315' : '#f4f2ee');
+  }
+
+  function requestWakeLock() {
+    try {
+      if (navigator.wakeLock && navigator.wakeLock.request) {
+        navigator.wakeLock.request('screen').then(function(lock) {
+          WAKE_LOCK = lock;
+        }).catch(function() {});
+      }
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', function() {
+    if (document.visibilityState === 'visible') { requestWakeLock(); }
+  });
+
+  try {
+    if (localStorage.getItem('darkMode') === '1') { document.body.classList.add('dark'); }
+    applyThemeColor();
+    var params = new URLSearchParams(window.location.search);
+    var urlParam = params.get('api');
+    var pwParam = params.get('pw');
+    if (urlParam && urlParam.indexOf('https://script.google.com/') === 0) {
+      localStorage.setItem('gasUrl', urlParam);
+      if (pwParam !== null) { localStorage.setItem('gasPw', pwParam); }
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+    GAS_URL = localStorage.getItem('gasUrl') || '';
+    GAS_PW = localStorage.getItem('gasPw') || '';
+  } catch (e) {}
+
+  function setSyncState(loading, text) {
+    var el = document.getElementById('syncPill');
+    if (!el) return;
+    el.innerHTML = (loading ? '<span class="spinner"></span>' : '') + '<span>' + text + '</span>';
+  }
+  function showSetup(errMsg) {
+    document.getElementById('appView').classList.add('hidden');
+    document.getElementById('setupView').classList.remove('hidden');
+    document.getElementById('setupUrl').value = GAS_URL;
+    document.getElementById('setupPw').value = GAS_PW;
+    document.getElementById('setupErr').textContent = errMsg || '';
+  }
+  function saveGasAuth() {
+    var v = document.getElementById('setupUrl').value.trim();
+    var p = document.getElementById('setupPw').value.trim();
+    if (v.indexOf('https://script.google.com/') !== 0) {
+      document.getElementById('setupErr').textContent = '正しいGASのURLを貼ってください';
+      return;
+    }
+    localStorage.setItem('gasUrl', v);
+    localStorage.setItem('gasPw', p);
+    GAS_URL = v;
+    GAS_PW = p;
+    startApp();
+  }
+  function resetGasAuth() {
+    localStorage.removeItem('gasPw');
+    GAS_PW = '';
+    showSetup('');
+  }
+  function copyShareUrl() {
+    var share = window.location.origin + window.location.pathname + '?api=' + encodeURIComponent(GAS_URL) + '&pw=' + encodeURIComponent(GAS_PW);
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(share).then(function() {
+        document.getElementById('shareMsg').textContent = 'コピーしました！';
+      });
+    } else {
+      prompt('このURLをコピーして送ってください', share);
+    }
+  }
+  function toggleDark() {
+    document.body.classList.toggle('dark');
+    try { localStorage.setItem('darkMode', document.body.classList.contains('dark') ? '1' : '0'); } catch (e) {}
+    applyThemeColor();
+    renderEnvChart();
+    renderGrowthCharts();
+  }
+  function toggleSettings() {
+    SHOW_SETTINGS = !SHOW_SETTINGS;
+    document.getElementById('mainPage').classList.toggle('hidden', SHOW_SETTINGS);
+    document.getElementById('settingsPage').classList.toggle('hidden', !SHOW_SETTINGS);
+    document.getElementById('btnSettings').textContent = SHOW_SETTINGS ? '← 戻る' : '⚙️ 設定';
+  }
+  function toggleAddStock() {
+    document.getElementById('addStockBox').classList.toggle('hidden');
+  }
+  function setGrowthRange(m) {
+    GROWTH_MONTHS = m;
+    renderGrowthCharts();
+  }
+  function fmtDur(min) {
+    if (min == null || isNaN(min)) return '--';
+    var m = Math.max(0, Math.round(min));
+    var h = Math.floor(m / 60);
+    var r = m % 60;
+    return h > 0 ? h + '時間' + String(r).padStart(2, '0') + '分' : r + '分';
+  }
+  function fmtHM(ms) {
+    if (!ms) return '--:--';
+    var d = new Date(ms);
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  function fmtMDHM(ms) {
+    if (!ms) return '--';
+    var d = new Date(ms);
+    return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + fmtHM(ms);
+  }
+  function renderCountdown(targetMs, warnBeforeMin, nowMs) {
+    var diffMin = Math.round((targetMs - nowMs) / 60000);
+    if (diffMin < 0) return '<span class="pill over">目安 ' + fmtHM(targetMs) + '（' + Math.abs(diffMin) + '分超過）</span>';
+    if (diffMin <= warnBeforeMin) return '<span class="pill warn">もうすぐ ' + fmtHM(targetMs) + '（あと' + diffMin + '分）</span>';
+    return '<span class="pill ok">次 ' + fmtHM(targetMs) + '（あと' + fmtDur(diffMin) + '）</span>';
+  }
+
+  function renderAll() {
+    if (!DATA) return;
+    var nowMs = Date.now();
+    var d = DATA;
+    document.getElementById('babyDays').textContent = d.babyDays != null ? '生後 ' + d.babyDays + ' 日' : '生年月日未設定';
+    if (d.babyDays != null && d.babyDays > 90 && GROWTH_MONTHS < 6) { GROWTH_MONTHS = 6; }
+    if (d.babyDays != null && d.babyDays > 180 && GROWTH_MONTHS < 12) { GROWTH_MONTHS = 12; }
+
+    document.getElementById('feedTodayMini').textContent = '今日 ' + d.today.milkMl + 'ml / ' + d.today.feedCount + '回';
+    if (d.latest.feed) {
+      var f = d.latest.feed;
+      document.getElementById('feedElapsed').textContent = fmtDur((nowMs - f.ms) / 60000);
+      var desc = fmtMDHM(f.ms) + ' ';
+      if (f.type === 'BreastFeeding') desc += '母乳（左' + Math.round(f.leftSec / 60) + '分 右' + Math.round(f.rightSec / 60) + '分）';
+      else if (f.type === 'Formula') desc += 'ミルク ' + (f.value || '') + 'ml';
+      else desc += '搾母乳 ' + (f.value || '') + 'ml';
+      document.getElementById('feedDetail').textContent = desc;
+      document.getElementById('feedNext').innerHTML = renderCountdown(f.ms + d.intervals.feedMin * 60000, d.intervals.warnBeforeMin, nowMs);
+      document.getElementById('feedAvgInt').textContent = '平均間隔 ' + (d.latest.feedAvgMin ? fmtDur(d.latest.feedAvgMin) : '--');
+      document.getElementById('feedRecMl').textContent = 'おすすめ量 ' + (d.latest.feedAvgMl ? d.latest.feedAvgMl + 'ml' : '--');
+    }
+
+    if (d.latest.diaper) {
+      var p = d.latest.diaper;
+      document.getElementById('diaperElapsed').textContent = fmtDur((nowMs - p.ms) / 60000);
+      document.getElementById('diaperLastKind').textContent = p.type === 'Poop' ? '前回：うんち' : '前回：おしっこ';
+      document.getElementById('diaperDetail').textContent = fmtMDHM(p.ms) + ' ' + (p.type === 'Poop' ? 'うんち' : 'おしっこ');
+      document.getElementById('diaperNext').innerHTML = renderCountdown(p.ms + d.intervals.diaperMin * 60000, d.intervals.warnBeforeMin, nowMs);
+      document.getElementById('diaperAvgInt').textContent = '平均間隔 ' + (d.latest.diaperAvgMin ? fmtDur(d.latest.diaperAvgMin) : '--');
+    }
+
+    document.getElementById('sumSleep').textContent = fmtDur(d.today.sleepMin);
+    document.getElementById('avgSleep').textContent = '7日平均 ' + (d.avg7.sleepMin != null ? fmtDur(d.avg7.sleepMin) : '--');
+    document.getElementById('sumDiaper').textContent = d.today.peeCount + ' / ' + d.today.poopCount + '回';
+    document.getElementById('avgDiaper').textContent = '7日平均 ' + (d.avg7.pee != null ? d.avg7.pee + ' / ' + d.avg7.poop + '回' : '--');
+
+    if (d.env.latest) {
+      var el = d.env.latest;
+      document.getElementById('nowRoomTemp').textContent = el.temp.toFixed(1) + '℃';
+      document.getElementById('nowRoomHum').textContent = Math.round(el.hum) + '%';
+      document.getElementById('envMeta').textContent = fmtHM(el.ms) + ' 取得' + (el.battery != null ? ' 🔋' + el.battery + '%' : '');
+    }
+    if (WEATHER && WEATHER.currentTemp != null) {
+      document.getElementById('nowOutTemp').textContent = WEATHER.currentTemp.toFixed(1) + '℃';
+    }
+    renderEnvChart();
+    renderMilk14(d.dailyMilk14);
+    renderStocks(d.stocks);
+    renderGrowthCharts();
+
+    document.getElementById('cfgBday').value = d.babyBirthday || '';
+    document.getElementById('cfgFeed').value = d.intervals.feedMin;
+    document.getElementById('cfgDiaper').value = d.intervals.diaperMin;
+    document.getElementById('cfgWarn').value = d.intervals.warnBeforeMin;
+  }
+
+  function renderEnvChart() {
+    var svg = document.getElementById('envChart');
+    if (!svg) return;
+    var nowMs = Date.now();
+    var startMs = nowMs - 12 * 3600000;
+    var endMs = nowMs + 12 * 3600000;
+    var W = 420, H = 125, padL = 30, padR = 28, padT = 10, padB = 20;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var isDark = document.body.classList.contains('dark');
+    var gridCol = isDark ? '#2d3540' : '#d8d3c8';
+    var txtCol = isDark ? '#9aa4b2' : '#66707a';
+
+    var roomPts = (DATA && DATA.env && DATA.env.history) ? DATA.env.history : [];
+    var outPts = (WEATHER && WEATHER.hourly) ? WEATHER.hourly : [];
+
+    var temps = [];
+    roomPts.forEach(function(p) { temps.push(p.temp); });
+    outPts.forEach(function(p) { temps.push(p.temp); });
+    var tMin = temps.length ? Math.floor(Math.min.apply(null, temps) - 1) : 0;
+    var tMax = temps.length ? Math.ceil(Math.max.apply(null, temps) + 1) : 30;
+    if (tMax - tMin < 6) { tMax = tMin + 6; }
+
+    function xOf(ms) { return padL + ((ms - startMs) / (endMs - startMs)) * plotW; }
+    function yTemp(v) { return padT + plotH - ((v - tMin) / (tMax - tMin)) * plotH; }
+    function yHum(v) { return padT + plotH - (Math.max(0, Math.min(100, v)) / 100) * plotH; }
+
+    var html = '';
+    for (var g = 0; g <= 2; g++) {
+      var gy = padT + (plotH * g) / 2;
+      var tv = Math.round(tMax - ((tMax - tMin) * g) / 2);
+      var hv = 100 - g * 50;
+      html += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="' + gridCol + '" stroke-width="1"/>';
+      html += '<text x="2" y="' + (gy + 3) + '" font-size="9" fill="' + txtCol + '">' + tv + '°</text>';
+      html += '<text x="' + (W - 24) + '" y="' + (gy + 3) + '" font-size="9" fill="#10b981">' + hv + '%</text>';
+    }
+    var nowX = xOf(nowMs);
+    html += '<line x1="' + nowX.toFixed(1) + '" y1="' + padT + '" x2="' + nowX.toFixed(1) + '" y2="' + (H - padB) + '" stroke="' + txtCol + '" stroke-dasharray="3,3" stroke-width="1"/>';
+
+    var axisLabels = [
+      { ms: startMs, lbl: fmtHM(startMs) },
+      { ms: startMs + 6 * 3600000, lbl: fmtHM(startMs + 6 * 3600000) },
+      { ms: nowMs, lbl: '現在' },
+      { ms: nowMs + 6 * 3600000, lbl: fmtHM(nowMs + 6 * 3600000) },
+      { ms: endMs, lbl: fmtHM(endMs) }
+    ];
+    axisLabels.forEach(function(a) {
+      html += '<text x="' + xOf(a.ms).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="9" fill="' + txtCol + '">' + a.lbl + '</text>';
+    });
+
+    if (outPts.length >= 2) {
+      var pastOut = outPts.filter(function(p) { return p.ms <= nowMs + 1800000; });
+      var futOut = outPts.filter(function(p) { return p.ms >= nowMs - 3600000; });
+      if (pastOut.length >= 2) {
+        var pStr = pastOut.map(function(p) { return xOf(p.ms).toFixed(1) + ',' + yTemp(p.temp).toFixed(1); }).join(' ');
+        html += '<polyline fill="none" stroke="#3b82f6" stroke-width="2" points="' + pStr + '"/>';
+      }
+      if (futOut.length >= 2) {
+        var fStr = futOut.map(function(p) { return xOf(p.ms).toFixed(1) + ',' + yTemp(p.temp).toFixed(1); }).join(' ');
+        html += '<polyline fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4,3" points="' + fStr + '"/>';
+      }
+    }
+    if (roomPts.length >= 2) {
+      var rStr = roomPts.map(function(p) { return xOf(p.ms).toFixed(1) + ',' + yTemp(p.temp).toFixed(1); }).join(' ');
+      var hStr = roomPts.map(function(p) { return xOf(p.ms).toFixed(1) + ',' + yHum(p.hum).toFixed(1); }).join(' ');
+      html += '<polyline fill="none" stroke="#10b981" stroke-width="1.8" opacity="0.85" points="' + hStr + '"/>';
+      html += '<polyline fill="none" stroke="#ef4444" stroke-width="2.2" points="' + rStr + '"/>';
+    }
+    svg.innerHTML = html;
+  }
+
+  function renderMilk14(list) {
+    var el = document.getElementById('chartMilk14');
+    if (!el || !list) return;
+    var vals = list.map(function(x) { return x.milkMl || 0; });
+    var max = Math.max.apply(null, [100].concat(vals));
+    el.innerHTML = list.map(function(x) {
+      var h = Math.round(((x.milkMl || 0) / max) * 100);
+      var topTxt = (x.milkMl || 0) > 0 || (x.feedCount || 0) > 0 ? (x.milkMl + '<br>' + x.feedCount + '回') : '';
+      return '<div class="bar-col"><div class="bar-top">' + topTxt + '</div><div class="bar" style="height:' + h + '%;"></div><div class="bar-lbl">' + x.date.slice(3) + '</div></div>';
+    }).join('');
+  }
+
+  function renderStocks(stocks) {
+    var el = document.getElementById('stockList');
+    if (!el || !stocks) return;
+    el.innerHTML = stocks.map(function(s) {
+      var cls = (s.daysLeft != null && s.daysLeft <= 3) ? 'warn' : 'ok';
+      var txt = s.daysLeft != null ? '残り約 ' + s.daysLeft + '日分' : '消費目安未設定';
+      var step = s.unit === 'g' ? 100 : (s.unit === '枚' ? 10 : 1);
+      return '<div class="stock-item">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">' +
+          '<strong style="font-size:15px;">' + s.name + '</strong>' +
+          '<span class="pill ' + cls + '" style="font-size:12px;padding:2px 8px;">' + txt + '</span>' +
+        '</div>' +
+        '<div class="form-row" style="margin:4px 0;">' +
+          '<button class="sm" onclick="bumpStock(' + s.rowIndex + ',-' + step + ')">-' + step + '</button>' +
+          '<input type="number" id="st-qty-' + s.rowIndex + '" value="' + s.qty + '" style="width:74px;">' +
+          '<span class="sub">' + s.unit + '</span>' +
+          '<button class="sm" onclick="bumpStock(' + s.rowIndex + ',' + step + ')">+' + step + '</button>' +
+          '<span class="sub" style="margin-left:4px;">/日</span>' +
+          '<input type="number" id="st-use-' + s.rowIndex + '" value="' + s.dailyUse + '" style="width:62px;">' +
+        '</div>' +
+        '<div style="display:flex;justify-content:flex-end;gap:6px;margin-top:4px;">' +
+          '<button class="sm danger" onclick="delStockItem(' + s.rowIndex + ')">削除</button>' +
+          '<button class="primary sm" onclick="saveStock(' + s.rowIndex + ')">保存</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderGrowthCharts() {
+    if (!DATA || !DATA.growth) return;
+    var g = DATA.growth;
+    var wLast = g.weights.length ? g.weights[g.weights.length - 1] : null;
+    var hLast = g.heights.length ? g.heights[g.heights.length - 1] : null;
+    var gainTxt = g.weightGainPerDay != null ? '（直近 ' + (g.weightGainPerDay >= 0 ? '+' : '') + g.weightGainPerDay + 'g/日）' : '';
+    document.getElementById('weightTitle').textContent = '体重：' + (wLast ? wLast.kg.toFixed(2) + 'kg ' + gainTxt : '記録なし');
+    document.getElementById('heightTitle').textContent = '身長：' + (hLast ? hLast.cm.toFixed(1) + 'cm' : '記録なし');
+
+    drawCurve('svgWeight', BOY_W_P3, BOY_W_P50, BOY_W_P97, g.weights.map(function(x) { return { m: x.dayAge != null ? x.dayAge / 30.4375 : null, v: x.kg }; }), 'kg');
+    drawCurve('svgHeight', BOY_H_P3, BOY_H_P50, BOY_H_P97, g.heights.map(function(x) { return { m: x.dayAge != null ? x.dayAge / 30.4375 : null, v: x.cm }; }), 'cm');
+  }
+
+  function drawCurve(svgId, p3, p50, p97, points, unit) {
+    var svg = document.getElementById(svgId);
+    if (!svg) return;
+    var maxM = GROWTH_MONTHS;
+    var W = 360, H = 175, padL = 34, padR = 12, padT = 10, padB = 22;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var isDark = document.body.classList.contains('dark');
+    var gridCol = isDark ? '#2d3540' : '#e2ddd3';
+    var txtCol = isDark ? '#9aa4b2' : '#66707a';
+
+    var vMin = Math.floor(p3[0] - (unit === 'kg' ? 0.5 : 3));
+    var vMax = Math.ceil(p97[maxM] + (unit === 'kg' ? 0.5 : 3));
+
+    function xOf(m) { return padL + (m / maxM) * plotW; }
+    function yOf(v) { return padT + plotH - ((v - vMin) / (vMax - vMin)) * plotH; }
+
+    var html = '';
+    for (var i = 0; i <= 3; i++) {
+      var gy = padT + (plotH * i) / 3;
+      var val = (vMax - ((vMax - vMin) * i) / 3).toFixed(unit === 'kg' ? 1 : 0);
+      html += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="' + gridCol + '" stroke-width="1"/>';
+      html += '<text x="2" y="' + (gy + 3) + '" font-size="9" fill="' + txtCol + '">' + val + '</text>';
+    }
+    var stepM = maxM <= 3 ? 1 : (maxM <= 6 ? 1 : 2);
+    for (var m = 0; m <= maxM; m += stepM) {
+      var gx = xOf(m);
+      html += '<text x="' + gx.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="9" fill="' + txtCol + '">' + m + 'm</text>';
+    }
+
+    var polyTop = [];
+    var polyBot = [];
+    var midPts = [];
+    for (var k = 0; k <= maxM; k++) {
+      polyTop.push(xOf(k).toFixed(1) + ',' + yOf(p97[k]).toFixed(1));
+      polyBot.unshift(xOf(k).toFixed(1) + ',' + yOf(p3[k]).toFixed(1));
+      midPts.push(xOf(k).toFixed(1) + ',' + yOf(p50[k]).toFixed(1));
+    }
+    html += '<polygon fill="rgba(59,130,246,0.16)" points="' + polyTop.concat(polyBot).join(' ') + '"/>';
+    html += '<polyline fill="none" stroke="rgba(59,130,246,0.55)" stroke-dasharray="3,3" stroke-width="1.3" points="' + midPts.join(' ') + '"/>';
+
+    var valid = points.filter(function(pt) { return pt.m != null && pt.m >= 0 && pt.m <= maxM; });
+    if (valid.length >= 2) {
+      var pLine = valid.map(function(pt) { return xOf(pt.m).toFixed(1) + ',' + yOf(pt.v).toFixed(1); }).join(' ');
+      html += '<polyline fill="none" stroke="#ef4444" stroke-width="2.2" points="' + pLine + '"/>';
+    }
+    valid.forEach(function(pt) {
+      html += '<circle cx="' + xOf(pt.m).toFixed(1) + '" cy="' + yOf(pt.v).toFixed(1) + '" r="3.6" fill="#ef4444" stroke="#ffffff" stroke-width="1"/>';
+    });
+    svg.innerHTML = html;
+  }
+
+  function postApi(body, cb) {
+    body.pw = GAS_PW;
+    setSyncState(true, '保存中');
+    fetch(GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body)
+    }).then(function(r) { return r.json(); }).then(function(res) {
+      if (res && res.error === 'UNAUTHORIZED') { showSetup('合言葉が違います。'); return; }
+      cb(res);
+    }).catch(function(err) {
+      setSyncState(false, '送信エラー');
+    });
+  }
+  function bumpStock(rowIndex, delta) {
+    var inp = document.getElementById('st-qty-' + rowIndex);
+    var cur = Number(inp.value) || 0;
+    inp.value = Math.max(0, cur + delta);
+    saveStock(rowIndex);
+  }
+  function saveStock(rowIndex) {
+    var qty = document.getElementById('st-qty-' + rowIndex).value;
+    var use = document.getElementById('st-use-' + rowIndex).value;
+    postApi({ action: 'updateStock', rowIndex: rowIndex, qty: qty, dailyUse: use }, function() { loadData(false); });
+  }
+  function addStockItem() {
+    var name = document.getElementById('newStName').value.trim();
+    if (!name) return;
+    var qty = document.getElementById('newStQty').value;
+    var unit = document.getElementById('newStUnit').value.trim() || '個';
+    var use = document.getElementById('newStUse').value;
+    postApi({ action: 'addStock', name: name, qty: qty, unit: unit, dailyUse: use }, function() {
+      document.getElementById('newStName').value = '';
+      document.getElementById('addStockBox').classList.add('hidden');
+      loadData(false);
+    });
+  }
+  function delStockItem(rowIndex) {
+    if (!confirm('この品目を削除しますか？')) return;
+    postApi({ action: 'deleteStock', rowIndex: rowIndex }, function() { loadData(false); });
+  }
+  function saveConfig() {
+    var payload = {
+      babyBirthday: document.getElementById('cfgBday').value,
+      feedMin: document.getElementById('cfgFeed').value,
+      diaperMin: document.getElementById('cfgDiaper').value,
+      warnBeforeMin: document.getElementById('cfgWarn').value
+    };
+    document.getElementById('cfgMsg').textContent = '保存中...';
+    postApi({ action: 'updateSettings', payload: payload }, function() {
+      document.getElementById('cfgMsg').textContent = '保存しました！';
+      loadData(false);
+    });
+  }
+  function loadData(forceSync) {
+    if (!GAS_URL) return;
+    setSyncState(true, '更新中');
+    var url = GAS_URL + '?api=1&pw=' + encodeURIComponent(GAS_PW) + (forceSync ? '&sync=1' : '') + '&t=' + Date.now();
+    fetch(url).then(function(r) { return r.json(); }).then(function(res) {
+      if (res && res.error === 'UNAUTHORIZED') { showSetup('合言葉が必要です。'); return; }
+      DATA = res;
+      renderAll();
+      setSyncState(false, fmtHM(Date.now()) + ' 更新済');
+    }).catch(function() {
+      setSyncState(false, '取得エラー');
+    });
+  }
+  function wIcon(code) {
+    if (code === 0) return '☀️';
+    if (code <= 3) return '⛅';
+    if (code <= 48) return '🌫️';
+    if (code <= 67) return '🌧️';
+    if (code <= 77) return '❄️';
+    return '⛈️';
+  }
+  function loadWeather() {
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=35.86&longitude=139.97&current=temperature_2m&hourly=temperature_2m&past_hours=12&forecast_hours=12&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=3';
+    fetch(url).then(function(r) { return r.json(); }).then(function(j) {
+      var hourly = [];
+      if (j.hourly && j.hourly.time) {
+        for (var i = 0; i < j.hourly.time.length; i++) {
+          hourly.push({ ms: new Date(j.hourly.time[i] + ':00+09:00').getTime(), temp: j.hourly.temperature_2m[i] });
+        }
+      }
+      WEATHER = { currentTemp: j.current ? j.current.temperature_2m : null, hourly: hourly };
+      var labels = ['今日', '明日', '明後日'];
+      document.getElementById('weatherRow').innerHTML = j.daily.time.map(function(t, i) {
+        return '<div class="w-day"><span class="w-ic">' + wIcon(j.daily.weathercode[i]) + '</span><div><div style="font-weight:700;">' + labels[i] + '</div><div><strong>' + Math.round(j.daily.temperature_2m_max[i]) + '°</strong>/' + Math.round(j.daily.temperature_2m_min[i]) + '° ' + (j.daily.precipitation_probability_max[i] || 0) + '%</div></div></div>';
+      }).join('');
+      document.getElementById('weatherMeta').textContent = fmtHM(Date.now());
+      if (WEATHER.currentTemp != null) { document.getElementById('nowOutTemp').textContent = WEATHER.currentTemp.toFixed(1) + '℃'; }
+      renderEnvChart();
+    }).catch(function() {});
+  }
+  function tickClock() {
+    var now = new Date();
+    var w = ['日','月','火','水','木','金','土'][now.getDay()];
+    var txt = (now.getMonth() + 1) + '/' + now.getDate() + '(' + w + ') ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    document.getElementById('clock').textContent = txt;
+  }
+  function startApp() {
+    document.getElementById('setupView').classList.add('hidden');
+    document.getElementById('appView').classList.remove('hidden');
+    requestWakeLock();
+    if (!TIMERS_STARTED) {
+      TIMERS_STARTED = true;
+      tickClock();
+      setInterval(tickClock, 15000);
+      setInterval(renderAll, 30000);
+      setInterval(function() { loadData(false); }, 5 * 60 * 1000);
+      setInterval(loadWeather, 30 * 60 * 1000);
+      loadWeather();
+    }
+    loadData(false);
+  }
+  if (GAS_URL) { startApp(); }
+  else { showSetup(''); }
+</script>
+</body>
+</html>
