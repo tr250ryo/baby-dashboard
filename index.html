@@ -1398,6 +1398,9 @@
     loadData(false);
   }
 
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(function() {});
+  }
   if (GAS_URL) startApp();
   else showSetup('');
 })();
