@@ -104,7 +104,24 @@
     display: flex; align-items: center; justify-content: space-between;
     height: 36px; flex-shrink: 0; gap: 10px;
   }
-  .h-left { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
+  .h-left { display: flex; align-items: center; gap: 16px; padding-left: 8px; flex-shrink: 0; }
+  .ver-tag {
+    font-size: 12px; font-weight: 800; color: var(--muted);
+    padding: 3px 8px; border-radius: 7px; background: var(--surface-sub);
+    border: 1px solid var(--border); letter-spacing: 0.02em;
+  }
+  .sleep-hero-row { display: flex; align-items: baseline; gap: 7px; flex-wrap: nowrap; }
+  .sleep-hero-row .t-hero { font-size: clamp(19px, 2.0vw, 26px); white-space: nowrap; }
+  .sleep-status-big {
+    font-size: clamp(19px, 2.0vw, 26px); font-weight: 800; line-height: 1.08;
+    padding: 2px 8px; border-radius: 10px; white-space: nowrap; flex-shrink: 0;
+    background: rgba(99, 102, 241, 0.16); color: var(--sleep);
+  }
+  .sleep-status-big.awake { background: rgba(234, 88, 12, 0.15); color: var(--temp); }
+  .milk-avg-pill {
+    font-size: 14.5px; font-weight: 800; padding: 2px 10px; border-radius: 999px;
+    background: rgba(249, 115, 22, 0.15); color: var(--temp); white-space: nowrap;
+  }
   .h-center {
     flex: 1; display: flex; align-items: center; justify-content: center;
     min-width: 0; overflow: hidden;
@@ -119,7 +136,7 @@
     font-size: 14px; font-weight: 800; padding: 3px 11px; border-radius: 999px;
     background: var(--surface); border: 1px solid var(--border); color: var(--text);
   }
-  .sync-status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .sync-status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
   .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18); }
   .spinner {
     width: 13px; height: 13px; border: 2px solid var(--border); border-top-color: var(--accent);
@@ -180,19 +197,19 @@
   .card.tap:active { transform: scale(0.98); }
 
   .t-label {
-    font-size: clamp(16px, 1.65vw, 18.5px); white-space: nowrap; font-weight: 800; color: var(--text);
+    font-size: clamp(17px, 1.8vw, 20px); white-space: nowrap; font-weight: 800; color: var(--text);
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
     line-height: 1.2;
   }
   .t-hero {
-    font-size: clamp(24px, 2.55vw, 30px); font-weight: 800; line-height: 1.08;
+    font-size: clamp(27px, 2.9vw, 34px); font-weight: 800; line-height: 1.08;
     letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
     transition: color 0.3s var(--ease);
   }
-  .t-sub { font-size: clamp(14.5px, 1.45vw, 16.5px); font-weight: 800; font-variant-numeric: tabular-nums; }
-  .t-meta { font-size: clamp(13px, 1.3vw, 14.5px); font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .t-sub { font-size: clamp(14.5px, 1.5vw, 17.5px); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .t-meta { font-size: clamp(13.5px, 1.4vw, 15.5px); font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-  .p1-main { flex: 67; min-height: 0; display: grid; grid-template-columns: 54fr 46fr; gap: 8px; }
+  .p1-main { flex: 70; min-height: 0; display: grid; grid-template-columns: 54fr 46fr; gap: 8px; }
   .p1-left-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; min-height: 0; }
   .p1-right-col { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
   .p1-env-wrap { flex: 60; min-height: 0; display: flex; }
@@ -200,7 +217,7 @@
   .p1-stock-grid { flex: 40; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
   .tl-strip {
-    flex: 33; min-height: 120px;
+    flex: 30; min-height: 112px;
     background: var(--surface); border: 1px solid var(--border);
     border-radius: 16px; box-shadow: var(--shadow);
     padding: 7px 13px 5px; display: flex; flex-direction: column; gap: 3px;
@@ -288,11 +305,11 @@
   .pp-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .pp-ic { font-size: 19px; width: 24px; text-align: center; flex-shrink: 0; }
   .pp-dots { display: flex; align-items: center; gap: 5px; flex: 1; overflow: hidden; }
-  .pp-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+  .pp-dot { width: 13px; height: 13px; border-radius: 50%; flex-shrink: 0; }
   .pp-dot.pee { background: var(--pee); }
   .pp-dot.poop { background: var(--poop); }
   .pp-dot.empty { background: var(--dot-empty); }
-  .pp-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 24px; text-align: right; }
+  .pp-num { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 26px; text-align: right; }
 
   .stock-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .plus-btn {
@@ -363,17 +380,18 @@
 <div id="appView" class="app hidden">
   <header>
     <div class="h-left">
-      <div class="clock" id="clock">--/--(-) --:--</div>
+      <div class="clock" id="clock">----/--/--(-) --:--</div>
       <div class="chip" id="babyDays">生後 -- 日</div>
-      <div class="sync-status" id="syncPill"><span class="spinner"></span><span>読み込み中</span></div>
     </div>
     <div class="h-center">
       <span class="avg-note">※平均値は直近7日間のデータ</span>
     </div>
     <div class="h-right">
       <button class="icon-btn" id="btnSync" title="今すぐ更新">🔄 更新</button>
+      <div class="sync-status" id="syncPill"><span class="spinner"></span><span>読み込み中</span></div>
       <button class="icon-btn" id="btnDark" title="ダークモード">🌙</button>
       <button class="icon-btn" id="btnSettings" title="設定">⚙️</button>
+      <span class="ver-tag">v9</span>
     </div>
   </header>
 
@@ -386,7 +404,7 @@
               <span>🍼 ミルク</span>
               <div style="display:flex; gap:5px; align-items:center;">
                 <span class="memo-ic hidden" id="milkMemoBadge">📝</span>
-                <span class="t-meta" id="milkAvgLine" style="font-size:12.5px;">平均 --・--</span>
+                <span class="t-meta" id="milkAvgLine" style="font-size:clamp(12px, 1.25vw, 14px); white-space:nowrap;">平均間隔 --・--</span>
               </div>
             </div>
             <div>
@@ -394,8 +412,8 @@
               <div class="prog-wrap"><div class="prog-track"><div class="prog-fill bg-ok" id="milkBar" style="width:0%;"></div></div></div>
             </div>
             <div class="meta-stack">
-              <div class="t-sub" id="milkNextLine">次回予想 --:--</div>
-              <div class="t-meta" id="milkTodayLine">今日 --ml・--回</div>
+              <div class="t-sub" id="milkNextLine">次回予想 --:-- 頃（3時間）</div>
+              <div class="t-meta" id="milkTodayLine">今日の累計 --ml・--回</div>
             </div>
           </div>
 
@@ -404,7 +422,7 @@
               <span>🩲 おむつ</span>
               <div style="display:flex; gap:5px; align-items:center;">
                 <span class="memo-ic hidden" id="diaperMemoBadge">📝</span>
-                <span class="t-meta" id="diaperAvgLine" style="font-size:12.5px;">平均 --</span>
+                <span class="t-meta" id="diaperAvgLine" style="font-size:clamp(12px, 1.25vw, 14px); white-space:nowrap;">平均間隔 --</span>
               </div>
             </div>
             <div>
@@ -412,20 +430,20 @@
               <div class="prog-wrap"><div class="prog-track"><div class="prog-fill bg-ok" id="diaperBar" style="width:0%;"></div></div></div>
             </div>
             <div class="meta-stack">
-              <div class="t-sub" id="diaperLastText">前回 --:--</div>
+              <div class="t-sub" id="diaperLastText">前回の交換 --:--</div>
             </div>
           </div>
 
           <div class="card sleep tap" id="cardSleep">
             <div class="t-label">
-              <span>😴 睡眠</span>
-              <span class="sleep-pill" id="sleepStatePill">--</span>
+              <span>🌙 睡眠・活動</span>
             </div>
-            <div>
+            <div class="sleep-hero-row">
+              <span class="sleep-status-big" id="sleepStatePill">--</span>
               <div class="t-hero st-ok" id="sleepElapsed">--<span class="elapsed-unit">経過</span></div>
             </div>
             <div class="meta-stack">
-              <div class="t-sub" id="sleepTodayLine">今日 --</div>
+              <div class="t-sub" id="sleepTodayLine">今日の累計睡眠時間 --</div>
               <div class="t-meta" id="sleepAvgLine">平均 --</div>
             </div>
           </div>
@@ -513,12 +531,12 @@
       <div class="tl-strip">
         <div class="tl-head">
           <span class="t-label" style="font-size:15.5px;">⏱ 今日のタイムライン</span>
-          <div class="leg-group" style="font-size:12px; font-weight:700; color:var(--muted);">
+          <div class="leg-group" style="font-size:12.5px; font-weight:700; color:var(--muted);">
             <span class="leg-item"><span class="swatch" style="background: var(--sleep);"></span>睡眠</span>
-            <span class="leg-item"><span class="swatch" style="background: var(--temp);"></span>ミルク(ml)</span>
-            <span class="leg-item"><span class="swatch" style="background: var(--pee);"></span>おしっこ</span>
-            <span class="leg-item"><span class="swatch" style="background: var(--poop);"></span>うんち</span>
-            <span class="leg-item"><span class="swatch" style="background: var(--bath);"></span>お風呂</span>
+            <span class="leg-item">🍼ミルク(ml)</span>
+            <span class="leg-item">🩲おむつ</span>
+            <span class="leg-item">🛁お風呂</span>
+            <span class="leg-item">💬メモ</span>
             <span class="leg-item"><span class="swatch" style="background: #ef4444; width:8px; height:8px; border-radius:50%;"></span>いま</span>
           </div>
         </div>
@@ -533,10 +551,10 @@
             <div class="t-label">
               <span>⏱️ 1週間の生活リズム</span>
               <div style="display:flex; align-items:center; gap:14px;">
-                <div class="leg-group" style="font-size:12.5px; font-weight:700; color:var(--muted);">
+                <div class="leg-group" style="font-size:13px; font-weight:700; color:var(--muted);">
                   <span class="leg-item"><span class="swatch" style="background: var(--sleep);"></span>睡眠</span>
-                  <span class="leg-item"><span class="swatch" style="background: var(--temp);"></span>ミルク</span>
-                  <span class="leg-item"><span class="swatch" style="background: var(--ok);"></span>おむつ</span>
+                  <span class="leg-item">🍼ミルク</span>
+                  <span class="leg-item">🩲おむつ</span>
                 </div>
                 <span class="t-meta" id="todaySleepHead">今日 😴 --</span>
               </div>
@@ -549,7 +567,7 @@
           <div class="card">
             <div class="t-label">
               <span>🍼 1週間のミルク</span>
-              <span class="t-meta" id="milkAvgDailyHead" style="font-size:12.5px;">平均 --ml</span>
+              <span class="milk-avg-pill" id="milkAvgDailyHead">過去7日平均 --ml</span>
             </div>
             <div class="chart-box" id="milkWeekBox"></div>
           </div>
@@ -862,10 +880,11 @@
       fEl.innerHTML = fmtDur(fMin) + '<span class="elapsed-unit">経過</span>';
       applyProgress(fEl, document.getElementById('milkBar'), fMin, fTarget);
       document.getElementById('milkMemoBadge').classList.toggle('hidden', !f.memo);
-      document.getElementById('milkAvgLine').textContent = '平均 ' + fmtShortDur(d.latest.feedAvgMin) + '・' + (d.latest.feedAvgMl ? d.latest.feedAvgMl + 'ml' : '--');
-      document.getElementById('milkNextLine').textContent = '次回予想 ' + fmtHM(f.ms + cfgFeedMin * 60000);
+      var cfgHrsStr = (cfgFeedMin % 60 === 0) ? (cfgFeedMin / 60) + '時間' : (Math.floor(cfgFeedMin / 60) + '時間' + (cfgFeedMin % 60) + '分');
+      document.getElementById('milkAvgLine').textContent = '平均間隔 ' + fmtShortDur(d.latest.feedAvgMin) + '・' + (d.latest.feedAvgMl ? d.latest.feedAvgMl + 'ml' : '--');
+      document.getElementById('milkNextLine').textContent = '次回予想 ' + fmtHM(f.ms + cfgFeedMin * 60000) + ' 頃（' + cfgHrsStr + '）';
     }
-    document.getElementById('milkTodayLine').textContent = '今日 ' + (d.today.milkMl || 0) + 'ml・' + (d.today.feedCount || 0) + '回';
+    document.getElementById('milkTodayLine').textContent = '今日の累計 ' + (d.today.milkMl || 0) + 'ml・' + (d.today.feedCount || 0) + '回';
 
     if (d.latest.diaper) {
       var p = d.latest.diaper;
@@ -875,7 +894,7 @@
       pEl.innerHTML = fmtDur(pMin) + '<span class="elapsed-unit">経過</span>';
       applyProgress(pEl, document.getElementById('diaperBar'), pMin, pTarget);
       document.getElementById('diaperMemoBadge').classList.toggle('hidden', !p.memo);
-      document.getElementById('diaperAvgLine').textContent = '平均 ' + fmtShortDur(d.latest.diaperAvgMin);
+      document.getElementById('diaperAvgLine').textContent = '平均間隔 ' + fmtShortDur(d.latest.diaperAvgMin);
       var hasPee = p.type === 'Pee';
       var hasPoop = p.type === 'Poop';
       var recD = (d.recentLogs && d.recentLogs.diaper) ? d.recentLogs.diaper : [];
@@ -885,8 +904,8 @@
           if (recD[di].type === 'Poop') hasPoop = true;
         }
       }
-      var dEmoji = (hasPee && hasPoop) ? '💧💩' : (hasPoop ? '💩' : '💧');
-      document.getElementById('diaperLastText').textContent = '前回 ' + fmtHM(p.ms) + '（' + dEmoji + '）';
+      var dEmoji = (hasPee && hasPoop) ? '💧・💩' : (hasPoop ? '💩' : '💧');
+      document.getElementById('diaperLastText').textContent = '前回の交換 ' + fmtHM(p.ms) + ' ' + dEmoji;
     }
 
     var ssObj = d.latest.sleepState;
@@ -895,15 +914,15 @@
     if (ssObj && ssObj.sinceMs) {
       var sMin = Math.max(0, (nowMs - ssObj.sinceMs) / 60000);
       spPill.textContent = ssObj.sleeping ? '睡眠中' : '起床中';
-      spPill.className = 'sleep-pill' + (ssObj.sleeping ? '' : ' awake');
+      spPill.className = 'sleep-status-big' + (ssObj.sleeping ? '' : ' awake');
       spEl.innerHTML = fmtDur(sMin) + '<span class="elapsed-unit">経過</span>';
     } else {
       spPill.textContent = '--';
-      spPill.className = 'sleep-pill';
+      spPill.className = 'sleep-status-big';
       spEl.innerHTML = '--<span class="elapsed-unit">経過</span>';
     }
     var avgSlTxt = d.avg7 && d.avg7.sleepMin != null ? fmtShortDur(d.avg7.sleepMin) : '--';
-    document.getElementById('sleepTodayLine').textContent = '今日 ' + fmtShortDur(d.today.sleepMin);
+    document.getElementById('sleepTodayLine').textContent = '今日の累計睡眠時間 ' + fmtShortDur(d.today.sleepMin);
     document.getElementById('sleepAvgLine').textContent = '平均 ' + avgSlTxt;
 
     document.getElementById('ppAvgLine').textContent = '平均 💧' + (d.avg7.pee != null ? d.avg7.pee : '--') + '回 ／ 💩' + (d.avg7.poop != null ? d.avg7.poop : '--') + '回';
@@ -958,7 +977,7 @@
     }
 
     document.getElementById('todaySleepHead').textContent = '今日 😴 ' + fmtShortDur(d.today.sleepMin);
-    document.getElementById('milkAvgDailyHead').textContent = '7日平均 ' + (d.avg7.milkMl != null ? d.avg7.milkMl + 'ml' : '--');
+    document.getElementById('milkAvgDailyHead').textContent = '過去7日平均 ' + (d.avg7.milkMl != null ? d.avg7.milkMl + 'ml' : '--');
     if (d.growth && d.growth.weightGainPerDay != null) {
       var gVal = d.growth.weightGainPerDay;
       document.getElementById('gainLabel').textContent = (gVal >= 0 ? '+' : '') + gVal + 'g/日';
@@ -1009,105 +1028,127 @@
     var box = document.getElementById('tlStripBox');
     if (!box) return;
     var W = Math.max(400, Math.round(box.clientWidth || 1000));
-    var H = Math.max(108, Math.round(box.clientHeight || 130));
+    var H = Math.max(106, Math.round(box.clientHeight || 124));
     var padL = 44, padR = 14, cW = W - padL - padR;
     var dark = isDark();
     var textColor = dark ? '#94a3b8' : '#5a6574';
     var trackColor = dark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.065)';
-    var yestBg = dark ? 'rgba(255,255,255,0.035)' : 'rgba(15,23,42,0.035)';
-    var divColor = dark ? 'rgba(255,255,255,0.10)' : 'rgba(15,23,42,0.09)';
+    var yestBg = dark ? 'rgba(255,255,255,0.04)' : 'rgba(15,23,42,0.045)';
+    var divColor = dark ? 'rgba(255,255,255,0.11)' : 'rgba(15,23,42,0.10)';
     var sleepColor = dark ? '#818cf8' : '#6366f1';
     var yestSleepColor = dark ? '#64748b' : '#94a3b8';
     var milkColor = dark ? '#fb923c' : '#ea580c';
-    var peeColor = dark ? '#38bdf8' : '#0ea5e9';
-    var poopColor = dark ? '#f59e0b' : '#d97706';
-    var bathColor = dark ? '#c084fc' : '#a855f7';
     var nowRed = '#ef4444';
 
-    var axisY = H - 5;
-    var yestH = 16;
-    var yestY = axisY - 15 - yestH;
-    var divY = yestY - 6;
-    var todayTop = 16;
-    var todayH = Math.max(46, divY - todayTop - 4);
-    var milkY = todayTop + 12;
-    var sleepY = todayTop + Math.round(todayH * 0.36);
-    var sleepH = Math.max(20, Math.round(todayH * 0.38));
-    var lowY = sleepY + sleepH + 9;
+    var axisY = H - 4;
+    var bandGap = 8;
+    var usableH = Math.max(66, axisY - 16 - 16);
+    var todayH = Math.round(usableH * 0.56);
+    var yestH = Math.max(24, usableH - todayH - bandGap);
+    var todayY = 18;
+    var divY = todayY + todayH + Math.round(bandGap / 2);
+    var yestY = todayY + todayH + bandGap;
 
     var evs = (DATA && DATA.today && DATA.today.events) ? DATA.today.events : [];
-    var yestSleeps = [];
-    if (DATA && DATA.week && DATA.week.rhythm && DATA.week.rhythm.length >= 2) {
-      yestSleeps = DATA.week.rhythm[DATA.week.rhythm.length - 2].sleeps || [];
-    }
+    var yestRow = (DATA && DATA.week && DATA.week.rhythm && DATA.week.rhythm.length >= 2) ? DATA.week.rhythm[DATA.week.rhythm.length - 2] : null;
 
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '">';
 
     for (var gh = 0; gh <= 24; gh += 3) {
       var gx = padL + (gh / 24) * cW;
-      svg += '<line x1="' + gx.toFixed(1) + '" y1="' + todayTop + '" x2="' + gx.toFixed(1) + '" y2="' + (yestY + yestH) + '" stroke="' + divColor + '" stroke-width="1" stroke-dasharray="2,3" opacity="0.6"/>';
+      svg += '<line x1="' + gx.toFixed(1) + '" y1="' + todayY + '" x2="' + gx.toFixed(1) + '" y2="' + (yestY + yestH) + '" stroke="' + divColor + '" stroke-width="1" stroke-dasharray="2,3" opacity="0.65"/>';
     }
 
-    svg += '<rect x="2" y="' + (sleepY + 1) + '" width="34" height="' + Math.max(18, sleepH - 2) + '" rx="6" fill="' + (dark ? 'rgba(99,102,241,0.22)' : 'rgba(99,102,241,0.13)') + '"/>';
-    svg += '<text x="19" y="' + (sleepY + sleepH / 2 + 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="800" fill="' + sleepColor + '">今日</text>';
-
-    svg += '<rect x="' + padL + '" y="' + sleepY + '" width="' + cW + '" height="' + sleepH + '" rx="8" fill="' + trackColor + '"/>';
+    svg += '<rect x="2" y="' + todayY + '" width="35" height="' + todayH + '" rx="7" fill="' + (dark ? 'rgba(99,102,241,0.22)' : 'rgba(99,102,241,0.13)') + '"/>';
+    svg += '<text x="19.5" y="' + (todayY + todayH / 2 + 4).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + sleepColor + '">今日</text>';
+    svg += '<rect x="' + padL + '" y="' + todayY + '" width="' + cW + '" height="' + todayH + '" rx="8" fill="' + trackColor + '"/>';
 
     evs.forEach(function(ev) {
       if (ev.kind === 'sleep') {
         var sx = padL + (ev.start / 24) * cW;
         var sw = Math.max(5, ((ev.end - ev.start) / 24) * cW);
         svg += '<g class="tl-hit" data-eid="' + esc(ev.id) + '">';
-        svg += '<rect x="' + sx.toFixed(1) + '" y="' + sleepY + '" width="' + sw.toFixed(1) + '" height="' + sleepH + '" rx="7" fill="' + sleepColor + '" opacity="0.78"/>';
+        svg += '<rect x="' + sx.toFixed(1) + '" y="' + (todayY + 2) + '" width="' + sw.toFixed(1) + '" height="' + (todayH - 4) + '" rx="7" fill="' + sleepColor + '" opacity="0.72"/>';
         if (sw >= 66 && ev.label) {
-          svg += '<text x="' + (sx + sw / 2).toFixed(1) + '" y="' + (sleepY + sleepH / 2 + 4).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">' + esc(ev.label) + '</text>';
+          svg += '<text x="' + (sx + sw / 2).toFixed(1) + '" y="' + (todayY + todayH / 2 + 4).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">' + esc(ev.label) + '</text>';
         }
         svg += '</g>';
       }
     });
 
+    var lastDiaperMs = -999999;
     evs.forEach(function(ev) {
       if (ev.kind === 'milk') {
         var cx = padL + (ev.h / 24) * cW;
         var mlM = ev.title ? ev.title.match(/(\d+)\s*ml/) : null;
         var mlTxt = mlM ? mlM[1] : '';
+        var iconY = todayY + 15;
         svg += '<g class="tl-hit" data-eid="' + esc(ev.id) + '">';
-        svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + milkY + '" r="13" fill="transparent"/>';
-        svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + milkY + '" r="5.5" fill="' + milkColor + '" stroke="' + (dark ? '#181c22' : '#ffffff') + '" stroke-width="1.5"/>';
+        svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + iconY + '" r="14" fill="transparent"/>';
+        svg += '<text x="' + cx.toFixed(1) + '" y="' + (iconY + 4) + '" text-anchor="middle" font-size="14">🍼</text>';
         if (mlTxt) {
-          svg += '<text x="' + cx.toFixed(1) + '" y="' + (milkY - 8) + '" text-anchor="middle" font-size="10" font-weight="800" fill="' + milkColor + '">' + mlTxt + '</text>';
+          svg += '<text x="' + cx.toFixed(1) + '" y="' + (todayY - 2) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + milkColor + '">' + mlTxt + '</text>';
         }
         if (ev.memo) {
-          svg += '<text x="' + (cx + 9).toFixed(1) + '" y="' + (milkY + 3) + '" text-anchor="start" font-size="10">💬</text>';
+          svg += '<text x="' + (cx + 10).toFixed(1) + '" y="' + (iconY + 4) + '" text-anchor="start" font-size="16">💬</text>';
         }
         svg += '</g>';
-      } else if (ev.kind !== 'sleep') {
-        var dx = padL + (ev.h / 24) * cW;
-        var col = ev.kind === 'poop' ? poopColor : (ev.kind === 'bath' ? bathColor : peeColor);
-        svg += '<g class="tl-hit" data-eid="' + esc(ev.id) + '">';
-        svg += '<circle cx="' + dx.toFixed(1) + '" cy="' + lowY + '" r="12" fill="transparent"/>';
-        svg += '<circle cx="' + dx.toFixed(1) + '" cy="' + lowY + '" r="5" fill="' + col + '" stroke="' + (dark ? '#181c22' : '#ffffff') + '" stroke-width="1.4"/>';
-        if (ev.memo) {
-          svg += '<text x="' + (dx + 8).toFixed(1) + '" y="' + (lowY + 3) + '" text-anchor="start" font-size="10">💬</text>';
+      } else if (ev.kind === 'pee' || ev.kind === 'poop') {
+        if (Math.abs(ev.ms - lastDiaperMs) <= 120000) {
+          if (ev.memo) {
+            var dmx = padL + (ev.h / 24) * cW;
+            svg += '<g class="tl-hit" data-eid="' + esc(ev.id) + '"><text x="' + (dmx + 10).toFixed(1) + '" y="' + (todayY + todayH - 4) + '" text-anchor="start" font-size="16">💬</text></g>';
+          }
+          return;
         }
+        lastDiaperMs = ev.ms;
+        var dx = padL + (ev.h / 24) * cW;
+        var dy = todayY + todayH - 5;
+        svg += '<g class="tl-hit" data-eid="' + esc(ev.id) + '">';
+        svg += '<circle cx="' + dx.toFixed(1) + '" cy="' + (dy - 4) + '" r="13" fill="transparent"/>';
+        svg += '<text x="' + dx.toFixed(1) + '" y="' + dy + '" text-anchor="middle" font-size="13.5">🩲</text>';
+        if (ev.memo) {
+          svg += '<text x="' + (dx + 10).toFixed(1) + '" y="' + dy + '" text-anchor="start" font-size="16">💬</text>';
+        }
+        svg += '</g>';
+      } else if (ev.kind === 'bath') {
+        var bx = padL + (ev.h / 24) * cW;
+        var by = todayY + todayH - 5;
+        svg += '<g class="tl-hit" data-eid="' + esc(ev.id) + '">';
+        svg += '<circle cx="' + bx.toFixed(1) + '" cy="' + (by - 4) + '" r="13" fill="transparent"/>';
+        svg += '<text x="' + bx.toFixed(1) + '" y="' + by + '" text-anchor="middle" font-size="13.5">🛁</text>';
         svg += '</g>';
       }
     });
 
     svg += '<line x1="2" y1="' + divY + '" x2="' + (W - padR) + '" y2="' + divY + '" stroke="' + divColor + '" stroke-width="1"/>';
-    svg += '<rect x="2" y="' + yestY + '" width="34" height="' + yestH + '" rx="5" fill="' + yestBg + '" stroke="' + divColor + '" stroke-width="1"/>';
-    svg += '<text x="19" y="' + (yestY + yestH / 2 + 3.5).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="' + textColor + '">昨日</text>';
-    svg += '<rect x="' + padL + '" y="' + (yestY + 3) + '" width="' + cW + '" height="' + (yestH - 6) + '" rx="5" fill="' + yestBg + '"/>';
-    yestSleeps.forEach(function(sp) {
-      var yx = padL + (sp[0] / 24) * cW;
-      var yw = Math.max(4, ((sp[1] - sp[0]) / 24) * cW);
-      svg += '<rect x="' + yx.toFixed(1) + '" y="' + (yestY + 3) + '" width="' + yw.toFixed(1) + '" height="' + (yestH - 6) + '" rx="4" fill="' + yestSleepColor + '" opacity="0.62"/>';
-    });
+    svg += '<rect x="2" y="' + yestY + '" width="35" height="' + yestH + '" rx="6" fill="' + yestBg + '" stroke="' + divColor + '" stroke-width="1"/>';
+    svg += '<text x="19.5" y="' + (yestY + yestH / 2 + 3.8).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + textColor + '">昨日</text>';
+    svg += '<rect x="' + padL + '" y="' + yestY + '" width="' + cW + '" height="' + yestH + '" rx="7" fill="' + yestBg + '"/>';
+
+    if (yestRow) {
+      (yestRow.sleeps || []).forEach(function(sp) {
+        var yx = padL + (sp[0] / 24) * cW;
+        var yw = Math.max(4, ((sp[1] - sp[0]) / 24) * cW);
+        svg += '<rect x="' + yx.toFixed(1) + '" y="' + (yestY + 2) + '" width="' + yw.toFixed(1) + '" height="' + (yestH - 4) + '" rx="5" fill="' + yestSleepColor + '" opacity="0.52"/>';
+      });
+      (yestRow.milks || []).forEach(function(mh) {
+        var mx = padL + (mh / 24) * cW;
+        svg += '<text x="' + mx.toFixed(1) + '" y="' + (yestY + 12) + '" text-anchor="middle" font-size="11" opacity="0.88">🍼</text>';
+      });
+      var prevYd = -99;
+      (yestRow.diapers || []).forEach(function(dh) {
+        if (Math.abs(dh - prevYd) < 0.04) return;
+        prevYd = dh;
+        var dx2 = padL + (dh / 24) * cW;
+        svg += '<text x="' + dx2.toFixed(1) + '" y="' + (yestY + yestH - 3) + '" text-anchor="middle" font-size="10.5" opacity="0.88">🩲</text>';
+      });
+    }
 
     var now = new Date();
     var nowH = now.getHours() + now.getMinutes() / 60;
     var nowX = padL + (nowH / 24) * cW;
-    svg += '<line x1="' + nowX.toFixed(1) + '" y1="12" x2="' + nowX.toFixed(1) + '" y2="' + (yestY + yestH + 1) + '" stroke="' + nowRed + '" stroke-width="2"/>';
+    svg += '<line x1="' + nowX.toFixed(1) + '" y1="13" x2="' + nowX.toFixed(1) + '" y2="' + (yestY + yestH + 2) + '" stroke="' + nowRed + '" stroke-width="2.2"/>';
     var pillX = Math.max(padL + 16, Math.min(W - padR - 16, nowX));
     svg += '<rect x="' + (pillX - 16).toFixed(1) + '" y="0" width="32" height="14" rx="7" fill="' + nowRed + '"/>';
     svg += '<text x="' + pillX.toFixed(1) + '" y="10.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">いま</text>';
@@ -1234,37 +1275,41 @@
   function renderRhythmChart() {
     var box = document.getElementById('rhythmChartBox');
     if (!box || !DATA || !DATA.week) return;
-    var W = Math.max(280, Math.round(box.clientWidth || 480)), H = Math.max(130, Math.round(box.clientHeight || 180)), padL = 44, padR = 12, padT = 8, padB = 20;
+    var W = Math.max(360, Math.round(box.clientWidth || 900));
+    var H = Math.max(150, Math.round(box.clientHeight || 220));
+    var padL = 48, padR = 14, padT = 8, padB = 22;
     var cW = W - padL - padR, cH = H - padT - padB;
     var dark = isDark();
     var textColor = dark ? '#94a3b8' : '#5a6574';
-    var gridColor = dark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.07)';
+    var gridColor = dark ? 'rgba(255,255,255,0.09)' : 'rgba(15,23,42,0.08)';
     var sleepColor = dark ? '#818cf8' : '#6366f1';
-    var milkColor = dark ? '#fb923c' : '#ea580c';
-    var diaperColor = dark ? '#22c55e' : '#16a34a';
     var days = DATA.week.rhythm || [];
 
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '">';
-    [0, 6, 12, 18, 24].forEach(function(h) {
+    [0, 3, 6, 9, 12, 15, 18, 21, 24].forEach(function(h) {
       var x = padL + (h / 24) * cW;
-      svg += '<line x1="' + x + '" y1="' + padT + '" x2="' + x + '" y2="' + (padT + cH) + '" stroke="' + gridColor + '" stroke-width="1"/>';
-      svg += '<text x="' + x + '" y="' + (H - 4) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + textColor + '">' + h + '</text>';
+      svg += '<line x1="' + x.toFixed(1) + '" y1="' + padT + '" x2="' + x.toFixed(1) + '" y2="' + (padT + cH) + '" stroke="' + gridColor + '" stroke-width="1"/>';
+      svg += '<text x="' + x.toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + textColor + '">' + h + '時</text>';
     });
     var rowH = cH / Math.max(1, days.length);
+    var barH = Math.max(12, Math.min(20, rowH * 0.54));
     days.forEach(function(row, idx) {
       var cy = padT + idx * rowH + rowH / 2;
-      svg += '<text x="' + (padL - 6) + '" y="' + (cy + 3.5) + '" text-anchor="end" font-size="11" font-weight="700" fill="' + textColor + '">' + esc(row.label) + '</text>';
-      svg += '<rect x="' + padL + '" y="' + (cy - 5) + '" width="' + cW + '" height="10" rx="5" fill="' + gridColor + '"/>';
+      svg += '<text x="' + (padL - 8) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-size="12" font-weight="800" fill="' + textColor + '">' + esc(row.label) + '</text>';
+      svg += '<rect x="' + padL + '" y="' + (cy - barH / 2).toFixed(1) + '" width="' + cW + '" height="' + barH.toFixed(1) + '" rx="6" fill="' + gridColor + '"/>';
       (row.sleeps || []).forEach(function(s) {
         var sx = padL + (s[0] / 24) * cW;
-        var sw = Math.max(2, ((s[1] - s[0]) / 24) * cW);
-        svg += '<rect x="' + sx.toFixed(1) + '" y="' + (cy - 5) + '" width="' + sw.toFixed(1) + '" height="10" rx="4" fill="' + sleepColor + '" opacity="0.72"/>';
+        var sw = Math.max(3, ((s[1] - s[0]) / 24) * cW);
+        svg += '<rect x="' + sx.toFixed(1) + '" y="' + (cy - barH / 2).toFixed(1) + '" width="' + sw.toFixed(1) + '" height="' + barH.toFixed(1) + '" rx="5" fill="' + sleepColor + '" opacity="0.72"/>';
       });
       (row.milks || []).forEach(function(m) {
-        svg += '<circle cx="' + (padL + (m / 24) * cW).toFixed(1) + '" cy="' + cy + '" r="3.6" fill="' + milkColor + '"/>';
+        svg += '<text x="' + (padL + (m / 24) * cW).toFixed(1) + '" y="' + (cy + 2).toFixed(1) + '" text-anchor="middle" font-size="12.5">🍼</text>';
       });
+      var prevD = -99;
       (row.diapers || []).forEach(function(dp) {
-        svg += '<circle cx="' + (padL + (dp / 24) * cW).toFixed(1) + '" cy="' + (cy + 6) + '" r="2.2" fill="' + diaperColor + '"/>';
+        if (Math.abs(dp - prevD) < 0.04) return;
+        prevD = dp;
+        svg += '<text x="' + (padL + (dp / 24) * cW).toFixed(1) + '" y="' + (cy + barH / 2 + 2).toFixed(1) + '" text-anchor="middle" font-size="11.5">🩲</text>';
       });
     });
     svg += '</svg>';
@@ -1275,40 +1320,70 @@
     var box = document.getElementById('milkWeekBox');
     if (!box || !DATA || !DATA.week) return;
     var W = Math.max(240, Math.round(box.clientWidth || 360));
-    var H = Math.max(150, Math.round(box.clientHeight || 220));
-    var padL = 8, padR = 8, padT = 22, padB = 22;
+    var H = Math.max(160, Math.round(box.clientHeight || 230));
+    var padL = 34, padR = 8, padT = 36, padB = 22;
     var cW = W - padL - padR, cH = H - padT - padB;
     var dark = isDark();
     var textColor = dark ? '#94a3b8' : '#5a6574';
     var titleColor = dark ? '#f3f5f8' : '#15191e';
+    var gridColor = dark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)';
     var data = DATA.week.milkDays || [];
-    var maxMl = 300;
+    var avg7 = (DATA.avg7 && DATA.avg7.milkMl) ? DATA.avg7.milkMl : null;
+
+    var maxMl = Math.max(400, avg7 || 0);
     data.forEach(function(r) { if ((r.totalMl || 0) > maxMl) maxMl = r.totalMl; });
     maxMl = Math.ceil(maxMl / 100) * 100 + 80;
 
     var step = cW / Math.max(1, data.length);
-    var bw = step * 0.66;
-    var gap = 2;
+    var bw = step * 0.68;
+    var gap = 1.8;
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '">';
+
+    svg += '<text x="2" y="12" font-size="9.5" font-weight="800" fill="' + textColor + '">ml/回</text>';
+    for (var gi = 0; gi <= 3; gi++) {
+      var gv = Math.round((maxMl * gi) / 3 / 100) * 100;
+      var gy = padT + cH - (gv / maxMl) * cH;
+      svg += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" stroke="' + gridColor + '" stroke-width="1"/>';
+      svg += '<text x="' + (padL - 4) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.5" font-weight="700" fill="' + textColor + '">' + gv + '</text>';
+    }
+
     data.forEach(function(r, i) {
       var x = padL + i * step + (step - bw) / 2;
-      var curY = padT + cH;
+      var cx = x + bw / 2;
       var feeds = r.feeds || [];
+      var cnt = feeds.length;
+      var avgPerFeed = cnt > 0 ? Math.round(r.totalMl / cnt) : 0;
+      if (avgPerFeed > 0) {
+        svg += '<text x="' + cx.toFixed(1) + '" y="12" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + textColor + '">' + avgPerFeed + '</text>';
+      }
+
+      var curY = padT + cH;
       feeds.forEach(function(ml, idx) {
-        var bh = Math.max(7, (ml / maxMl) * cH - gap);
+        var bh = Math.max(6, (ml / maxMl) * cH - gap);
         curY -= bh;
-        var fill = idx % 2 === 0 ? (dark ? '#60a5fa' : '#3b66f5') : (dark ? '#3b82f6' : '#6085fa');
-        svg += '<rect x="' + x.toFixed(1) + '" y="' + curY.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="3.5" fill="' + fill + '" opacity="' + (i === data.length - 1 ? '0.84' : '0.96') + '"/>';
+        var fill = idx % 2 === 0 ? (dark ? '#fb923c' : '#f97316') : (dark ? '#fdba74' : '#fb923c');
+        svg += '<rect x="' + x.toFixed(1) + '" y="' + curY.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="3" fill="' + fill + '" opacity="' + (i === data.length - 1 ? '0.84' : '0.95') + '"/>';
         if (bh >= 12) {
-          svg += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (curY + bh / 2 + 3.2).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">' + ml + '</text>';
+          svg += '<text x="' + cx.toFixed(1) + '" y="' + (curY + bh / 2 + 3.2).toFixed(1) + '" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">' + ml + '</text>';
         }
         curY -= gap;
       });
       if (r.totalMl > 0) {
-        svg += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (curY - 4).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + titleColor + '">' + r.totalMl + '</text>';
+        svg += '<text x="' + cx.toFixed(1) + '" y="' + (curY - 4).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + titleColor + '">' + r.totalMl + '</text>';
       }
-      svg += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + textColor + '">' + esc(r.label) + '</text>';
+      if (cnt > 0) {
+        var badgeY = padT + cH - 16;
+        svg += '<rect x="' + (x + 2).toFixed(1) + '" y="' + badgeY.toFixed(1) + '" width="' + Math.max(18, bw - 4).toFixed(1) + '" height="14" rx="4" fill="' + (dark ? 'rgba(15,23,42,0.72)' : 'rgba(255,255,255,0.86)') + '"/>';
+        svg += '<text x="' + cx.toFixed(1) + '" y="' + (badgeY + 10.5).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + titleColor + '">' + cnt + '回</text>';
+      }
+      svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + textColor + '">' + esc(r.label) + '</text>';
     });
+
+    if (avg7 && avg7 > 0) {
+      var ay = padT + cH - (avg7 / maxMl) * cH;
+      svg += '<line x1="' + padL + '" y1="' + ay.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + ay.toFixed(1) + '" stroke="' + (dark ? '#fde047' : '#b45309') + '" stroke-width="1.8" stroke-dasharray="5,4"/>';
+    }
+
     svg += '</svg>';
     box.innerHTML = svg;
   }
@@ -1676,7 +1751,7 @@
   function tickClock() {
     var now = new Date();
     var w = ['日','月','火','水','木','金','土'][now.getDay()];
-    document.getElementById('clock').textContent = (now.getMonth() + 1) + '/' + now.getDate() + '(' + w + ') ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    document.getElementById('clock').textContent = now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDate() + '(' + w + ') ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
   }
 
   function startApp() {
@@ -1688,7 +1763,7 @@
       tickClock();
       setInterval(tickClock, 15000);
       setInterval(renderAll, 30000);
-      setInterval(function() { loadData(false); }, 5 * 60 * 1000);
+      setInterval(function() { loadData(false); }, 3 * 60 * 1000);
       setInterval(loadWeather, 30 * 60 * 1000);
       loadWeather();
     }
