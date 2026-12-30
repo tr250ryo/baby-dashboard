@@ -1,11 +1,25 @@
-https:{
+{
   "name": "育児ダッシュボード",
   "short_name": "育児ログ",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f2ee",
-  "theme_color": "#f4f2ee",
+  "orientation": "landscape",
+  "background_color": "#eceff3",
+  "theme_color": "#eceff3",
   "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
     {
       "src": "icon.svg",
       "sizes": "any",
