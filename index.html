@@ -15,16 +15,17 @@
   :root {
     --bg: #eceff3;
     --surface: #ffffff;
-    --surface-sub: rgba(15, 23, 42, 0.05);
+    --surface-sub: rgba(15, 23, 42, 0.055);
     --card-milk: #fff7f0;
     --card-diaper: #f0fbf5;
+    --card-sleep: #f2f3fe;
     --card-env: #f0f7fe;
     --card-poop: #fdf8ee;
     --card-stock-m: #fffaf4;
     --card-stock-d: #f3faf7;
     --text: #15191e;
     --muted: #5a6574;
-    --border: rgba(15, 23, 42, 0.09);
+    --border: rgba(15, 23, 42, 0.10);
     --shadow: 0 2px 10px rgba(15, 23, 42, 0.045);
     --accent: #3b66f5;
     --ok: #16a34a;
@@ -36,6 +37,7 @@
     --sleep: #6366f1;
     --pee: #0ea5e9;
     --poop: #d97706;
+    --bath: #a855f7;
     --dot-empty: rgba(15, 23, 42, 0.14);
     --track: rgba(15, 23, 42, 0.09);
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -46,13 +48,14 @@
     --surface-sub: rgba(255, 255, 255, 0.07);
     --card-milk: #231c18;
     --card-diaper: #16231d;
+    --card-sleep: #1b1d2b;
     --card-env: #15202b;
     --card-poop: #231f17;
     --card-stock-m: #211c19;
     --card-stock-d: #17211d;
     --text: #f3f5f8;
     --muted: #9aa5b4;
-    --border: rgba(255, 255, 255, 0.09);
+    --border: rgba(255, 255, 255, 0.10);
     --shadow: 0 2px 12px rgba(0, 0, 0, 0.38);
     --ok: #22c55e;
     --warn: #fbbf24;
@@ -63,6 +66,7 @@
     --sleep: #818cf8;
     --pee: #38bdf8;
     --poop: #f59e0b;
+    --bath: #c084fc;
     --dot-empty: rgba(255, 255, 255, 0.16);
     --track: rgba(255, 255, 255, 0.12);
   }
@@ -82,10 +86,10 @@
     border-radius: 20px; padding: 24px; box-shadow: var(--shadow);
   }
   .setup-box h2 { font-size: 20px; margin-bottom: 8px; }
-  .form-row { display: flex; gap: 8px; align-items: center; margin: 10px 0; flex-wrap: wrap; }
+  .form-row { display: flex; gap: 8px; align-items: center; margin: 8px 0; flex-wrap: wrap; }
   input {
     border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    padding: 8px 10px; border-radius: 10px; font-size: 15px; width: 130px;
+    padding: 7px 10px; border-radius: 10px; font-size: 15px; width: 120px; font-weight: 700;
   }
   input.wide { width: 100%; }
   .err-text { color: var(--over); font-size: 14px; font-weight: 700; margin-top: 8px; }
@@ -93,20 +97,29 @@
   .app {
     display: flex; flex-direction: column;
     width: 100%; height: 100dvh;
-    padding: 9px 14px 7px; gap: 8px;
+    padding: 8px 13px 6px; gap: 7px;
   }
 
   header {
     display: flex; align-items: center; justify-content: space-between;
-    height: 34px; flex-shrink: 0;
+    height: 36px; flex-shrink: 0; gap: 10px;
   }
-  .h-left { display: flex; align-items: center; gap: 10px; }
-  .clock { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .h-left { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
+  .h-center {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    min-width: 0; overflow: hidden;
+  }
+  .avg-note {
+    font-size: 13px; font-weight: 700; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 3px 12px; border-radius: 999px; white-space: nowrap;
+  }
+  .clock { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
   .chip {
-    font-size: 13.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+    font-size: 14px; font-weight: 800; padding: 3px 11px; border-radius: 999px;
     background: var(--surface); border: 1px solid var(--border); color: var(--text);
   }
-  .sync-status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .sync-status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
   .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18); }
   .spinner {
     width: 13px; height: 13px; border: 2px solid var(--border); border-top-color: var(--accent);
@@ -114,9 +127,9 @@
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  .h-right { display: flex; align-items: center; gap: 7px; }
+  .h-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
   .icon-btn {
-    height: 33px; min-width: 33px; padding: 0 10px;
+    height: 34px; min-width: 34px; padding: 0 11px;
     border-radius: 10px; border: 1px solid var(--border);
     background: var(--surface); color: var(--text);
     font-size: 13.5px; font-weight: 700; cursor: pointer;
@@ -130,6 +143,11 @@
     transition: transform 0.18s var(--ease);
   }
   .primary-btn:active { transform: scale(0.95); }
+  .sub-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    padding: 7px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+  .sub-btn:active { transform: scale(0.95); }
 
   .pager {
     flex: 1; min-height: 0; display: flex;
@@ -141,48 +159,54 @@
   .page {
     flex: 0 0 100%; width: 100%; height: 100%;
     scroll-snap-align: start; scroll-snap-stop: always;
-    display: flex; flex-direction: column; gap: 9px;
+    display: flex; flex-direction: column; gap: 8px;
   }
 
   .card {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 18px; box-shadow: var(--shadow);
-    padding: 12px 15px; display: flex; flex-direction: column; justify-content: space-between;
+    border-radius: 16px; box-shadow: var(--shadow);
+    padding: 10px 13px; display: flex; flex-direction: column; justify-content: space-between;
     position: relative; overflow: hidden;
     transition: transform 0.2s var(--ease), background-color 0.3s var(--ease), border-color 0.3s var(--ease);
   }
-  .card.milk { background: var(--card-milk); border-color: rgba(234, 88, 12, 0.15); }
-  .card.diaper { background: var(--card-diaper); border-color: rgba(22, 163, 74, 0.15); }
-  .card.env { background: var(--card-env); border-color: rgba(2, 132, 199, 0.15); }
-  .card.poop { background: var(--card-poop); border-color: rgba(217, 119, 6, 0.15); }
-  .card.stock-m { background: var(--card-stock-m); border-color: rgba(234, 88, 12, 0.13); }
-  .card.stock-d { background: var(--card-stock-d); border-color: rgba(22, 163, 74, 0.13); }
+  .card.milk { background: var(--card-milk); border-color: rgba(234, 88, 12, 0.18); }
+  .card.diaper { background: var(--card-diaper); border-color: rgba(22, 163, 74, 0.18); }
+  .card.sleep { background: var(--card-sleep); border-color: rgba(99, 102, 241, 0.18); }
+  .card.env { background: var(--card-env); border-color: rgba(2, 132, 199, 0.18); }
+  .card.poop { background: var(--card-poop); border-color: rgba(217, 119, 6, 0.18); }
+  .card.stock-m { background: var(--card-stock-m); border-color: rgba(234, 88, 12, 0.15); }
+  .card.stock-d { background: var(--card-stock-d); border-color: rgba(22, 163, 74, 0.15); }
   .card.tap { cursor: pointer; }
-  .card.tap:active { transform: scale(0.975); }
+  .card.tap:active { transform: scale(0.98); }
 
   .t-label {
-    font-size: 14.5px; font-weight: 800; color: var(--muted);
+    font-size: clamp(16.5px, 1.7vw, 19px); font-weight: 800; color: var(--text);
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    line-height: 1.2;
   }
   .t-hero {
-    font-size: clamp(26px, 2.9vw, 33px); font-weight: 800; line-height: 1.1;
+    font-size: clamp(25px, 2.7vw, 32px); font-weight: 800; line-height: 1.08;
     letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
     transition: color 0.3s var(--ease);
   }
-  .t-sub { font-size: clamp(16px, 1.6vw, 18px); font-weight: 800; font-variant-numeric: tabular-nums; }
-  .t-meta { font-size: clamp(14.5px, 1.45vw, 15.5px); font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .t-sub { font-size: clamp(14.5px, 1.45vw, 16.5px); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .t-meta { font-size: clamp(13px, 1.3vw, 14.5px); font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-  .p1-top { flex: 58; min-height: 0; display: grid; grid-template-columns: 44fr 56fr; gap: 9px; }
-  .p1-top-left { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; min-height: 0; }
-  .p1-bottom { flex: 32; min-height: 0; display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 9px; }
+  .p1-top { flex: 59; min-height: 0; display: grid; grid-template-columns: 52fr 48fr; gap: 8px; }
+  .p1-left-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; min-height: 0; }
+  .p1-bottom { flex: 21; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
   .tl-strip {
-    height: 54px; flex-shrink: 0;
+    height: 78px; flex-shrink: 0;
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: 15px; box-shadow: var(--shadow);
-    padding: 4px 14px; display: flex; align-items: center; gap: 10px;
+    border-radius: 16px; box-shadow: var(--shadow);
+    padding: 6px 13px 4px; display: flex; flex-direction: column; gap: 2px;
   }
-  .tl-svg-wrap { flex: 1; height: 100%; position: relative; }
+  .tl-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    flex-shrink: 0;
+  }
+  .tl-svg-wrap { flex: 1; min-height: 0; position: relative; }
   .tl-svg-wrap svg { width: 100%; height: 100%; display: block; overflow: visible; }
   .tl-hit { cursor: pointer; }
 
@@ -206,8 +230,8 @@
   .bubble-main { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .bubble-memo { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--border); font-size: 13.5px; font-weight: 700; color: var(--temp); }
 
-  .prog-wrap { margin: 7px 0 3px; }
-  .prog-track { width: 100%; height: 11px; border-radius: 999px; background: var(--track); overflow: hidden; }
+  .prog-wrap { margin: 4px 0 2px; }
+  .prog-track { width: 100%; height: 9px; border-radius: 999px; background: var(--track); overflow: hidden; }
   .prog-fill { height: 100%; border-radius: 999px; transition: width 0.6s var(--ease), background-color 0.35s var(--ease); }
   .st-ok { color: var(--text); }
   .st-warn { color: var(--warn); }
@@ -216,20 +240,32 @@
   .bg-warn { background: var(--warn); }
   .bg-over { background: var(--over); }
 
-  .elapsed-unit { font-size: 15px; font-weight: 700; color: var(--muted); margin-left: 3px; }
-  .badge-pill { font-size: 14px; font-weight: 800; padding: 3px 9px; border-radius: 10px; background: var(--surface-sub); color: var(--text); }
-  .memo-ic { font-size: 14px; padding: 2px 7px; border-radius: 8px; background: rgba(234, 88, 12, 0.13); color: var(--temp); font-weight: 800; }
-  .meta-stack { display: flex; flex-direction: column; gap: 3px; }
+  .elapsed-unit { font-size: 14px; font-weight: 700; color: var(--muted); margin-left: 3px; }
+  .badge-pill { font-size: 13px; font-weight: 800; padding: 2px 8px; border-radius: 9px; background: var(--surface-sub); color: var(--text); }
+  .sleep-pill { font-size: 13px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: rgba(99, 102, 241, 0.16); color: var(--sleep); }
+  .sleep-pill.awake { background: rgba(234, 88, 12, 0.14); color: var(--temp); }
+  .memo-ic { font-size: 13px; padding: 2px 6px; border-radius: 7px; background: rgba(234, 88, 12, 0.13); color: var(--temp); font-weight: 800; }
+  .meta-stack { display: flex; flex-direction: column; gap: 2px; }
+  .mini-chips { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; overflow: hidden; margin-top: 1px; }
+  .mini-chip {
+    font-size: 12px; font-weight: 800; padding: 1px 6px; border-radius: 6px;
+    background: var(--surface-sub); color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .temp-row {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+    padding-top: 4px; border-top: 1px solid var(--border);
+  }
+  .temp-val { font-size: 18px; font-weight: 800; color: var(--temp); font-variant-numeric: tabular-nums; }
 
-  .env-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; margin-bottom: 2px; }
-  .env-kpis { display: flex; align-items: center; gap: 13px; flex-wrap: wrap; }
-  .env-metric { display: inline-flex; align-items: baseline; gap: 5px; }
+  .env-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0; margin-bottom: 2px; }
+  .env-kpis { display: flex; align-items: center; gap: 11px; flex-wrap: wrap; }
+  .env-metric { display: inline-flex; align-items: baseline; gap: 4px; }
   .env-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; transform: translateY(-2px); }
-  .env-val { font-size: clamp(23px, 2.6vw, 29px); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
-  .env-unit { font-size: 14.5px; font-weight: 700; color: var(--muted); }
+  .env-val { font-size: clamp(23px, 2.5vw, 28px); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+  .env-unit { font-size: 14px; font-weight: 700; color: var(--muted); }
   .humi-pill {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
     background: rgba(2, 132, 199, 0.14); color: var(--humi);
   }
   .humi-pill.off { background: var(--surface-sub); color: var(--muted); }
@@ -238,40 +274,42 @@
   .chart-box svg { width: 100%; height: 100%; display: block; }
   .env-legend {
     display: flex; align-items: center; justify-content: space-between;
-    font-size: 12.5px; font-weight: 700; color: var(--muted); padding-top: 2px; flex-shrink: 0;
+    font-size: 12px; font-weight: 700; color: var(--muted); padding-top: 2px; flex-shrink: 0;
   }
-  .leg-group { display: flex; align-items: center; gap: 10px; }
+  .leg-group { display: flex; align-items: center; gap: 9px; }
   .leg-item { display: inline-flex; align-items: center; gap: 4px; }
   .swatch { width: 10px; height: 7px; border-radius: 3px; display: inline-block; }
   .swatch-halo { width: 14px; height: 8px; border-radius: 999px; display: inline-block; border: 2.5px solid #22d3ee; background: #0284c7; }
 
-  .pp-rows { display: flex; flex-direction: column; justify-content: center; gap: 10px; flex: 1; }
-  .pp-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .pp-ic { font-size: 21px; width: 26px; text-align: center; flex-shrink: 0; }
-  .pp-dots { display: flex; align-items: center; gap: 6px; flex: 1; overflow: hidden; }
-  .pp-dot { width: 13px; height: 13px; border-radius: 50%; flex-shrink: 0; }
+  .pp-rows { display: flex; flex-direction: column; justify-content: center; gap: 8px; flex: 1; }
+  .pp-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .pp-ic { font-size: 19px; width: 24px; text-align: center; flex-shrink: 0; }
+  .pp-dots { display: flex; align-items: center; gap: 5px; flex: 1; overflow: hidden; }
+  .pp-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
   .pp-dot.pee { background: var(--pee); }
   .pp-dot.poop { background: var(--poop); }
   .pp-dot.empty { background: var(--dot-empty); }
-  .pp-num { font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 28px; text-align: right; }
+  .pp-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 24px; text-align: right; }
 
-  .stock-head { display: flex; align-items: center; justify-content: space-between; }
+  .stock-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .plus-btn {
-    width: 32px; height: 32px; border-radius: 10px;
+    width: 30px; height: 30px; border-radius: 9px;
     border: 1px solid var(--border); background: var(--surface);
-    color: var(--text); font-size: 20px; font-weight: 800; line-height: 1;
+    color: var(--text); font-size: 19px; font-weight: 800; line-height: 1;
     display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    flex-shrink: 0;
   }
-  .stock-main { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-  .low-badge { font-size: 12.5px; font-weight: 800; padding: 3px 8px; border-radius: 8px; background: rgba(217, 119, 6, 0.16); color: var(--warn); }
-  .stock-sub-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .stock-body { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .stock-left { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .stock-right { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+  .low-badge { font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 8px; background: rgba(217, 119, 6, 0.16); color: var(--warn); }
 
-  .p2-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; }
+  .p2-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 9px; }
   .seg-btn { display: inline-flex; background: var(--surface-sub); border-radius: 9px; padding: 2px; border: 1px solid var(--border); }
   .seg-btn button { border: none; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 700; padding: 3px 9px; border-radius: 7px; cursor: pointer; }
   .seg-btn button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
 
-  .dots { display: flex; align-items: center; justify-content: center; gap: 8px; height: 14px; flex-shrink: 0; }
+  .dots { display: flex; align-items: center; justify-content: center; gap: 8px; height: 12px; flex-shrink: 0; }
   .dot {
     width: 7px; height: 7px; border-radius: 999px; background: var(--muted); opacity: 0.35; cursor: pointer;
     transition: width 0.32s var(--ease), opacity 0.32s var(--ease), background-color 0.32s var(--ease);
@@ -287,10 +325,10 @@
   }
   .overlay.open { opacity: 1; pointer-events: auto; }
   .modal {
-    width: min(560px, 90vw); max-height: 82dvh;
+    width: min(580px, 92vw); max-height: 86dvh;
     background: var(--surface); border: 1px solid var(--border);
     border-radius: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-    padding: 18px 20px; display: flex; flex-direction: column; gap: 12px;
+    padding: 16px 20px; display: flex; flex-direction: column; gap: 10px;
     transform: translateY(18px) scale(0.95); transition: transform 0.3s var(--ease); overflow: hidden;
   }
   .overlay.open .modal { transform: translateY(0) scale(1); }
@@ -298,11 +336,11 @@
   .modal-title { font-size: 18px; font-weight: 800; }
   .close-btn { width: 32px; height: 32px; border-radius: 999px; border: none; background: var(--surface-sub); color: var(--text); font-size: 16px; font-weight: 700; cursor: pointer; }
   .modal-body { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
-  .log-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--surface-sub); font-size: 14.5px; font-weight: 700; }
+  .log-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-radius: 12px; background: var(--surface-sub); font-size: 14.5px; font-weight: 700; }
   .memo-box { padding: 10px 12px; border-radius: 12px; background: rgba(234, 88, 12, 0.12); color: var(--temp); font-size: 14px; font-weight: 700; }
-  .stock-edit-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--surface-sub); }
-  .qty-ctrl { display: flex; align-items: center; gap: 10px; }
-  .qty-btn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 20px; font-weight: 800; cursor: pointer; }
+  .stock-edit-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--surface-sub); flex-wrap: wrap; }
+  .qty-ctrl { display: flex; align-items: center; gap: 7px; }
+  .qty-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 19px; font-weight: 800; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -323,6 +361,9 @@
       <div class="chip" id="babyDays">生後 -- 日</div>
       <div class="sync-status" id="syncPill"><span class="spinner"></span><span>読み込み中</span></div>
     </div>
+    <div class="h-center">
+      <span class="avg-note">※平均値は直近7日間のデータ</span>
+    </div>
     <div class="h-right">
       <button class="icon-btn" id="btnSync" title="今すぐ更新">🔄 更新</button>
       <button class="icon-btn" id="btnDark" title="ダークモード">🌙</button>
@@ -333,19 +374,23 @@
   <div class="pager" id="pager">
     <section class="page">
       <div class="p1-top">
-        <div class="p1-top-left">
+        <div class="p1-left-grid">
           <div class="card milk tap" id="cardMilk">
             <div class="t-label">
               <span>🍼 ミルク</span>
-              <span class="memo-ic hidden" id="milkMemoBadge">📝</span>
+              <div style="display:flex; gap:5px; align-items:center;">
+                <span class="memo-ic hidden" id="milkMemoBadge">📝</span>
+                <span class="badge-pill" id="milkNextBadge">次回 --:--</span>
+              </div>
             </div>
             <div>
               <div class="t-hero st-ok" id="milkElapsed">--<span class="elapsed-unit">経過</span></div>
               <div class="prog-wrap"><div class="prog-track"><div class="prog-fill bg-ok" id="milkBar" style="width:0%;"></div></div></div>
             </div>
             <div class="meta-stack">
-              <div class="t-meta" id="milkAvgLine">平均 -- ・ --</div>
               <div class="t-sub" id="milkTodayLine">今日 --ml・--回</div>
+              <div class="t-meta" id="milkAvgLine">平均 -- ・ --</div>
+              <div class="mini-chips" id="milkRecentChips"></div>
             </div>
           </div>
 
@@ -362,9 +407,34 @@
               <div class="prog-wrap"><div class="prog-track"><div class="prog-fill bg-ok" id="diaperBar" style="width:0%;"></div></div></div>
             </div>
             <div class="meta-stack">
-              <div class="t-meta" id="diaperAvgLine">平均 --</div>
               <div class="t-sub" id="diaperLastText">前回 --</div>
+              <div class="t-meta" id="diaperPoopLine">最終💩 --</div>
+              <div class="t-meta" id="diaperAvgLine">平均 --</div>
             </div>
+          </div>
+
+          <div class="card sleep tap" id="cardSleep">
+            <div class="t-label">
+              <span>😴 睡眠・体温</span>
+              <span class="sleep-pill" id="sleepStatePill">--</span>
+            </div>
+            <div>
+              <div class="t-hero st-ok" id="sleepElapsed">--<span class="elapsed-unit">経過</span></div>
+              <div class="t-meta" id="sleepTodayLine" style="margin-top:3px;">今日 --（平均 --）</div>
+            </div>
+            <div class="temp-row">
+              <span class="t-meta" id="tempTimeLabel">🌡️ 体温 --</span>
+              <span class="temp-val" id="tempValLabel">--.-°C</span>
+            </div>
+          </div>
+
+          <div class="card poop tap" id="cardPoop">
+            <div class="t-label">
+              <span>💧💩 おしっこ・うんち</span>
+              <span class="t-meta" style="font-size:12px;">●平均目安</span>
+            </div>
+            <div class="pp-rows" id="ppRows"></div>
+            <div class="t-meta" id="ppAvgLine">7日平均 💧-- / 💩--</div>
           </div>
         </div>
 
@@ -401,28 +471,35 @@
       </div>
 
       <div class="tl-strip">
-        <span class="t-label" style="white-space:nowrap;">⏱ 今日</span>
+        <div class="tl-head">
+          <span class="t-label" style="font-size:15.5px;">⏱ 今日のタイムライン</span>
+          <div class="leg-group" style="font-size:12px; font-weight:700; color:var(--muted);">
+            <span class="leg-item"><span class="swatch" style="background: var(--sleep);"></span>睡眠</span>
+            <span class="leg-item"><span class="swatch" style="background: var(--temp);"></span>ミルク</span>
+            <span class="leg-item"><span class="swatch" style="background: var(--pee);"></span>おしっこ</span>
+            <span class="leg-item"><span class="swatch" style="background: var(--poop);"></span>うんち</span>
+            <span class="leg-item"><span class="swatch" style="background: var(--bath);"></span>お風呂</span>
+          </div>
+        </div>
         <div class="tl-svg-wrap" id="tlStripBox"></div>
       </div>
 
       <div class="p1-bottom">
-        <div class="card poop tap" id="cardPoop">
-          <div class="t-label"><span>今日のおしっこ・うんち</span><span class="t-meta" style="font-size:13px;">●＝平均目安</span></div>
-          <div class="pp-rows" id="ppRows"></div>
-        </div>
-
         <div class="card stock-m tap" id="cardStockMilk">
           <div class="stock-head">
             <span class="t-label" id="milkStockName">🍼 すこやか在庫</span>
             <button class="plus-btn" title="在庫を編集">＋</button>
           </div>
-          <div class="stock-main">
-            <div class="t-hero" id="milkDays">あと --<span class="elapsed-unit">日分</span></div>
-            <span class="low-badge hidden" id="milkLowBadge">そろそろ</span>
-          </div>
-          <div class="stock-sub-row">
-            <span class="t-meta" id="milkRem">残 --ml</span>
-            <span class="t-meta" id="milkBought">購入 --</span>
+          <div class="stock-body">
+            <div class="stock-left">
+              <div class="t-hero" id="milkDays">あと --<span class="elapsed-unit">日分</span></div>
+              <span class="t-meta" id="milkUntil"></span>
+              <span class="low-badge hidden" id="milkLowBadge">そろそろ</span>
+            </div>
+            <div class="stock-right">
+              <span class="t-sub" id="milkRem">残 --ml</span>
+              <span class="t-meta" id="milkBought">購入 --</span>
+            </div>
           </div>
         </div>
 
@@ -431,13 +508,16 @@
             <span class="t-label" id="diaperStockName">🧷 おむつ在庫</span>
             <button class="plus-btn" title="在庫を編集">＋</button>
           </div>
-          <div class="stock-main">
-            <div class="t-hero" id="diaperDays">あと --<span class="elapsed-unit">日分</span></div>
-            <span class="low-badge hidden" id="diaperLowBadge">そろそろ</span>
-          </div>
-          <div class="stock-sub-row">
-            <span class="t-meta" id="diaperRem">残 --枚</span>
-            <span class="t-meta" id="diaperBought">購入 --</span>
+          <div class="stock-body">
+            <div class="stock-left">
+              <div class="t-hero" id="diaperDays">あと --<span class="elapsed-unit">日分</span></div>
+              <span class="t-meta" id="diaperUntil"></span>
+              <span class="low-badge hidden" id="diaperLowBadge">そろそろ</span>
+            </div>
+            <div class="stock-right">
+              <span class="t-sub" id="diaperRem">残 --枚</span>
+              <span class="t-meta" id="diaperBought">購入 --</span>
+            </div>
           </div>
         </div>
       </div>
@@ -752,6 +832,12 @@
     elBar.style.width = pct + '%';
   }
 
+  function fmtUntil(daysLeft) {
+    if (daysLeft == null || isNaN(daysLeft)) return '';
+    var dt = new Date(Date.now() + daysLeft * 86400000);
+    return '〜' + (dt.getMonth() + 1) + '/' + dt.getDate() + '頃';
+  }
+
   function renderAll() {
     if (!DATA) return;
     var d = DATA;
@@ -767,10 +853,17 @@
       var fEl = document.getElementById('milkElapsed');
       fEl.innerHTML = fmtDur(fMin) + '<span class="elapsed-unit">経過</span>';
       applyProgress(fEl, document.getElementById('milkBar'), fMin, fTarget);
+      var cfgFeedMin = (d.intervals && d.intervals.feedMin) ? Number(d.intervals.feedMin) : 180;
+      document.getElementById('milkNextBadge').textContent = '次回 ' + fmtHM(f.ms + cfgFeedMin * 60000);
       document.getElementById('milkMemoBadge').classList.toggle('hidden', !f.memo);
       document.getElementById('milkAvgLine').textContent = '平均 ' + fmtShortDur(d.latest.feedAvgMin) + ' ・ ' + (d.latest.feedAvgMl ? d.latest.feedAvgMl + 'ml' : '--');
     }
     document.getElementById('milkTodayLine').textContent = '今日 ' + (d.today.milkMl || 0) + 'ml・' + (d.today.feedCount || 0) + '回';
+    var recF = (d.recentLogs && d.recentLogs.feed) ? d.recentLogs.feed.slice(0, 3) : [];
+    document.getElementById('milkRecentChips').innerHTML = recF.map(function(x) {
+      var lbl = x.type === 'BreastFeeding' ? '母乳' : (x.value + 'ml');
+      return '<span class="mini-chip">' + fmtHM(x.ms) + ' ' + lbl + '</span>';
+    }).join('');
 
     if (d.latest.diaper) {
       var p = d.latest.diaper;
@@ -781,9 +874,43 @@
       applyProgress(pEl, document.getElementById('diaperBar'), pMin, pTarget);
       document.getElementById('diaperMemoBadge').classList.toggle('hidden', !p.memo);
       document.getElementById('diaperLastIcon').textContent = p.type === 'Poop' ? '💩' : '💧';
-      document.getElementById('diaperLastText').textContent = '前回 ' + (p.type === 'Poop' ? 'うんち' : 'おしっこ');
+      document.getElementById('diaperLastText').textContent = '前回 ' + fmtHM(p.ms) + '（' + (p.type === 'Poop' ? 'うんち' : 'おしっこ') + '）';
       document.getElementById('diaperAvgLine').textContent = '平均 ' + fmtShortDur(d.latest.diaperAvgMin);
     }
+    var lp = d.latest.poop;
+    if (lp) {
+      var lpMin = (nowMs - lp.ms) / 60000;
+      document.getElementById('diaperPoopLine').textContent = '最終💩 ' + fmtHM(lp.ms) + '（' + fmtShortDur(lpMin) + '前）';
+    } else {
+      document.getElementById('diaperPoopLine').textContent = '最終💩 --';
+    }
+
+    var ssObj = d.latest.sleepState;
+    var spPill = document.getElementById('sleepStatePill');
+    var spEl = document.getElementById('sleepElapsed');
+    if (ssObj && ssObj.sinceMs) {
+      var sMin = Math.max(0, (nowMs - ssObj.sinceMs) / 60000);
+      spPill.textContent = ssObj.sleeping ? '睡眠中' : '起床中';
+      spPill.className = 'sleep-pill' + (ssObj.sleeping ? '' : ' awake');
+      spEl.innerHTML = fmtDur(sMin) + '<span class="elapsed-unit">経過</span>';
+    } else {
+      spPill.textContent = '--';
+      spPill.className = 'sleep-pill';
+      spEl.innerHTML = '--<span class="elapsed-unit">経過</span>';
+    }
+    var avgSlTxt = d.avg7 && d.avg7.sleepMin != null ? fmtShortDur(d.avg7.sleepMin) : '--';
+    document.getElementById('sleepTodayLine').textContent = '今日 ' + fmtShortDur(d.today.sleepMin) + '（平均 ' + avgSlTxt + '）';
+    var lt = d.latest.temp;
+    if (lt && lt.value) {
+      var tDt = new Date(lt.ms);
+      document.getElementById('tempTimeLabel').textContent = '🌡️ 体温（' + (tDt.getMonth() + 1) + '/' + tDt.getDate() + ' ' + fmtHM(lt.ms) + '）';
+      document.getElementById('tempValLabel').textContent = Number(lt.value).toFixed(1) + '°C';
+    } else {
+      document.getElementById('tempTimeLabel').textContent = '🌡️ 体温 記録なし';
+      document.getElementById('tempValLabel').textContent = '--.-°C';
+    }
+
+    document.getElementById('ppAvgLine').textContent = '平均 💧' + (d.avg7.pee != null ? d.avg7.pee : '--') + '回 ／ 💩' + (d.avg7.poop != null ? d.avg7.poop : '--') + '回';
 
     if (d.env && d.env.latest) {
       var ev = d.env.latest;
@@ -804,24 +931,33 @@
 
     var mSt = getStockByKind('milk');
     if (mSt) {
+      document.getElementById('milkStockName').textContent = '🍼 ' + mSt.name;
       var mDays = mSt.daysLeft != null ? mSt.daysLeft : '--';
       var mDaysEl = document.getElementById('milkDays');
       mDaysEl.innerHTML = 'あと ' + mDays + '<span class="elapsed-unit">日分</span>';
       mDaysEl.className = 't-hero ' + (mSt.daysLeft != null && mSt.daysLeft <= 4 ? 'st-warn' : 'st-ok');
+      document.getElementById('milkUntil').textContent = fmtUntil(mSt.daysLeft);
       document.getElementById('milkLowBadge').classList.toggle('hidden', !(mSt.daysLeft != null && mSt.daysLeft <= 4));
-      var cans = (mSt.qty / 6100).toFixed(1);
-      document.getElementById('milkRem').textContent = '残 約' + Number(mSt.qty).toLocaleString() + 'ml (' + cans + '缶)';
+      var mPackSize = mSt.packSize || 6100;
+      var mPackLabel = mSt.packLabel || '缶';
+      var mPacks = (mSt.qty / mPackSize).toFixed(1);
+      document.getElementById('milkRem').textContent = '残 約' + Number(mSt.qty).toLocaleString() + mSt.unit + '（' + mPacks + mPackLabel + '）';
       document.getElementById('milkBought').textContent = '購入 ' + fmtBought(mSt.boughtDate);
     }
 
     var dSt = getStockByKind('diaper');
     if (dSt) {
+      document.getElementById('diaperStockName').textContent = '🧷 ' + dSt.name;
       var dDays = dSt.daysLeft != null ? dSt.daysLeft : '--';
       var dDaysEl = document.getElementById('diaperDays');
       dDaysEl.innerHTML = 'あと ' + dDays + '<span class="elapsed-unit">日分</span>';
       dDaysEl.className = 't-hero ' + (dSt.daysLeft != null && dSt.daysLeft <= 4 ? 'st-warn' : 'st-ok');
+      document.getElementById('diaperUntil').textContent = fmtUntil(dSt.daysLeft);
       document.getElementById('diaperLowBadge').classList.toggle('hidden', !(dSt.daysLeft != null && dSt.daysLeft <= 4));
-      document.getElementById('diaperRem').textContent = '残 約' + Number(dSt.qty).toLocaleString() + '枚';
+      var dPackSize = dSt.packSize || 88;
+      var dPackLabel = dSt.packLabel || 'パック';
+      var dPacks = (dSt.qty / dPackSize).toFixed(1);
+      document.getElementById('diaperRem').textContent = '残 約' + Number(dSt.qty).toLocaleString() + dSt.unit + '（' + dPacks + dPackLabel + '）';
       document.getElementById('diaperBought').textContent = '購入 ' + fmtBought(dSt.boughtDate);
     }
 
@@ -874,37 +1010,43 @@
   }
 
   function renderTodayStrip() {
-    var W = 900, H = 44, padL = 12, padR = 12, cW = W - padL - padR;
+    var W = 980, H = 52, padL = 14, padR = 14, cW = W - padL - padR;
     var dark = isDark();
     var textColor = dark ? '#94a3b8' : '#5a6574';
-    var trackColor = dark ? 'rgba(255,255,255,0.09)' : 'rgba(15,23,42,0.07)';
+    var trackColor = dark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.065)';
     var sleepColor = dark ? '#818cf8' : '#6366f1';
     var milkColor = dark ? '#fb923c' : '#ea580c';
     var peeColor = dark ? '#38bdf8' : '#0ea5e9';
     var poopColor = dark ? '#f59e0b' : '#d97706';
+    var bathColor = dark ? '#c084fc' : '#a855f7';
 
     var evs = (DATA && DATA.today && DATA.today.events) ? DATA.today.events : [];
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">';
-    svg += '<rect x="' + padL + '" y="14" width="' + cW + '" height="14" rx="7" fill="' + trackColor + '"/>';
+    svg += '<rect x="' + padL + '" y="13" width="' + cW + '" height="22" rx="8" fill="' + trackColor + '"/>';
 
     evs.forEach(function(ev) {
       if (ev.kind === 'sleep') {
         var sx = padL + (ev.start / 24) * cW;
-        var sw = Math.max(4, ((ev.end - ev.start) / 24) * cW);
-        svg += '<rect class="tl-hit" data-eid="' + esc(ev.id) + '" x="' + sx.toFixed(1) + '" y="14" width="' + sw.toFixed(1) + '" height="14" rx="6" fill="' + sleepColor + '" opacity="0.65"/>';
+        var sw = Math.max(5, ((ev.end - ev.start) / 24) * cW);
+        svg += '<g class="tl-hit" data-eid="' + esc(ev.id) + '">';
+        svg += '<rect x="' + sx.toFixed(1) + '" y="13" width="' + sw.toFixed(1) + '" height="22" rx="7" fill="' + sleepColor + '" opacity="0.72"/>';
+        if (sw >= 64 && ev.label) {
+          svg += '<text x="' + (sx + sw / 2).toFixed(1) + '" y="27.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">' + esc(ev.label) + '</text>';
+        }
+        svg += '</g>';
       }
     });
 
     evs.forEach(function(ev) {
       if (ev.kind !== 'sleep') {
         var cx = padL + (ev.h / 24) * cW;
-        var cy = ev.kind === 'milk' ? 21 : 23;
-        var r = ev.kind === 'milk' ? 6.2 : 4.8;
-        var col = ev.kind === 'milk' ? milkColor : (ev.kind === 'poop' ? poopColor : peeColor);
+        var cy = ev.kind === 'milk' ? 16 : 32;
+        var r = ev.kind === 'milk' ? 6.2 : 5.2;
+        var col = ev.kind === 'milk' ? milkColor : (ev.kind === 'poop' ? poopColor : (ev.kind === 'bath' ? bathColor : peeColor));
         svg += '<g class="tl-hit" data-eid="' + esc(ev.id) + '">';
         svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy + '" r="13" fill="transparent"/>';
-        svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy + '" r="' + r + '" fill="' + col + '" stroke="' + (dark ? '#181c22' : '#ffffff') + '" stroke-width="1.5"/>';
-        if (ev.memo) svg += '<text x="' + cx.toFixed(1) + '" y="10" text-anchor="middle" font-size="11">📝</text>';
+        svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy + '" r="' + r + '" fill="' + col + '" stroke="' + (dark ? '#181c22' : '#ffffff') + '" stroke-width="1.6"/>';
+        if (ev.memo) svg += '<text x="' + cx.toFixed(1) + '" y="10" text-anchor="middle" font-size="10.5">💬</text>';
         svg += '</g>';
       }
     });
@@ -912,9 +1054,9 @@
     var now = new Date();
     var nowH = now.getHours() + now.getMinutes() / 60;
     var nowX = padL + (nowH / 24) * cW;
-    svg += '<line x1="' + nowX.toFixed(1) + '" y1="9" x2="' + nowX.toFixed(1) + '" y2="31" stroke="' + textColor + '" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>';
-    [0, 6, 12, 18, 24].forEach(function(h) {
-      svg += '<text x="' + (padL + (h / 24) * cW) + '" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + textColor + '">' + h + '時</text>';
+    svg += '<line x1="' + nowX.toFixed(1) + '" y1="9" x2="' + nowX.toFixed(1) + '" y2="38" stroke="' + textColor + '" stroke-width="1.8" stroke-dasharray="2.5,2.5"/>';
+    [0, 3, 6, 9, 12, 15, 18, 21, 24].forEach(function(h) {
+      svg += '<text x="' + (padL + (h / 24) * cW) + '" y="49" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + textColor + '">' + h + '時</text>';
     });
     svg += '</svg>';
 
@@ -1274,6 +1416,28 @@
     openModal('💧💩 今日のおしっこ・うんち', rows.length ? rows.join('') : '<div class="log-row">今日の記録はまだありません</div>');
   });
 
+  document.getElementById('cardSleep').addEventListener('click', function() {
+    var evs = (DATA && DATA.today && DATA.today.events) ? DATA.today.events.filter(function(x) { return x.kind === 'sleep'; }) : [];
+    var temps = (DATA && DATA.recentLogs && DATA.recentLogs.temps) ? DATA.recentLogs.temps : [];
+    var rows = [];
+    if (temps.length) {
+      rows.push('<div class="t-meta" style="margin-top:2px;">🌡️ 最近の体温</div>');
+      temps.slice(0, 5).forEach(function(t) {
+        var dt = new Date(t.ms);
+        rows.push('<div class="log-row"><span>' + (dt.getMonth() + 1) + '/' + dt.getDate() + ' ' + fmtHM(t.ms) + '</span><span>' + Number(t.value).toFixed(1) + '°C</span></div>');
+      });
+    }
+    rows.push('<div class="t-meta" style="margin-top:6px;">😴 今日の睡眠</div>');
+    if (evs.length) {
+      evs.forEach(function(ev) {
+        rows.push('<div class="log-row"><span>' + esc(ev.title) + '</span></div>');
+      });
+    } else {
+      rows.push('<div class="log-row"><span>今日の睡眠記録はまだありません</span></div>');
+    }
+    openModal('😴 睡眠・体温の記録', rows.join(''));
+  });
+
   function openStockModal(kind) {
     var st = getStockByKind(kind);
     if (!st) {
@@ -1282,45 +1446,100 @@
     }
     var isMilk = kind === 'milk';
     var step = isMilk ? 500 : 10;
-    var addAmt = isMilk ? 6100 : 88;
-    var addLbl = isMilk ? '大缶を1缶購入（+6,100ml）' : '1パック購入（+88枚）';
     var curVal = st.qty;
+    var curPackLabel = st.packLabel || (isMilk ? '缶' : 'パック');
+    var curPackSize = st.packSize || (isMilk ? 6100 : 88);
+    var curUnit = st.unit || (isMilk ? 'ml' : '枚');
 
-    openModal('📦 ' + st.name, [
+    openModal('📦 ' + st.name + ' の編集', [
       '<div class="stock-edit-row">',
-      '  <div><div class="t-sub">推定残り（自動減算）</div><div class="t-meta">最終購入：' + fmtBought(st.boughtDate) + '</div></div>',
+      '  <div><div class="t-sub">現在の残り（自動減算）</div><div class="t-meta">最終購入：' + fmtBought(st.boughtDate) + '</div></div>',
       '  <div class="qty-ctrl">',
       '    <button class="qty-btn" id="stMinus">−</button>',
-      '    <span class="t-sub" id="stVal">' + curVal + esc(st.unit) + '</span>',
+      '    <input id="stQtyInput" type="number" value="' + curVal + '" style="width:96px;text-align:right;"/>',
+      '    <span class="t-sub" id="stUnitText">' + esc(curUnit) + '</span>',
       '    <button class="qty-btn" id="stPlus">＋</button>',
       '  </div>',
       '</div>',
-      '<div class="form-row" style="justify-content:space-between;">',
-      '  <div style="display:flex;align-items:center;gap:6px;"><span class="t-meta">購入日</span><input id="stDate" type="date" value="' + esc(st.boughtDate || todayYMD()) + '" style="width:155px;"/></div>',
-      '  <button class="primary-btn" id="stSave">変更を保存</button>',
+      '<div class="stock-edit-row">',
+      '  <button class="primary-btn" id="stAddPack">＋1' + esc(curPackLabel) + '（+' + Number(curPackSize).toLocaleString() + esc(curUnit) + '）</button>',
+      '  <div style="display:flex;align-items:center;gap:6px;">',
+      '    <input id="stCustomAdd" type="number" placeholder="任意加算" style="width:96px;"/>',
+      '    <button class="sub-btn" id="stAddCustomBtn">＋加算</button>',
+      '  </div>',
       '</div>',
-      '<div style="display:flex; justify-content:flex-end;">',
-      '  <button class="primary-btn" id="stAddPack">' + addLbl + '</button>',
+      '<div class="stock-edit-row" style="flex-direction:column;align-items:stretch;gap:8px;">',
+      '  <div class="t-meta">品目・1単位（缶／パック）の設定（自由に変更できます）</div>',
+      '  <div class="form-row" style="margin:0;">',
+      '    <span class="t-meta" style="width:68px;">品目名</span>',
+      '    <input id="stNameInput" type="text" value="' + esc(st.name) + '" style="flex:1;min-width:140px;"/>',
+      '    <span class="t-meta">単位</span>',
+      '    <input id="stUnitInput" type="text" value="' + esc(curUnit) + '" style="width:70px;"/>',
+      '  </div>',
+      '  <div class="form-row" style="margin:0;">',
+      '    <span class="t-meta" style="width:68px;">1単位名</span>',
+      '    <input id="stPackLabelInput" type="text" value="' + esc(curPackLabel) + '" style="width:90px;" placeholder="缶/パック"/>',
+      '    <span class="t-meta">1単位の量</span>',
+      '    <input id="stPackSizeInput" type="number" value="' + curPackSize + '" style="width:96px;"/>',
+      '  </div>',
+      '  <div class="form-row" style="margin:0;justify-content:space-between;">',
+      '    <div style="display:flex;align-items:center;gap:6px;"><span class="t-meta">購入日</span><input id="stDate" type="date" value="' + esc(st.boughtDate || todayYMD()) + '" style="width:155px;"/></div>',
+      '    <button class="primary-btn" id="stSave">この内容で保存</button>',
+      '  </div>',
       '</div>'
     ].join(''));
 
+    function refreshPackBtn() {
+      var pl = document.getElementById('stPackLabelInput').value.trim() || curPackLabel;
+      var ps = Number(document.getElementById('stPackSizeInput').value) || curPackSize;
+      var un = document.getElementById('stUnitInput').value.trim() || curUnit;
+      document.getElementById('stUnitText').textContent = un;
+      document.getElementById('stAddPack').textContent = '＋1' + pl + '（+' + ps.toLocaleString() + un + '）';
+    }
+    document.getElementById('stPackLabelInput').addEventListener('input', refreshPackBtn);
+    document.getElementById('stPackSizeInput').addEventListener('input', refreshPackBtn);
+    document.getElementById('stUnitInput').addEventListener('input', refreshPackBtn);
+
     document.getElementById('stMinus').addEventListener('click', function() {
-      curVal = Math.max(0, curVal - step);
-      document.getElementById('stVal').textContent = curVal + st.unit;
+      var v = Math.max(0, (Number(document.getElementById('stQtyInput').value) || 0) - step);
+      document.getElementById('stQtyInput').value = v;
     });
     document.getElementById('stPlus').addEventListener('click', function() {
-      curVal += step;
-      document.getElementById('stVal').textContent = curVal + st.unit;
+      var v = (Number(document.getElementById('stQtyInput').value) || 0) + step;
+      document.getElementById('stQtyInput').value = v;
     });
+    document.getElementById('stAddCustomBtn').addEventListener('click', function() {
+      var addV = Number(document.getElementById('stCustomAdd').value) || 0;
+      if (addV <= 0) return;
+      var v = (Number(document.getElementById('stQtyInput').value) || 0) + addV;
+      document.getElementById('stQtyInput').value = v;
+      document.getElementById('stCustomAdd').value = '';
+    });
+
+    function buildStockPayload(overrideQty, overrideDate) {
+      return {
+        action: 'updateStock',
+        rowIndex: st.rowIndex,
+        name: document.getElementById('stNameInput').value.trim() || st.name,
+        qty: overrideQty != null ? overrideQty : (Number(document.getElementById('stQtyInput').value) || 0),
+        unit: document.getElementById('stUnitInput').value.trim() || curUnit,
+        boughtDate: overrideDate || document.getElementById('stDate').value,
+        packLabel: document.getElementById('stPackLabelInput').value.trim() || curPackLabel,
+        packSize: Number(document.getElementById('stPackSizeInput').value) || curPackSize,
+        resetBaseline: true
+      };
+    }
+
     document.getElementById('stSave').addEventListener('click', function() {
-      var dt = document.getElementById('stDate').value;
-      postApi({ action: 'updateStock', rowIndex: st.rowIndex, qty: curVal, boughtDate: dt, resetBaseline: true }, function() {
+      postApi(buildStockPayload(null, null), function() {
         closeModal();
         loadData(false);
       });
     });
     document.getElementById('stAddPack').addEventListener('click', function() {
-      postApi({ action: 'updateStock', rowIndex: st.rowIndex, qty: curVal + addAmt, boughtDate: todayYMD(), resetBaseline: true }, function() {
+      var cur = Number(document.getElementById('stQtyInput').value) || 0;
+      var ps = Number(document.getElementById('stPackSizeInput').value) || curPackSize;
+      postApi(buildStockPayload(cur + ps, todayYMD()), function() {
         closeModal();
         loadData(false);
       });
