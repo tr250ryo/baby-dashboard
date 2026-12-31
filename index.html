@@ -342,7 +342,7 @@
     background: rgba(2, 132, 199, 0.14); color: var(--humi);
   }
   .humi-pill.off { background: var(--surface-sub); color: var(--muted); }
-  .wx-mini { font-size: 13.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .env-src { font-size: 10.5px; font-weight: 600; color: var(--muted); opacity: 0.72; margin-left: 8px; white-space: nowrap; }
   .chart-box { flex: 1; min-height: 0; width: 100%; position: relative; }
   .chart-box svg { width: 100%; height: 100%; display: block; }
   .env-legend {
@@ -444,7 +444,7 @@
       <div class="sync-status" id="syncPill"><span class="spinner"></span><span>読み込み中</span></div>
       <button class="icon-btn" id="btnDark" title="ダークモード">🌙</button>
       <button class="icon-btn" id="btnSettings" title="設定">⚙️</button>
-      <span class="ver-tag">v10</span>
+      <span class="ver-tag">v11</span>
     </div>
   </header>
 
@@ -499,7 +499,7 @@
               <div class="t-hero st-ok" id="sleepElapsed">--<span class="elapsed-unit">経過</span></div>
             </div>
             <div class="meta-stack">
-              <div class="t-sub" id="sleepTodayLine">今日の累計睡眠時間 --</div>
+              <div class="t-sub" id="sleepTodayLine">今日の累計 --</div>
               <div class="t-meta" id="sleepAvgLine">平均 --</div>
             </div>
           </div>
@@ -530,7 +530,6 @@
                   </span>
                   <span class="humi-pill off" id="humiPill">💨 --</span>
                 </div>
-                <div class="wx-mini" id="wxMini">今日-- 明日--</div>
               </div>
 
               <div class="chart-box" id="envChartBox"></div>
@@ -543,6 +542,7 @@
                 </div>
                 <div class="leg-group">
                   <span class="leg-item"><span class="swatch-halo"></span>加湿器 ON</span>
+                  <span class="env-src">天気データ: Open-Meteo</span>
                 </div>
               </div>
             </div>
@@ -683,7 +683,7 @@
   var GAS_PW = '';
   var DATA = null;
   var WEATHER = null;
-  var APP_VERSION = 'v10';
+  var APP_VERSION = 'v11';
   var TIMERS_STARTED = false;
   var GROWTH_MODE = 'weight';
   var GROWTH_MONTHS = 3;
@@ -890,7 +890,6 @@
         todayIcon: dCodes.length > 0 ? wIcon(dCodes[0]) : '--',
         tomIcon: dCodes.length > 1 ? wIcon(dCodes[1]) : '--'
       };
-      document.getElementById('wxMini').textContent = '今日' + WEATHER.todayIcon + ' 明日' + WEATHER.tomIcon;
       renderEnvChart();
     }).catch(function() {});
   }
@@ -991,7 +990,7 @@
       spEl.innerHTML = '--<span class="elapsed-unit">経過</span>';
     }
     var avgSlTxt = d.avg7 && d.avg7.sleepMin != null ? fmtShortDur(d.avg7.sleepMin) : '--';
-    document.getElementById('sleepTodayLine').textContent = '今日の累計睡眠時間 ' + fmtShortDur(d.today.sleepMin);
+    document.getElementById('sleepTodayLine').textContent = '今日の累計 ' + fmtShortDur(d.today.sleepMin);
     document.getElementById('sleepAvgLine').textContent = '平均 ' + avgSlTxt;
 
     document.getElementById('ppAvgLine').textContent = '平均 💧' + (d.avg7.pee != null ? d.avg7.pee : '--') + '回 ／ 💩' + (d.avg7.poop != null ? d.avg7.poop : '--') + '回';
@@ -1277,11 +1276,13 @@
       svg += '<text x="' + (W - padR + 5) + '" y="' + (hy + 3.5).toFixed(1) + '" text-anchor="start" font-size="10.5" font-weight="700" fill="' + humiColor + '">' + u + '%</text>';
     });
 
+    var nowRed = dark ? '#f87171' : '#ef4444';
     for (var hStep = 0; hStep <= 24; hStep += 3) {
       var tMs = startMs + hStep * 3600000;
       var tx = xOf(tMs);
-      var lbl = hStep === 12 ? 'いま' : (new Date(tMs).getHours() + '時');
-      svg += '<text x="' + tx.toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + textColor + '">' + lbl + '</text>';
+      var isNowTick = hStep === 12;
+      var lbl = isNowTick ? 'いま' : (new Date(tMs).getHours() + '時');
+      svg += '<text x="' + tx.toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="' + (isNowTick ? '11.5' : '10.5') + '" font-weight="' + (isNowTick ? '900' : '700') + '" fill="' + (isNowTick ? nowRed : textColor) + '">' + lbl + '</text>';
       if (outPts.length) {
         var nearest = outPts[0];
         var bestD = Math.abs(outPts[0].ms - tMs);
@@ -1294,7 +1295,7 @@
     }
 
     var nowX = xOf(nowMs);
-    svg += '<line x1="' + nowX.toFixed(1) + '" y1="' + padT + '" x2="' + nowX.toFixed(1) + '" y2="' + (padT + cH) + '" stroke="' + textColor + '" stroke-width="1.3" stroke-dasharray="3,3" opacity="0.65"/>';
+    svg += '<line x1="' + nowX.toFixed(1) + '" y1="' + padT + '" x2="' + nowX.toFixed(1) + '" y2="' + (padT + cH) + '" stroke="' + nowRed + '" stroke-width="1.8" opacity="0.88"/>';
 
     svg += '<g clip-path="url(#envPlotClip)">';
     if (visOutPts.length >= 2) {
@@ -1362,9 +1363,11 @@
     });
     var rowH = cH / Math.max(1, days.length);
     var barH = Math.max(12, Math.min(20, rowH * 0.54));
+    var todayRed = dark ? '#f87171' : '#ef4444';
     days.forEach(function(row, idx) {
       var cy = padT + idx * rowH + rowH / 2;
-      svg += '<text x="' + (padL - 8) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-size="12" font-weight="800" fill="' + textColor + '">' + esc(row.label) + '</text>';
+      var isToday = row.label === '今日';
+      svg += '<text x="' + (padL - 8) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end" font-size="' + (isToday ? '12.5' : '12') + '" font-weight="' + (isToday ? '900' : '800') + '" fill="' + (isToday ? todayRed : textColor) + '">' + esc(row.label) + '</text>';
       svg += '<rect x="' + padL + '" y="' + (cy - barH / 2).toFixed(1) + '" width="' + cW + '" height="' + barH.toFixed(1) + '" rx="6" fill="' + gridColor + '"/>';
       (row.sleeps || []).forEach(function(s) {
         var sx = padL + (s[0] / 24) * cW;
@@ -1394,12 +1397,15 @@
     var textColor = dark ? '#94a3b8' : '#5a6574';
     var titleColor = dark ? '#f3f5f8' : '#15191e';
     var gridColor = dark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)';
+    var divColor = dark ? 'rgba(255,255,255,0.14)' : 'rgba(15,23,42,0.12)';
     var breastColor = dark ? '#f472b6' : '#db2777';
+    var breastBg = dark ? 'rgba(244,114,182,0.10)' : 'rgba(219,39,119,0.06)';
+    var todayRed = dark ? '#f87171' : '#ef4444';
     var data = DATA.week.milkDays || [];
     var avg7 = (DATA.avg7 && DATA.avg7.milkMl) ? DATA.avg7.milkMl : null;
 
     var hasBreast = data.some(function(r) { return (r.breastCount || 0) > 0 || (r.breastMin || 0) > 0; });
-    var padL = 34, padR = 8, padT = hasBreast ? 52 : 36, padB = 22;
+    var padL = 38, padR = 6, padT = hasBreast ? 60 : 36, padB = 22;
     var cW = W - padL - padR, cH = Math.max(40, H - padT - padB);
 
     var maxMl = Math.max(400, avg7 || 0);
@@ -1411,17 +1417,20 @@
     var gap = 1.8;
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '">';
 
+    var mlRowY = hasBreast ? 38 : 13;
+    var divY = hasBreast ? 45 : 20;
     if (hasBreast) {
-      svg += '<text x="2" y="11" font-size="9.5" font-weight="800" fill="' + breastColor + '">🤱母乳</text>';
+      svg += '<rect x="0" y="1" width="' + (W - padR) + '" height="25" rx="6" fill="' + breastBg + '"/>';
+      svg += '<text x="4" y="17" font-size="9.5" font-weight="800" fill="' + breastColor + '">🤱母乳</text>';
     }
-    var mlRowY = hasBreast ? 28 : 12;
-    svg += '<text x="2" y="' + mlRowY + '" font-size="9.5" font-weight="800" fill="' + textColor + '">ml/回</text>';
+    svg += '<text x="4" y="' + mlRowY + '" font-size="9" font-weight="800" fill="' + textColor + '">ml/回</text>';
+    svg += '<line x1="0" y1="' + divY + '" x2="' + (W - padR) + '" y2="' + divY + '" stroke="' + divColor + '" stroke-width="1"/>';
 
     for (var gi = 0; gi <= 3; gi++) {
       var gv = Math.round((maxMl * gi) / 3 / 100) * 100;
       var gy = padT + cH - (gv / maxMl) * cH;
       svg += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" stroke="' + gridColor + '" stroke-width="1"/>';
-      svg += '<text x="' + (padL - 4) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.5" font-weight="700" fill="' + textColor + '">' + gv + '</text>';
+      svg += '<text x="' + (padL - 5) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" font-size="9.5" font-weight="700" fill="' + textColor + '">' + gv + '</text>';
     }
 
     data.forEach(function(r, i) {
@@ -1430,18 +1439,24 @@
       if (hasBreast) {
         var bc = r.breastCount || 0;
         var bm = r.breastMin || 0;
-        if (bc > 0 || bm > 0) {
-          var bTxt = bc + '回' + (bm > 0 ? '/' + bm + '分' : '');
-          svg += '<text x="' + cx.toFixed(1) + '" y="11" text-anchor="middle" font-size="9" font-weight="800" fill="' + breastColor + '">' + bTxt + '</text>';
+        if (bc > 0 && bm > 0) {
+          svg += '<text x="' + cx.toFixed(1) + '" y="11.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + breastColor + '">' + bc + '回</text>';
+          svg += '<text x="' + cx.toFixed(1) + '" y="22.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="' + breastColor + '" opacity="0.88">' + bm + '分</text>';
+        } else if (bc > 0) {
+          svg += '<text x="' + cx.toFixed(1) + '" y="17" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + breastColor + '">' + bc + '回</text>';
+        } else if (bm > 0) {
+          svg += '<text x="' + cx.toFixed(1) + '" y="17" text-anchor="middle" font-size="9" font-weight="700" fill="' + breastColor + '">' + bm + '分</text>';
         } else {
-          svg += '<text x="' + cx.toFixed(1) + '" y="11" text-anchor="middle" font-size="9" font-weight="700" fill="' + textColor + '" opacity="0.45">-</text>';
+          svg += '<text x="' + cx.toFixed(1) + '" y="17" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + textColor + '" opacity="0.4">-</text>';
         }
       }
       var feeds = r.feeds || [];
       var cnt = feeds.length;
       var avgPerFeed = cnt > 0 ? Math.round(r.totalMl / cnt) : 0;
       if (avgPerFeed > 0) {
-        svg += '<text x="' + cx.toFixed(1) + '" y="' + mlRowY + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + textColor + '">' + avgPerFeed + '</text>';
+        svg += '<text x="' + cx.toFixed(1) + '" y="' + mlRowY + '" text-anchor="middle" font-size="10" font-weight="800" fill="' + textColor + '">' + avgPerFeed + '</text>';
+      } else {
+        svg += '<text x="' + cx.toFixed(1) + '" y="' + mlRowY + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + textColor + '" opacity="0.4">-</text>';
       }
 
       var curY = padT + cH;
@@ -1463,14 +1478,15 @@
         curY -= gap;
       });
       if (r.totalMl > 0) {
-        svg += '<text x="' + cx.toFixed(1) + '" y="' + Math.max(padT - 3, curY - 2).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + titleColor + '">' + r.totalMl + '</text>';
+        svg += '<text x="' + cx.toFixed(1) + '" y="' + Math.max(divY + 12, curY - 3).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + titleColor + '">' + r.totalMl + '</text>';
       }
       if (cnt > 0) {
         var badgeW = Math.min(bw - 2, 30);
         svg += '<rect x="' + (cx - badgeW / 2).toFixed(1) + '" y="' + (padT + cH - 15).toFixed(1) + '" width="' + badgeW.toFixed(1) + '" height="13" rx="4" fill="' + (dark ? 'rgba(15,23,42,0.72)' : 'rgba(255,255,255,0.88)') + '"/>';
         svg += '<text x="' + cx.toFixed(1) + '" y="' + (padT + cH - 5.5).toFixed(1) + '" text-anchor="middle" font-size="9.2" font-weight="800" fill="' + titleColor + '">' + cnt + '回</text>';
       }
-      svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + textColor + '">' + esc(r.label) + '</text>';
+      var isToday = r.label === '今日';
+      svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="' + (isToday ? '11.5' : '10.5') + '" font-weight="' + (isToday ? '900' : '700') + '" fill="' + (isToday ? todayRed : textColor) + '">' + esc(r.label) + '</text>';
     });
 
     if (avg7 && avg7 > 0) {
@@ -1530,7 +1546,9 @@
       if (tot > 0) {
         svg += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (curY - 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="800" fill="' + titleColor + '">' + tot + '</text>';
       }
-      svg += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + textColor + '">' + esc(r.label) + '</text>';
+      var isToday = r.label === '今日';
+      var todayRed = dark ? '#f87171' : '#ef4444';
+      svg += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="' + (isToday ? '11.5' : '10.5') + '" font-weight="' + (isToday ? '900' : '700') + '" fill="' + (isToday ? todayRed : textColor) + '">' + esc(r.label) + '</text>';
     });
     svg += '</svg>';
     box.innerHTML = svg;
