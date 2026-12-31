@@ -97,12 +97,12 @@
   .app {
     display: flex; flex-direction: column;
     width: 100%; height: 100dvh;
-    padding: 8px 13px 6px; gap: 7px;
+    padding: 6px 13px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 6px;
   }
 
   header {
     display: flex; align-items: center; justify-content: space-between;
-    height: 36px; flex-shrink: 0; gap: 10px;
+    height: clamp(30px, 5dvh, 36px); flex-shrink: 0; gap: 10px;
   }
   .h-left { display: flex; align-items: center; gap: 16px; padding-left: 8px; flex-shrink: 0; }
   .ver-tag {
@@ -111,9 +111,9 @@
     border: 1px solid var(--border); letter-spacing: 0.02em;
   }
   .sleep-hero-row { display: flex; align-items: baseline; gap: 7px; flex-wrap: nowrap; }
-  .sleep-hero-row .t-hero { font-size: clamp(19px, 2.0vw, 26px); white-space: nowrap; }
+  .sleep-hero-row .t-hero { font-size: clamp(16px, min(2.0vw, 3.6dvh), 26px); white-space: nowrap; }
   .sleep-status-big {
-    font-size: clamp(19px, 2.0vw, 26px); font-weight: 800; line-height: 1.08;
+    font-size: clamp(16px, min(2.0vw, 3.6dvh), 26px); font-weight: 800; line-height: 1.08;
     padding: 2px 8px; border-radius: 10px; white-space: nowrap; flex-shrink: 0;
     background: rgba(99, 102, 241, 0.16); color: var(--sleep);
   }
@@ -174,15 +174,15 @@
   }
   .pager::-webkit-scrollbar { display: none; }
   .page {
-    flex: 0 0 100%; width: 100%; height: 100%;
+    flex: 0 0 100%; width: 100%; height: 100%; min-height: 0; overflow: hidden;
     scroll-snap-align: start; scroll-snap-stop: always;
-    display: flex; flex-direction: column; gap: 8px;
+    display: flex; flex-direction: column; gap: 7px;
   }
 
   .card {
     background: var(--surface); border: 1px solid var(--border);
     border-radius: 16px; box-shadow: var(--shadow);
-    padding: 10px 13px; display: flex; flex-direction: column; justify-content: space-between;
+    padding: clamp(6px, 1.3dvh, 10px) 13px; min-height: 0; min-width: 0; display: flex; flex-direction: column; justify-content: space-between;
     position: relative; overflow: hidden;
     transition: transform 0.2s var(--ease), background-color 0.3s var(--ease), border-color 0.3s var(--ease);
   }
@@ -197,27 +197,27 @@
   .card.tap:active { transform: scale(0.98); }
 
   .t-label {
-    font-size: clamp(17px, 1.8vw, 20px); white-space: nowrap; font-weight: 800; color: var(--text);
+    font-size: clamp(14.5px, min(1.8vw, 2.7dvh), 20px); white-space: nowrap; font-weight: 800; color: var(--text);
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
     line-height: 1.2;
   }
   .t-hero {
-    font-size: clamp(27px, 2.9vw, 34px); font-weight: 800; line-height: 1.08;
+    font-size: clamp(21px, min(2.9vw, 4.8dvh), 34px); font-weight: 800; line-height: 1.08;
     letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
     transition: color 0.3s var(--ease);
   }
-  .t-sub { font-size: clamp(14.5px, 1.5vw, 17.5px); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .t-meta { font-size: clamp(13.5px, 1.4vw, 15.5px); font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .t-sub { font-size: clamp(13px, min(1.5vw, 2.5dvh), 17.5px); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .t-meta { font-size: clamp(11.5px, min(1.4vw, 2.1dvh), 15.5px); font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-  .p1-main { flex: 70; min-height: 0; display: grid; grid-template-columns: 54fr 46fr; gap: 8px; }
-  .p1-left-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; min-height: 0; }
+  .p1-main { flex: 68; min-height: 0; display: grid; grid-template-columns: 54fr 46fr; gap: 7px; }
+  .p1-left-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 7px; min-height: 0; }
   .p1-right-col { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
   .p1-env-wrap { flex: 60; min-height: 0; display: flex; }
   .p1-env-wrap .card { flex: 1; min-height: 0; }
   .p1-stock-grid { flex: 40; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
   .tl-strip {
-    flex: 30; min-height: 112px;
+    flex: 32; min-height: 0;
     background: var(--surface); border: 1px solid var(--border);
     border-radius: 16px; box-shadow: var(--shadow);
     padding: 7px 13px 5px; display: flex; flex-direction: column; gap: 3px;
@@ -391,7 +391,7 @@
       <div class="sync-status" id="syncPill"><span class="spinner"></span><span>読み込み中</span></div>
       <button class="icon-btn" id="btnDark" title="ダークモード">🌙</button>
       <button class="icon-btn" id="btnSettings" title="設定">⚙️</button>
-      <span class="ver-tag">v9</span>
+      <span class="ver-tag">v9.1</span>
     </div>
   </header>
 
@@ -1028,7 +1028,7 @@
     var box = document.getElementById('tlStripBox');
     if (!box) return;
     var W = Math.max(400, Math.round(box.clientWidth || 1000));
-    var H = Math.max(106, Math.round(box.clientHeight || 124));
+    var H = Math.max(76, Math.round(box.clientHeight || 110));
     var padL = 44, padR = 14, cW = W - padL - padR;
     var dark = isDark();
     var textColor = dark ? '#94a3b8' : '#5a6574';
@@ -1042,9 +1042,9 @@
 
     var axisY = H - 4;
     var bandGap = 8;
-    var usableH = Math.max(66, axisY - 16 - 16);
+    var usableH = Math.max(44, axisY - 18 - 14);
     var todayH = Math.round(usableH * 0.56);
-    var yestH = Math.max(24, usableH - todayH - bandGap);
+    var yestH = Math.max(16, usableH - todayH - bandGap);
     var todayY = 18;
     var divY = todayY + todayH + Math.round(bandGap / 2);
     var yestY = todayY + todayH + bandGap;
@@ -1276,7 +1276,7 @@
     var box = document.getElementById('rhythmChartBox');
     if (!box || !DATA || !DATA.week) return;
     var W = Math.max(360, Math.round(box.clientWidth || 900));
-    var H = Math.max(150, Math.round(box.clientHeight || 220));
+    var H = Math.max(100, Math.round(box.clientHeight || 180));
     var padL = 48, padR = 14, padT = 8, padB = 22;
     var cW = W - padL - padR, cH = H - padT - padB;
     var dark = isDark();
@@ -1320,7 +1320,7 @@
     var box = document.getElementById('milkWeekBox');
     if (!box || !DATA || !DATA.week) return;
     var W = Math.max(240, Math.round(box.clientWidth || 360));
-    var H = Math.max(160, Math.round(box.clientHeight || 230));
+    var H = Math.max(100, Math.round(box.clientHeight || 180));
     var padL = 34, padR = 8, padT = 36, padB = 22;
     var cW = W - padL - padR, cH = H - padT - padB;
     var dark = isDark();
@@ -1392,7 +1392,7 @@
     var box = document.getElementById('diaperWeekBox');
     if (!box || !DATA || !DATA.week) return;
     var W = Math.max(240, Math.round(box.clientWidth || 360));
-    var H = Math.max(150, Math.round(box.clientHeight || 220));
+    var H = Math.max(100, Math.round(box.clientHeight || 180));
     var padL = 8, padR = 8, padT = 22, padB = 22;
     var cW = W - padL - padR, cH = H - padT - padB;
     var dark = isDark();
@@ -1446,7 +1446,7 @@
     var box = document.getElementById('growthChartBox');
     if (!box || !DATA || !DATA.growth) return;
     var W = Math.max(260, Math.round(box.clientWidth || 400));
-    var H = Math.max(150, Math.round(box.clientHeight || 220));
+    var H = Math.max(100, Math.round(box.clientHeight || 180));
     var padL = 32, padR = 32, padT = 12, padB = 22;
     var cW = W - padL - padR, cH = H - padT - padB;
     var dark = isDark();
