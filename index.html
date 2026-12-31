@@ -444,7 +444,7 @@
       <div class="sync-status" id="syncPill"><span class="spinner"></span><span>読み込み中</span></div>
       <button class="icon-btn" id="btnDark" title="ダークモード">🌙</button>
       <button class="icon-btn" id="btnSettings" title="設定">⚙️</button>
-      <span class="ver-tag">v11</span>
+      <span class="ver-tag">v12</span>
     </div>
   </header>
 
@@ -683,7 +683,7 @@
   var GAS_PW = '';
   var DATA = null;
   var WEATHER = null;
-  var APP_VERSION = 'v11';
+  var APP_VERSION = 'v12';
   var TIMERS_STARTED = false;
   var GROWTH_MODE = 'weight';
   var GROWTH_MONTHS = 3;
@@ -1465,13 +1465,9 @@
         var isExp = typeof item === 'object' && item.kind === 'expressed';
         var bh = Math.max(6, (ml / maxMl) * cH - gap);
         curY -= bh;
-        var fill;
-        if (isExp) {
-          fill = idx % 2 === 0 ? (dark ? '#eab308' : '#ca8a04') : (dark ? '#facc15' : '#eab308');
-        } else {
-          fill = idx % 2 === 0 ? (dark ? '#fb923c' : '#f97316') : (dark ? '#fdba74' : '#fb923c');
-        }
-        svg += '<rect x="' + x.toFixed(1) + '" y="' + curY.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="3" fill="' + fill + '" opacity="' + (i === data.length - 1 ? '0.84' : '0.95') + '"/>';
+        var fill = isExp ? (dark ? '#eab308' : '#ca8a04') : (dark ? '#fb923c' : '#f97316');
+        var barOp = (i === data.length - 1) ? '0.60' : '0.95';
+        svg += '<rect x="' + x.toFixed(1) + '" y="' + curY.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="3" fill="' + fill + '" opacity="' + barOp + '"/>';
         if (bh >= 12) {
           svg += '<text x="' + cx.toFixed(1) + '" y="' + (curY + bh / 2 + 3.2).toFixed(1) + '" text-anchor="middle" font-size="8.8" font-weight="800" fill="#ffffff">' + ml + '</text>';
         }
@@ -1527,19 +1523,20 @@
     data.forEach(function(r, i) {
       var x = padL + i * step + (step - bw) / 2;
       var curY = padT + cH;
+      var dOp = (i === data.length - 1) ? '0.60' : '0.95';
       for (var k = 0; k < (r.pee || 0); k++) {
         curY -= brickH;
-        svg += '<rect x="' + x.toFixed(1) + '" y="' + curY.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + brickH.toFixed(1) + '" rx="3" fill="' + peeColor + '"/>';
+        svg += '<rect x="' + x.toFixed(1) + '" y="' + curY.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + brickH.toFixed(1) + '" rx="3" fill="' + peeColor + '" opacity="' + dOp + '"/>';
         curY -= gap;
       }
       for (var b = 0; b < (r.both || 0); b++) {
         curY -= brickH;
-        svg += '<rect x="' + x.toFixed(1) + '" y="' + curY.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + brickH.toFixed(1) + '" rx="3" fill="' + bothColor + '"/>';
+        svg += '<rect x="' + x.toFixed(1) + '" y="' + curY.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + brickH.toFixed(1) + '" rx="3" fill="' + bothColor + '" opacity="' + dOp + '"/>';
         curY -= gap;
       }
       for (var m = 0; m < (r.poop || 0); m++) {
         curY -= brickH;
-        svg += '<rect x="' + x.toFixed(1) + '" y="' + curY.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + brickH.toFixed(1) + '" rx="3" fill="' + poopColor + '"/>';
+        svg += '<rect x="' + x.toFixed(1) + '" y="' + curY.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + brickH.toFixed(1) + '" rx="3" fill="' + poopColor + '" opacity="' + dOp + '"/>';
         curY -= gap;
       }
       var tot = (r.pee || 0) + (r.both || 0) + (r.poop || 0);
