@@ -110,11 +110,11 @@
     padding: 3px 8px; border-radius: 7px; background: var(--surface-sub);
     border: 1px solid var(--border); letter-spacing: 0.02em;
   }
-  .sleep-hero-row { display: flex; align-items: baseline; gap: 7px; flex-wrap: nowrap; }
-  .sleep-hero-row .t-hero { font-size: clamp(16px, min(2.0vw, 3.6dvh), 26px); white-space: nowrap; }
+  .sleep-hero-row { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+  .sleep-hero-row .t-hero { font-size: clamp(18px, min(2.2vw, 3.8dvh), 27px); white-space: nowrap; }
   .sleep-status-big {
-    font-size: clamp(16px, min(2.0vw, 3.6dvh), 26px); font-weight: 800; line-height: 1.08;
-    padding: 2px 8px; border-radius: 10px; white-space: nowrap; flex-shrink: 0;
+    font-size: clamp(22px, min(2.5vw, 4.2dvh), 30px); font-weight: 900; line-height: 1.08;
+    padding: 2px 10px; border-radius: 10px; white-space: nowrap; flex-shrink: 0;
     background: rgba(99, 102, 241, 0.16); color: var(--sleep);
   }
   .sleep-status-big.awake { background: rgba(234, 88, 12, 0.15); color: var(--temp); }
@@ -155,10 +155,63 @@
   }
   .icon-btn:active { transform: scale(0.93); }
   .primary-btn {
-    border: none; background: var(--accent); color: #fff;
-    padding: 8px 14px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer;
-    transition: transform 0.18s var(--ease);
+    border: none; background: #2563eb; color: #fff;
+    padding: 9px 18px; border-radius: 11px; font-size: 14.5px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.24);
+    transition: transform 0.18s var(--ease), background-color 0.15s;
   }
+  .primary-btn:hover { background: #1d4ed8; }
+  .feed-hero-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: nowrap; }
+  .feed-last-badge {
+    font-size: clamp(11px, 1.15vw, 13px); font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .feed-last-badge.formula { background: rgba(234, 88, 12, 0.14); color: #ea580c; }
+  .feed-last-badge.expressed { background: rgba(202, 138, 4, 0.16); color: #a16207; }
+  .feed-last-badge.breast { background: rgba(236, 72, 153, 0.15); color: #db2777; }
+  body.dark .feed-last-badge.expressed { color: #facc15; }
+  body.dark .feed-last-badge.breast { color: #f472b6; }
+  .stock-days-line { display: flex; align-items: baseline; gap: 4px; flex-wrap: nowrap; }
+  .stock-ato { font-size: clamp(13px, 1.35vw, 15px); font-weight: 800; color: var(--text); }
+  .stock-days-num { font-size: clamp(24px, min(2.6vw, 4.2dvh), 31px); font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .stock-days-num.st-ok { color: var(--text); }
+  .stock-days-num.st-warn { color: var(--warn); }
+  .stock-days-num.st-over { color: var(--over); }
+  .stock-est-note { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .sm-sum { border-radius: 16px; padding: 13px 16px; display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--border); }
+  .sm-sum.milk { background: linear-gradient(135deg, rgba(234,88,12,0.09), rgba(234,88,12,0.03)); border-color: rgba(234,88,12,0.22); }
+  .sm-sum.diaper { background: linear-gradient(135deg, rgba(22,163,74,0.09), rgba(22,163,74,0.03)); border-color: rgba(22,163,74,0.22); }
+  .sm-cap { font-size: 12px; font-weight: 800; color: var(--muted); }
+  .sm-brand { font-size: 15.5px; font-weight: 800; color: var(--text); }
+  .sm-hero { text-align: center; font-size: 36px; font-weight: 900; line-height: 1.08; font-variant-numeric: tabular-nums; padding: 2px 0; transition: color 0.15s; }
+  .sm-hero.previewing { color: #2563eb; }
+  .sm-hero small { font-size: 17px; font-weight: 800; color: var(--muted); margin-left: 3px; }
+  .sm-foot { display: flex; justify-content: flex-end; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .sm-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--surface-sub); padding: 4px; border-radius: 13px; border: 1px solid var(--border); }
+  .sm-tab { border: none; background: transparent; padding: 9px 10px; border-radius: 10px; font-size: 13.5px; font-weight: 800; color: var(--muted); cursor: pointer; }
+  .sm-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 8px rgba(15,23,42,0.08); }
+  .sm-panel { background: var(--surface-sub); border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .sm-panel.hidden { display: none; }
+  .sm-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .sm-lbl { font-size: 12px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+  .sm-panel select, .sm-panel input[type="number"], .sm-cfg input { height: 42px; padding: 0 10px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font-size: 14.5px; font-weight: 800; width: 100%; }
+  .sm-3col { display: grid; grid-template-columns: 1.2fr 0.9fr 0.9fr; gap: 8px; }
+  .sm-2col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; }
+  .sm-pack-wrap { position: relative; display: flex; align-items: center; }
+  .sm-pack-wrap input { padding-right: 26px; text-align: right; font-variant-numeric: tabular-nums; }
+  .sm-pack-wrap span { position: absolute; right: 9px; font-size: 12px; font-weight: 800; color: var(--muted); pointer-events: none; }
+  .sm-qrow { display: flex; align-items: flex-end; gap: 10px; }
+  .sm-step { display: flex; align-items: center; gap: 6px; flex: 1; }
+  .sm-sbtn { width: 42px; height: 42px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font-size: 21px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+  .sm-qinp { text-align: center; font-variant-numeric: tabular-nums; min-width: 60px; }
+  .sm-ucol { display: flex; flex-direction: column; gap: 5px; width: 124px; flex-shrink: 0; }
+  .sm-det { border: 1px solid var(--border); border-radius: 13px; padding: 9px 13px; background: var(--surface-sub); }
+  .sm-det summary { font-size: 13px; font-weight: 800; color: var(--muted); cursor: pointer; }
+  .sm-cfg { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .sm-crow { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+  .sm-crow label { width: 96px; color: var(--muted); flex-shrink: 0; }
+  .sm-crow input { height: 36px; width: auto; }
+  .sm-foot-bar { display: flex; justify-content: flex-end; padding-top: 2px; }
   .primary-btn:active { transform: scale(0.95); }
   .sub-btn {
     border: 1px solid var(--border); background: var(--surface); color: var(--text);
@@ -302,9 +355,9 @@
   .swatch-halo { width: 14px; height: 8px; border-radius: 999px; display: inline-block; border: 2.5px solid #22d3ee; background: #0284c7; }
 
   .pp-rows { display: flex; flex-direction: column; justify-content: center; gap: 8px; flex: 1; }
-  .pp-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .pp-row { display: flex; align-items: center; justify-content: flex-start; gap: 10px; }
   .pp-ic { font-size: 19px; width: 24px; text-align: center; flex-shrink: 0; }
-  .pp-dots { display: flex; align-items: center; gap: 5px; flex: 1; overflow: hidden; }
+  .pp-dots { display: flex; align-items: center; gap: 5px; flex: 0 1 auto; overflow: hidden; }
   .pp-dot { width: 13px; height: 13px; border-radius: 50%; flex-shrink: 0; }
   .pp-dot.pee { background: var(--pee); }
   .pp-dot.poop { background: var(--poop); }
@@ -391,7 +444,7 @@
       <div class="sync-status" id="syncPill"><span class="spinner"></span><span>読み込み中</span></div>
       <button class="icon-btn" id="btnDark" title="ダークモード">🌙</button>
       <button class="icon-btn" id="btnSettings" title="設定">⚙️</button>
-      <span class="ver-tag">v9.1</span>
+      <span class="ver-tag">v10</span>
     </div>
   </header>
 
@@ -401,14 +454,17 @@
         <div class="p1-left-grid">
           <div class="card milk tap" id="cardMilk">
             <div class="t-label">
-              <span>🍼 ミルク</span>
+              <span>🍼 授乳・ミルク</span>
               <div style="display:flex; gap:5px; align-items:center;">
                 <span class="memo-ic hidden" id="milkMemoBadge">📝</span>
                 <span class="t-meta" id="milkAvgLine" style="font-size:clamp(12px, 1.25vw, 14px); white-space:nowrap;">平均間隔 --・--</span>
               </div>
             </div>
             <div>
-              <div class="t-hero st-ok" id="milkElapsed">--<span class="elapsed-unit">経過</span></div>
+              <div class="feed-hero-row">
+                <div class="t-hero st-ok" id="milkElapsed">--<span class="elapsed-unit">経過</span></div>
+                <span class="feed-last-badge formula hidden" id="milkLastBadge"></span>
+              </div>
               <div class="prog-wrap"><div class="prog-track"><div class="prog-fill bg-ok" id="milkBar" style="width:0%;"></div></div></div>
             </div>
             <div class="meta-stack">
@@ -450,8 +506,8 @@
 
           <div class="card poop tap" id="cardPoop">
             <div class="t-label">
-              <span>おしっこ・うんち</span>
-              <span class="t-meta" style="font-size:11.5px; white-space:nowrap;">●平均目安</span>
+              <span>🚽 おしっこ・うんち</span>
+              <span class="t-meta" style="font-size:clamp(12px, 1.25vw, 14px); white-space:nowrap;">●平均回数</span>
             </div>
             <div class="pp-rows" id="ppRows"></div>
             <div class="t-meta" id="ppAvgLine">平均 💧-- ／ 💩--</div>
@@ -495,32 +551,30 @@
           <div class="p1-stock-grid">
             <div class="card stock-m tap" id="cardStockMilk">
               <div class="stock-head">
-                <span class="t-label" id="milkStockName" style="font-size:16px;">🍼 粉ミルク</span>
+                <span class="t-label" id="milkStockName" style="font-size:clamp(14.5px,1.5vw,17px);">🍼 粉ミルク在庫</span>
                 <button class="plus-btn" title="在庫を編集">＋</button>
               </div>
-              <div class="stock-left">
-                <div class="t-hero" id="milkDays" style="font-size:clamp(23px,2.4vw,29px);">あと --<span class="elapsed-unit">日分</span></div>
-                <span class="t-meta" id="milkUntil" style="font-size:12.5px;"></span>
-                <span class="low-badge hidden" id="milkLowBadge">そろそろ</span>
+              <div class="stock-body">
+                <div class="stock-days-line" id="milkDays"><span class="stock-ato">あと</span><span class="stock-days-num st-ok">--日分</span></div>
+                <div class="stock-est-note">※7日平均消費から推定</div>
               </div>
               <div class="stock-right">
-                <span class="t-meta" id="milkRem" style="font-size:13px; color:var(--text);">残 --ml</span>
+                <span class="t-sub" id="milkRem" style="font-size:clamp(13.5px,1.45vw,16px); color:var(--text);">残 --g</span>
                 <span class="t-meta" id="milkBought" style="font-size:12px;">購入 --</span>
               </div>
             </div>
 
             <div class="card stock-d tap" id="cardStockDiaper">
               <div class="stock-head">
-                <span class="t-label" id="diaperStockName" style="font-size:16px;">🩲 おむつ</span>
+                <span class="t-label" id="diaperStockName" style="font-size:clamp(14.5px,1.5vw,17px);">🩲 おむつ在庫</span>
                 <button class="plus-btn" title="在庫を編集">＋</button>
               </div>
-              <div class="stock-left">
-                <div class="t-hero" id="diaperDays" style="font-size:clamp(23px,2.4vw,29px);">あと --<span class="elapsed-unit">日分</span></div>
-                <span class="t-meta" id="diaperUntil" style="font-size:12.5px;"></span>
-                <span class="low-badge hidden" id="diaperLowBadge">そろそろ</span>
+              <div class="stock-body">
+                <div class="stock-days-line" id="diaperDays"><span class="stock-ato">あと</span><span class="stock-days-num st-ok">--日分</span></div>
+                <div class="stock-est-note">※7日平均消費から推定</div>
               </div>
               <div class="stock-right">
-                <span class="t-meta" id="diaperRem" style="font-size:13px; color:var(--text);">残 --枚</span>
+                <span class="t-sub" id="diaperRem" style="font-size:clamp(13.5px,1.45vw,16px); color:var(--text);">残 --枚</span>
                 <span class="t-meta" id="diaperBought" style="font-size:12px;">購入 --</span>
               </div>
             </div>
@@ -629,6 +683,7 @@
   var GAS_PW = '';
   var DATA = null;
   var WEATHER = null;
+  var APP_VERSION = 'v10';
   var TIMERS_STARTED = false;
   var GROWTH_MODE = 'weight';
   var GROWTH_MONTHS = 3;
@@ -880,6 +935,20 @@
       fEl.innerHTML = fmtDur(fMin) + '<span class="elapsed-unit">経過</span>';
       applyProgress(fEl, document.getElementById('milkBar'), fMin, fTarget);
       document.getElementById('milkMemoBadge').classList.toggle('hidden', !f.memo);
+      var lb = document.getElementById('milkLastBadge');
+      if (lb) {
+        if (f.type === 'BreastFeeding') {
+          var bMin = Math.round(((f.leftSec || 0) + (f.rightSec || 0)) / 60) || (f.value || 0);
+          lb.textContent = '🤱 母乳' + (bMin > 0 ? ' ' + bMin + '分' : '');
+          lb.className = 'feed-last-badge breast';
+        } else if (f.type === 'ExpressedBreastMilk') {
+          lb.textContent = '💛 搾母乳' + (f.value ? ' ' + f.value + 'ml' : '');
+          lb.className = 'feed-last-badge expressed';
+        } else {
+          lb.textContent = '🍼 ミルク' + (f.value ? ' ' + f.value + 'ml' : '');
+          lb.className = 'feed-last-badge formula';
+        }
+      }
       var cfgHrsStr = (cfgFeedMin % 60 === 0) ? (cfgFeedMin / 60) + '時間' : (Math.floor(cfgFeedMin / 60) + '時間' + (cfgFeedMin % 60) + '分');
       document.getElementById('milkAvgLine').textContent = '平均間隔 ' + fmtShortDur(d.latest.feedAvgMin) + '・' + (d.latest.feedAvgMl ? d.latest.feedAvgMl + 'ml' : '--');
       document.getElementById('milkNextLine').textContent = '次回予想 ' + fmtHM(f.ms + cfgFeedMin * 60000) + ' 頃（' + cfgHrsStr + '）';
@@ -946,14 +1015,11 @@
 
     var mSt = getStockByKind('milk');
     if (mSt) {
-      document.getElementById('milkStockName').textContent = '🍼 ' + mSt.name;
+      document.getElementById('milkStockName').textContent = '🍼 粉ミルク在庫';
       var mDays = mSt.daysLeft != null ? mSt.daysLeft : '--';
-      var mDaysEl = document.getElementById('milkDays');
-      mDaysEl.innerHTML = 'あと ' + mDays + '<span class="elapsed-unit">日分</span>';
-      mDaysEl.className = 't-hero ' + (mSt.daysLeft != null && mSt.daysLeft <= 4 ? 'st-warn' : 'st-ok');
-      document.getElementById('milkUntil').textContent = fmtUntil(mSt.daysLeft);
-      document.getElementById('milkLowBadge').classList.toggle('hidden', !(mSt.daysLeft != null && mSt.daysLeft <= 4));
-      var mPackSize = mSt.packSize || 6100;
+      var mCls = (mSt.daysLeft != null && mSt.daysLeft <= 2) ? 'st-over' : ((mSt.daysLeft != null && mSt.daysLeft <= 4) ? 'st-warn' : 'st-ok');
+      document.getElementById('milkDays').innerHTML = '<span class="stock-ato">あと</span><span class="stock-days-num ' + mCls + '">' + mDays + '日分</span>';
+      var mPackSize = mSt.packSize || (mSt.unit === 'ml' ? 6100 : 800);
       var mPackLabel = mSt.packLabel || '缶';
       var mPacks = (mSt.qty / mPackSize).toFixed(1);
       document.getElementById('milkRem').textContent = '残 ' + Number(mSt.qty).toLocaleString() + mSt.unit + ' (' + mPacks + mPackLabel + ')';
@@ -962,19 +1028,18 @@
 
     var dSt = getStockByKind('diaper');
     if (dSt) {
-      document.getElementById('diaperStockName').textContent = '🩲 ' + dSt.name;
+      document.getElementById('diaperStockName').textContent = '🩲 おむつ在庫';
       var dDays = dSt.daysLeft != null ? dSt.daysLeft : '--';
-      var dDaysEl = document.getElementById('diaperDays');
-      dDaysEl.innerHTML = 'あと ' + dDays + '<span class="elapsed-unit">日分</span>';
-      dDaysEl.className = 't-hero ' + (dSt.daysLeft != null && dSt.daysLeft <= 4 ? 'st-warn' : 'st-ok');
-      document.getElementById('diaperUntil').textContent = fmtUntil(dSt.daysLeft);
-      document.getElementById('diaperLowBadge').classList.toggle('hidden', !(dSt.daysLeft != null && dSt.daysLeft <= 4));
-      var dPackSize = dSt.packSize || 88;
+      var dCls = (dSt.daysLeft != null && dSt.daysLeft <= 2) ? 'st-over' : ((dSt.daysLeft != null && dSt.daysLeft <= 4) ? 'st-warn' : 'st-ok');
+      document.getElementById('diaperDays').innerHTML = '<span class="stock-ato">あと</span><span class="stock-days-num ' + dCls + '">' + dDays + '日分</span>';
+      var dPackSize = dSt.packSize || 60;
       var dPackLabel = dSt.packLabel || 'パック';
       var dPacks = (dSt.qty / dPackSize).toFixed(1);
       document.getElementById('diaperRem').textContent = '残 ' + Number(dSt.qty).toLocaleString() + dSt.unit + ' (' + dPacks + dPackLabel + ')';
       document.getElementById('diaperBought').textContent = '購入 ' + fmtBought(dSt.boughtDate);
     }
+
+    
 
     document.getElementById('todaySleepHead').textContent = '今日 😴 ' + fmtShortDur(d.today.sleepMin);
     document.getElementById('milkAvgDailyHead').textContent = '過去7日平均 ' + (d.avg7.milkMl != null ? d.avg7.milkMl + 'ml' : '--');
@@ -1187,9 +1252,10 @@
     var roomPts = (DATA && DATA.env && DATA.env.history) ? DATA.env.history : [];
     var outPts = (WEATHER && WEATHER.hourly) ? WEATHER.hourly : [];
 
+    var visOutPts = outPts.filter(function(p) { return p.ms >= startMs - 3600000 && p.ms <= endMs + 3600000; });
     var allT = [];
     roomPts.forEach(function(p) { allT.push(p.temp); });
-    outPts.forEach(function(p) { allT.push(p.temp); });
+    visOutPts.forEach(function(p) { if (p.ms >= startMs && p.ms <= endMs) allT.push(p.temp); });
     var tMin = allT.length ? Math.floor(Math.min.apply(null, allT) / 5) * 5 : 0;
     var tMax = allT.length ? Math.ceil(Math.max.apply(null, allT) / 5) * 5 : 25;
     if (tMax - tMin < 20) tMax = tMin + 20;
@@ -1198,7 +1264,8 @@
     function yTemp(t) { return padT + cH - ((t - tMin) / (tMax - tMin)) * cH; }
     function yHumi(u) { return padT + cH - ((Math.max(20, Math.min(80, u)) - 20) / 60) * cH; }
 
-    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '">';
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '">' +
+      '<defs><clipPath id="envPlotClip"><rect x="' + padL + '" y="' + padT + '" width="' + cW + '" height="' + cH + '"/></clipPath></defs>';
 
     for (var tv = tMin; tv <= tMax; tv += 5) {
       var gy = yTemp(tv);
@@ -1229,9 +1296,10 @@
     var nowX = xOf(nowMs);
     svg += '<line x1="' + nowX.toFixed(1) + '" y1="' + padT + '" x2="' + nowX.toFixed(1) + '" y2="' + (padT + cH) + '" stroke="' + textColor + '" stroke-width="1.3" stroke-dasharray="3,3" opacity="0.65"/>';
 
-    if (outPts.length >= 2) {
-      var pastOut = outPts.filter(function(p) { return p.ms <= nowMs + 1800000; });
-      var futOut = outPts.filter(function(p) { return p.ms >= nowMs - 3600000; });
+    svg += '<g clip-path="url(#envPlotClip)">';
+    if (visOutPts.length >= 2) {
+      var pastOut = visOutPts.filter(function(p) { return p.ms <= nowMs + 1800000; });
+      var futOut = visOutPts.filter(function(p) { return p.ms >= nowMs - 3600000; });
       if (pastOut.length >= 2) {
         var pStr = pastOut.map(function(p) { return xOf(p.ms).toFixed(1) + ',' + yTemp(p.temp).toFixed(1); }).join(' ');
         svg += '<polyline fill="none" stroke="' + outColor + '" stroke-width="2" points="' + pStr + '"/>';
@@ -1257,6 +1325,7 @@
       svg += '<circle cx="' + xOf(lastR.ms).toFixed(1) + '" cy="' + yTemp(lastR.temp).toFixed(1) + '" r="4" fill="' + tempColor + '"/>';
       svg += '<circle cx="' + xOf(lastR.ms).toFixed(1) + '" cy="' + yHumi(lastR.hum).toFixed(1) + '" r="4" fill="' + humiColor + '"/>';
     }
+    svg += '</g>';
 
     if (WEATHER && WEATHER.currentTemp != null) {
       var outNowY = yTemp(WEATHER.currentTemp);
@@ -1321,14 +1390,17 @@
     if (!box || !DATA || !DATA.week) return;
     var W = Math.max(240, Math.round(box.clientWidth || 360));
     var H = Math.max(100, Math.round(box.clientHeight || 180));
-    var padL = 34, padR = 8, padT = 36, padB = 22;
-    var cW = W - padL - padR, cH = H - padT - padB;
     var dark = isDark();
     var textColor = dark ? '#94a3b8' : '#5a6574';
     var titleColor = dark ? '#f3f5f8' : '#15191e';
     var gridColor = dark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)';
+    var breastColor = dark ? '#f472b6' : '#db2777';
     var data = DATA.week.milkDays || [];
     var avg7 = (DATA.avg7 && DATA.avg7.milkMl) ? DATA.avg7.milkMl : null;
+
+    var hasBreast = data.some(function(r) { return (r.breastCount || 0) > 0 || (r.breastMin || 0) > 0; });
+    var padL = 34, padR = 8, padT = hasBreast ? 52 : 36, padB = 22;
+    var cW = W - padL - padR, cH = Math.max(40, H - padT - padB);
 
     var maxMl = Math.max(400, avg7 || 0);
     data.forEach(function(r) { if ((r.totalMl || 0) > maxMl) maxMl = r.totalMl; });
@@ -1339,7 +1411,12 @@
     var gap = 1.8;
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '">';
 
-    svg += '<text x="2" y="12" font-size="9.5" font-weight="800" fill="' + textColor + '">ml/回</text>';
+    if (hasBreast) {
+      svg += '<text x="2" y="11" font-size="9.5" font-weight="800" fill="' + breastColor + '">🤱母乳</text>';
+    }
+    var mlRowY = hasBreast ? 28 : 12;
+    svg += '<text x="2" y="' + mlRowY + '" font-size="9.5" font-weight="800" fill="' + textColor + '">ml/回</text>';
+
     for (var gi = 0; gi <= 3; gi++) {
       var gv = Math.round((maxMl * gi) / 3 / 100) * 100;
       var gy = padT + cH - (gv / maxMl) * cH;
@@ -1350,31 +1427,48 @@
     data.forEach(function(r, i) {
       var x = padL + i * step + (step - bw) / 2;
       var cx = x + bw / 2;
+      if (hasBreast) {
+        var bc = r.breastCount || 0;
+        var bm = r.breastMin || 0;
+        if (bc > 0 || bm > 0) {
+          var bTxt = bc + '回' + (bm > 0 ? '/' + bm + '分' : '');
+          svg += '<text x="' + cx.toFixed(1) + '" y="11" text-anchor="middle" font-size="9" font-weight="800" fill="' + breastColor + '">' + bTxt + '</text>';
+        } else {
+          svg += '<text x="' + cx.toFixed(1) + '" y="11" text-anchor="middle" font-size="9" font-weight="700" fill="' + textColor + '" opacity="0.45">-</text>';
+        }
+      }
       var feeds = r.feeds || [];
       var cnt = feeds.length;
       var avgPerFeed = cnt > 0 ? Math.round(r.totalMl / cnt) : 0;
       if (avgPerFeed > 0) {
-        svg += '<text x="' + cx.toFixed(1) + '" y="12" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + textColor + '">' + avgPerFeed + '</text>';
+        svg += '<text x="' + cx.toFixed(1) + '" y="' + mlRowY + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + textColor + '">' + avgPerFeed + '</text>';
       }
 
       var curY = padT + cH;
-      feeds.forEach(function(ml, idx) {
+      feeds.forEach(function(item, idx) {
+        var ml = typeof item === 'object' ? (item.ml || 0) : Number(item || 0);
+        var isExp = typeof item === 'object' && item.kind === 'expressed';
         var bh = Math.max(6, (ml / maxMl) * cH - gap);
         curY -= bh;
-        var fill = idx % 2 === 0 ? (dark ? '#fb923c' : '#f97316') : (dark ? '#fdba74' : '#fb923c');
+        var fill;
+        if (isExp) {
+          fill = idx % 2 === 0 ? (dark ? '#eab308' : '#ca8a04') : (dark ? '#facc15' : '#eab308');
+        } else {
+          fill = idx % 2 === 0 ? (dark ? '#fb923c' : '#f97316') : (dark ? '#fdba74' : '#fb923c');
+        }
         svg += '<rect x="' + x.toFixed(1) + '" y="' + curY.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="3" fill="' + fill + '" opacity="' + (i === data.length - 1 ? '0.84' : '0.95') + '"/>';
         if (bh >= 12) {
-          svg += '<text x="' + cx.toFixed(1) + '" y="' + (curY + bh / 2 + 3.2).toFixed(1) + '" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">' + ml + '</text>';
+          svg += '<text x="' + cx.toFixed(1) + '" y="' + (curY + bh / 2 + 3.2).toFixed(1) + '" text-anchor="middle" font-size="8.8" font-weight="800" fill="#ffffff">' + ml + '</text>';
         }
         curY -= gap;
       });
       if (r.totalMl > 0) {
-        svg += '<text x="' + cx.toFixed(1) + '" y="' + (curY - 4).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + titleColor + '">' + r.totalMl + '</text>';
+        svg += '<text x="' + cx.toFixed(1) + '" y="' + Math.max(padT - 3, curY - 2).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + titleColor + '">' + r.totalMl + '</text>';
       }
       if (cnt > 0) {
-        var badgeY = padT + cH - 16;
-        svg += '<rect x="' + (x + 2).toFixed(1) + '" y="' + badgeY.toFixed(1) + '" width="' + Math.max(18, bw - 4).toFixed(1) + '" height="14" rx="4" fill="' + (dark ? 'rgba(15,23,42,0.72)' : 'rgba(255,255,255,0.86)') + '"/>';
-        svg += '<text x="' + cx.toFixed(1) + '" y="' + (badgeY + 10.5).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + titleColor + '">' + cnt + '回</text>';
+        var badgeW = Math.min(bw - 2, 30);
+        svg += '<rect x="' + (cx - badgeW / 2).toFixed(1) + '" y="' + (padT + cH - 15).toFixed(1) + '" width="' + badgeW.toFixed(1) + '" height="13" rx="4" fill="' + (dark ? 'rgba(15,23,42,0.72)' : 'rgba(255,255,255,0.88)') + '"/>';
+        svg += '<text x="' + cx.toFixed(1) + '" y="' + (padT + cH - 5.5).toFixed(1) + '" text-anchor="middle" font-size="9.2" font-weight="800" fill="' + titleColor + '">' + cnt + '回</text>';
       }
       svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + textColor + '">' + esc(r.label) + '</text>';
     });
@@ -1598,101 +1692,335 @@
       return;
     }
     var isMilk = kind === 'milk';
-    var step = isMilk ? 500 : 10;
-    var curVal = st.qty;
-    var curPackLabel = st.packLabel || (isMilk ? '缶' : 'パック');
-    var curPackSize = st.packSize || (isMilk ? 6100 : 88);
-    var curUnit = st.unit || (isMilk ? 'ml' : '枚');
+    if (isMilk) {
+      var MILK_BRANDS = {
+        sukoyaka: { name: 'すこやかM1', packG: 800, conc: 13 },
+        hohoemi:  { name: 'ほほえみ',   packG: 800, conc: 13.5 },
+        hagukumi: { name: 'はぐくみ',   packG: 800, conc: 13 },
+        haihai:   { name: 'はいはい',   packG: 810, conc: 13 },
+        icreo:    { name: 'アイクレオ', packG: 800, conc: 12.7 }
+      };
+      var curName = st.name || 'すこやかM1';
+      var curKey = 'sukoyaka';
+      Object.keys(MILK_BRANDS).forEach(function(k) {
+        if (curName.indexOf(MILK_BRANDS[k].name) !== -1) curKey = k;
+      });
+      var initG = (st.unit === 'ml') ? Math.round((st.qty || 0) * ((st.conc || 13) / 100)) : Math.round(st.qty || 0);
+      var mState = {
+        mode: 'add',
+        brandKey: curKey,
+        name: MILK_BRANDS[curKey].name,
+        qtyG: initG,
+        packG: (st.unit === 'ml' || !st.packSize || st.packSize > 2000) ? MILK_BRANDS[curKey].packG : Number(st.packSize),
+        conc: Number(st.conc) || MILK_BRANDS[curKey].conc,
+        bought: st.boughtDate || todayYMD()
+      };
+      var optsHtml = Object.keys(MILK_BRANDS).map(function(k) {
+        var b = MILK_BRANDS[k];
+        return '<option value="' + k + '"' + (k === mState.brandKey ? ' selected' : '') + '>' + b.name + '（' + b.packG + 'g缶）</option>';
+      }).join('');
 
-    openModal('📦 ' + st.name + ' の編集', [
-      '<div class="stock-edit-row">',
-      '  <div><div class="t-sub">現在の残り（自動減算）</div><div class="t-meta">最終購入：' + fmtBought(st.boughtDate) + '</div></div>',
-      '  <div class="qty-ctrl">',
-      '    <button class="qty-btn" id="stMinus">−</button>',
-      '    <input id="stQtyInput" type="number" value="' + curVal + '" style="width:96px;text-align:right;"/>',
-      '    <span class="t-sub" id="stUnitText">' + esc(curUnit) + '</span>',
-      '    <button class="qty-btn" id="stPlus">＋</button>',
+      openModal('🍼 粉ミルク在庫', [
+        '<div class="sm-sum milk">',
+        '  <div class="sm-cap">現在の在庫</div>',
+        '  <div class="sm-brand" id="smDispBrand">' + esc(mState.name) + '</div>',
+        '  <div class="sm-hero" id="smHero"><span id="smDispQty">' + mState.qtyG.toLocaleString() + '</span><small>g</small></div>',
+        '  <div class="sm-foot">最終購入：<span id="smDispBought">' + fmtBought(mState.bought) + '</span></div>',
+        '</div>',
+        '<div class="sm-tabs">',
+        '  <button class="sm-tab active" id="smTabAdd">🛒 買い足した（補充）</button>',
+        '  <button class="sm-tab" id="smTabRst">📏 残量を合わせ直す</button>',
+        '</div>',
+        '<div class="sm-panel" id="smPanelAdd">',
+        '  <div class="sm-field"><div class="sm-lbl">銘柄</div><select id="smAddBrand">' + optsHtml + '</select></div>',
+        '  <div class="sm-qrow">',
+        '    <div class="sm-field" style="flex:1;"><div class="sm-lbl">数量</div><div class="sm-step"><button class="sm-sbtn" id="smAddMinus">−</button><input class="sm-qinp" type="number" id="smAddQty" value="1" min="0" step="1"/><button class="sm-sbtn" id="smAddPlus">＋</button></div></div>',
+        '    <div class="sm-ucol" style="width:92px;"><div class="sm-lbl">単位</div><select id="smAddUnit"><option value="can" selected>缶</option><option value="g">g</option></select></div>',
+        '  </div>',
+        '</div>',
+        '<div class="sm-panel hidden" id="smPanelRst">',
+        '  <div class="sm-field"><div class="sm-lbl">銘柄</div><select id="smRstBrand">' + optsHtml + '</select></div>',
+        '  <div class="sm-qrow">',
+        '    <div class="sm-field" style="flex:1;"><div class="sm-lbl">現在の残量</div><div class="sm-step"><button class="sm-sbtn" id="smRstMinus">−</button><input class="sm-qinp" type="number" id="smRstQty" value="' + mState.qtyG + '" min="0" step="50"/><button class="sm-sbtn" id="smRstPlus">＋</button></div></div>',
+        '    <div class="sm-ucol" style="width:92px;"><div class="sm-lbl">単位</div><select id="smRstUnit"><option value="g" selected>g</option><option value="can">缶</option></select></div>',
+        '  </div>',
+        '</div>',
+        '<details class="sm-det"><summary>⚙️ 1缶の重さ(g)・購入日を変更する</summary><div class="sm-cfg">',
+        '  <div class="sm-crow"><label>1缶の内容量</label><input type="number" id="smCfgPack" value="' + mState.packG + '" style="width:90px;text-align:right;"/><span>g</span></div>',
+        '  <div class="sm-crow"><label>調乳濃度</label><input type="number" id="smCfgConc" value="' + mState.conc + '" step="0.1" style="width:78px;text-align:right;"/><span>%</span></div>',
+        '  <div class="sm-crow"><label>購入日</label><input type="date" id="smCfgDate" value="' + esc(mState.bought) + '"/></div>',
+        '</div></details>',
+        '<div class="sm-foot-bar"><button class="primary-btn" id="smSave" style="padding:11px 28px;">保存</button></div>'
+      ].join(''));
+
+      function getMilkRstG() {
+        var rv = Number(document.getElementById('smRstQty').value || 0);
+        var ru = document.getElementById('smRstUnit').value;
+        return Math.max(0, ru === 'can' ? Math.round(rv * mState.packG) : Math.round(rv));
+      }
+      function renderMilkM() {
+        document.getElementById('smDispBrand').textContent = mState.name;
+        var heroEl = document.getElementById('smHero');
+        if (mState.mode === 'reset') {
+          var pg = getMilkRstG();
+          document.getElementById('smDispQty').textContent = pg.toLocaleString();
+          heroEl.classList.toggle('previewing', pg !== Math.round(mState.qtyG));
+        } else {
+          document.getElementById('smDispQty').textContent = Math.round(mState.qtyG).toLocaleString();
+          heroEl.classList.remove('previewing');
+        }
+        document.getElementById('smDispBought').textContent = fmtBought(mState.bought);
+        document.getElementById('smAddBrand').value = mState.brandKey;
+        document.getElementById('smRstBrand').value = mState.brandKey;
+        document.getElementById('smCfgPack').value = mState.packG;
+        document.getElementById('smCfgConc').value = mState.conc;
+      }
+      function pickMilkBrand(k) {
+        var b = MILK_BRANDS[k];
+        if (!b) return;
+        mState.brandKey = k; mState.name = b.name; mState.packG = b.packG; mState.conc = b.conc;
+        renderMilkM();
+      }
+      document.getElementById('smAddBrand').addEventListener('change', function() { pickMilkBrand(this.value); });
+      document.getElementById('smRstBrand').addEventListener('change', function() { pickMilkBrand(this.value); });
+      document.getElementById('smTabAdd').addEventListener('click', function() {
+        mState.mode = 'add';
+        this.classList.add('active'); document.getElementById('smTabRst').classList.remove('active');
+        document.getElementById('smPanelAdd').classList.remove('hidden'); document.getElementById('smPanelRst').classList.add('hidden');
+        renderMilkM();
+      });
+      document.getElementById('smTabRst').addEventListener('click', function() {
+        mState.mode = 'reset';
+        this.classList.add('active'); document.getElementById('smTabAdd').classList.remove('active');
+        document.getElementById('smPanelRst').classList.remove('hidden'); document.getElementById('smPanelAdd').classList.add('hidden');
+        var u = document.getElementById('smRstUnit').value;
+        document.getElementById('smRstQty').value = u === 'can' ? Number((mState.qtyG / mState.packG).toFixed(1)) : Math.round(mState.qtyG);
+        renderMilkM();
+      });
+      document.getElementById('smAddUnit').addEventListener('change', function() {
+        var inp = document.getElementById('smAddQty');
+        if (this.value === 'can') { inp.value = 1; inp.step = 1; } else { inp.value = 300; inp.step = 50; }
+      });
+      document.getElementById('smAddMinus').addEventListener('click', function() {
+        var step = document.getElementById('smAddUnit').value === 'can' ? 1 : 50;
+        var inp = document.getElementById('smAddQty');
+        inp.value = Math.max(0, Number(inp.value || 0) - step);
+      });
+      document.getElementById('smAddPlus').addEventListener('click', function() {
+        var step = document.getElementById('smAddUnit').value === 'can' ? 1 : 50;
+        var inp = document.getElementById('smAddQty');
+        inp.value = Number(inp.value || 0) + step;
+      });
+      document.getElementById('smRstUnit').addEventListener('change', function() {
+        var inp = document.getElementById('smRstQty');
+        if (this.value === 'can') { inp.value = Number((mState.qtyG / mState.packG).toFixed(1)); inp.step = 0.5; }
+        else { inp.value = Math.round(mState.qtyG); inp.step = 50; }
+        renderMilkM();
+      });
+      document.getElementById('smRstQty').addEventListener('input', renderMilkM);
+      document.getElementById('smRstMinus').addEventListener('click', function() {
+        var step = document.getElementById('smRstUnit').value === 'can' ? 0.5 : 50;
+        var inp = document.getElementById('smRstQty');
+        inp.value = Math.max(0, Number((Number(inp.value || 0) - step).toFixed(1)));
+        renderMilkM();
+      });
+      document.getElementById('smRstPlus').addEventListener('click', function() {
+        var step = document.getElementById('smRstUnit').value === 'can' ? 0.5 : 50;
+        var inp = document.getElementById('smRstQty');
+        inp.value = Number((Number(inp.value || 0) + step).toFixed(1));
+        renderMilkM();
+      });
+      document.getElementById('smCfgPack').addEventListener('input', function() { var v = Number(this.value); if (v > 0) { mState.packG = v; renderMilkM(); } });
+      document.getElementById('smCfgConc').addEventListener('input', function() { var v = Number(this.value); if (v > 0) mState.conc = v; });
+      document.getElementById('smCfgDate').addEventListener('change', function() { mState.bought = this.value; renderMilkM(); });
+      document.getElementById('smSave').addEventListener('click', function() {
+        var finalQty = mState.qtyG;
+        var boughtDt = mState.bought;
+        if (mState.mode === 'add') {
+          var av = Number(document.getElementById('smAddQty').value || 0);
+          var au = document.getElementById('smAddUnit').value;
+          var delta = au === 'can' ? Math.round(av * mState.packG) : Math.round(av);
+          finalQty = Math.max(0, mState.qtyG + delta);
+          if (delta > 0) boughtDt = todayYMD();
+        } else {
+          finalQty = getMilkRstG();
+        }
+        postApi({
+          action: 'updateStock',
+          rowIndex: st.rowIndex,
+          name: mState.name,
+          qty: finalQty,
+          unit: 'g',
+          packLabel: '缶',
+          packSize: mState.packG,
+          conc: mState.conc,
+          boughtDate: boughtDt,
+          resetBaseline: true
+        }, function() {
+          closeModal();
+          loadData(false);
+        });
+      });
+      return;
+    }
+
+    var MAKERS = ['パンパース', 'メリーズ', 'ムーニー', 'グーン', 'マミーポコ'];
+    var SIZES = ['新生児', 'S', 'M', 'L', 'ビッグ'];
+    var dRawName = st.name || 'パンパース 新生児';
+    var initMaker = 'パンパース';
+    var initSize = '新生児';
+    MAKERS.forEach(function(mk) { if (dRawName.indexOf(mk) !== -1) initMaker = mk; });
+    SIZES.forEach(function(sz) { if (dRawName.indexOf(sz) !== -1) initSize = sz; });
+    var dState = {
+      mode: 'add',
+      maker: initMaker,
+      size: initSize,
+      qty: Math.round(st.qty || 0),
+      packSize: Number(st.packSize) || 60,
+      bought: st.boughtDate || todayYMD()
+    };
+    var mkOpts = MAKERS.map(function(m) { return '<option value="' + m + '"' + (m === dState.maker ? ' selected' : '') + '>' + m + '</option>'; }).join('');
+    var szOpts = SIZES.map(function(s) { return '<option value="' + s + '"' + (s === dState.size ? ' selected' : '') + '>' + s + '</option>'; }).join('');
+
+    openModal('🩲 おむつ在庫', [
+      '<div class="sm-sum diaper">',
+      '  <div class="sm-cap">現在の在庫</div>',
+      '  <div class="sm-brand" id="smDispBrand">' + esc(dState.maker + ' ' + dState.size) + '</div>',
+      '  <div class="sm-hero" id="smHero"><span id="smDispQty">' + dState.qty.toLocaleString() + '</span><small>枚</small></div>',
+      '  <div class="sm-foot">最終購入：<span id="smDispBought">' + fmtBought(dState.bought) + '</span></div>',
+      '</div>',
+      '<div class="sm-tabs">',
+      '  <button class="sm-tab active" id="smTabAdd">🛒 買い足した（補充）</button>',
+      '  <button class="sm-tab" id="smTabRst">📏 残量を合わせ直す</button>',
+      '</div>',
+      '<div class="sm-panel" id="smPanelAdd">',
+      '  <div class="sm-3col">',
+      '    <div class="sm-field"><div class="sm-lbl">メーカー</div><select id="smAddMaker">' + mkOpts + '</select></div>',
+      '    <div class="sm-field"><div class="sm-lbl">サイズ</div><select id="smAddSize">' + szOpts + '</select></div>',
+      '    <div class="sm-field"><div class="sm-lbl">1パック枚数</div><div class="sm-pack-wrap"><input type="number" id="smAddPackSize" value="' + dState.packSize + '" min="1"/><span>枚</span></div></div>',
+      '  </div>',
+      '  <div class="sm-qrow">',
+      '    <div class="sm-field" style="flex:1;"><div class="sm-lbl">数量</div><div class="sm-step"><button class="sm-sbtn" id="smAddMinus">−</button><input class="sm-qinp" type="number" id="smAddQty" value="1" min="0" step="1"/><button class="sm-sbtn" id="smAddPlus">＋</button></div></div>',
+      '    <div class="sm-ucol"><div class="sm-lbl">単位</div><select id="smAddUnit"><option value="pack" id="smAddOptPack" selected>パック(' + dState.packSize + '枚)</option><option value="sheet">枚</option></select></div>',
       '  </div>',
       '</div>',
-      '<div class="stock-edit-row">',
-      '  <button class="primary-btn" id="stAddPack">＋1' + esc(curPackLabel) + '（+' + Number(curPackSize).toLocaleString() + esc(curUnit) + '）</button>',
-      '  <div style="display:flex;align-items:center;gap:6px;">',
-      '    <input id="stCustomAdd" type="number" placeholder="任意加算" style="width:96px;"/>',
-      '    <button class="sub-btn" id="stAddCustomBtn">＋加算</button>',
+      '<div class="sm-panel hidden" id="smPanelRst">',
+      '  <div class="sm-2col">',
+      '    <div class="sm-field"><div class="sm-lbl">メーカー</div><select id="smRstMaker">' + mkOpts + '</select></div>',
+      '    <div class="sm-field"><div class="sm-lbl">サイズ</div><select id="smRstSize">' + szOpts + '</select></div>',
+      '  </div>',
+      '  <div class="sm-qrow">',
+      '    <div class="sm-field" style="flex:1;"><div class="sm-lbl">現在の残量</div><div class="sm-step"><button class="sm-sbtn" id="smRstMinus">−</button><input class="sm-qinp" type="number" id="smRstQty" value="' + dState.qty + '" min="0" step="1"/><button class="sm-sbtn" id="smRstPlus">＋</button></div></div>',
+      '    <div class="sm-ucol"><div class="sm-lbl">単位</div><select id="smRstUnit"><option value="sheet" selected>枚</option><option value="pack" id="smRstOptPack">パック(' + dState.packSize + '枚)</option></select></div>',
       '  </div>',
       '</div>',
-      '<div class="stock-edit-row" style="flex-direction:column;align-items:stretch;gap:8px;">',
-      '  <div class="t-meta">品目・1単位（缶／パック）の設定（自由に変更できます）</div>',
-      '  <div class="form-row" style="margin:0;">',
-      '    <span class="t-meta" style="width:68px;">品目名</span>',
-      '    <input id="stNameInput" type="text" value="' + esc(st.name) + '" style="flex:1;min-width:140px;"/>',
-      '    <span class="t-meta">単位</span>',
-      '    <input id="stUnitInput" type="text" value="' + esc(curUnit) + '" style="width:70px;"/>',
-      '  </div>',
-      '  <div class="form-row" style="margin:0;">',
-      '    <span class="t-meta" style="width:68px;">1単位名</span>',
-      '    <input id="stPackLabelInput" type="text" value="' + esc(curPackLabel) + '" style="width:90px;" placeholder="缶/パック"/>',
-      '    <span class="t-meta">1単位の量</span>',
-      '    <input id="stPackSizeInput" type="number" value="' + curPackSize + '" style="width:96px;"/>',
-      '  </div>',
-      '  <div class="form-row" style="margin:0;justify-content:space-between;">',
-      '    <div style="display:flex;align-items:center;gap:6px;"><span class="t-meta">購入日</span><input id="stDate" type="date" value="' + esc(st.boughtDate || todayYMD()) + '" style="width:155px;"/></div>',
-      '    <button class="primary-btn" id="stSave">この内容で保存</button>',
-      '  </div>',
-      '</div>'
+      '<details class="sm-det"><summary>⚙️ 購入日を変更する</summary><div class="sm-cfg">',
+      '  <div class="sm-crow"><label>購入日</label><input type="date" id="smCfgDate" value="' + esc(dState.bought) + '"/></div>',
+      '</div></details>',
+      '<div class="sm-foot-bar"><button class="primary-btn" id="smSave" style="padding:11px 28px;">保存</button></div>'
     ].join(''));
 
-    function refreshPackBtn() {
-      var pl = document.getElementById('stPackLabelInput').value.trim() || curPackLabel;
-      var ps = Number(document.getElementById('stPackSizeInput').value) || curPackSize;
-      var un = document.getElementById('stUnitInput').value.trim() || curUnit;
-      document.getElementById('stUnitText').textContent = un;
-      document.getElementById('stAddPack').textContent = '＋1' + pl + '（+' + ps.toLocaleString() + un + '）';
+    function getDiaperRst() {
+      var rv = Number(document.getElementById('smRstQty').value || 0);
+      var ru = document.getElementById('smRstUnit').value;
+      return Math.max(0, ru === 'pack' ? Math.round(rv * dState.packSize) : Math.round(rv));
     }
-    document.getElementById('stPackLabelInput').addEventListener('input', refreshPackBtn);
-    document.getElementById('stPackSizeInput').addEventListener('input', refreshPackBtn);
-    document.getElementById('stUnitInput').addEventListener('input', refreshPackBtn);
-
-    document.getElementById('stMinus').addEventListener('click', function() {
-      var v = Math.max(0, (Number(document.getElementById('stQtyInput').value) || 0) - step);
-      document.getElementById('stQtyInput').value = v;
+    function renderDiaperM() {
+      document.getElementById('smDispBrand').textContent = dState.maker + ' ' + dState.size;
+      var heroEl = document.getElementById('smHero');
+      if (dState.mode === 'reset') {
+        var pv = getDiaperRst();
+        document.getElementById('smDispQty').textContent = pv.toLocaleString();
+        heroEl.classList.toggle('previewing', pv !== Math.round(dState.qty));
+      } else {
+        document.getElementById('smDispQty').textContent = Math.round(dState.qty).toLocaleString();
+        heroEl.classList.remove('previewing');
+      }
+      document.getElementById('smDispBought').textContent = fmtBought(dState.bought);
+      document.getElementById('smAddMaker').value = dState.maker;
+      document.getElementById('smRstMaker').value = dState.maker;
+      document.getElementById('smAddSize').value = dState.size;
+      document.getElementById('smRstSize').value = dState.size;
+      document.getElementById('smAddOptPack').textContent = 'パック(' + dState.packSize + '枚)';
+      document.getElementById('smRstOptPack').textContent = 'パック(' + dState.packSize + '枚)';
+    }
+    document.getElementById('smAddMaker').addEventListener('change', function() { dState.maker = this.value; renderDiaperM(); });
+    document.getElementById('smRstMaker').addEventListener('change', function() { dState.maker = this.value; renderDiaperM(); });
+    document.getElementById('smAddSize').addEventListener('change', function() { dState.size = this.value; renderDiaperM(); });
+    document.getElementById('smRstSize').addEventListener('change', function() { dState.size = this.value; renderDiaperM(); });
+    document.getElementById('smAddPackSize').addEventListener('input', function() {
+      var v = Number(this.value);
+      if (v > 0) { dState.packSize = v; renderDiaperM(); }
     });
-    document.getElementById('stPlus').addEventListener('click', function() {
-      var v = (Number(document.getElementById('stQtyInput').value) || 0) + step;
-      document.getElementById('stQtyInput').value = v;
+    document.getElementById('smTabAdd').addEventListener('click', function() {
+      dState.mode = 'add';
+      this.classList.add('active'); document.getElementById('smTabRst').classList.remove('active');
+      document.getElementById('smPanelAdd').classList.remove('hidden'); document.getElementById('smPanelRst').classList.add('hidden');
+      renderDiaperM();
     });
-    document.getElementById('stAddCustomBtn').addEventListener('click', function() {
-      var addV = Number(document.getElementById('stCustomAdd').value) || 0;
-      if (addV <= 0) return;
-      var v = (Number(document.getElementById('stQtyInput').value) || 0) + addV;
-      document.getElementById('stQtyInput').value = v;
-      document.getElementById('stCustomAdd').value = '';
+    document.getElementById('smTabRst').addEventListener('click', function() {
+      dState.mode = 'reset';
+      this.classList.add('active'); document.getElementById('smTabAdd').classList.remove('active');
+      document.getElementById('smPanelRst').classList.remove('hidden'); document.getElementById('smPanelAdd').classList.add('hidden');
+      var u = document.getElementById('smRstUnit').value;
+      document.getElementById('smRstQty').value = u === 'pack' ? Number((dState.qty / dState.packSize).toFixed(1)) : Math.round(dState.qty);
+      renderDiaperM();
     });
-
-    function buildStockPayload(overrideQty, overrideDate) {
-      return {
+    document.getElementById('smAddUnit').addEventListener('change', function() {
+      var inp = document.getElementById('smAddQty');
+      if (this.value === 'pack') { inp.value = 1; inp.step = 1; } else { inp.value = dState.packSize; inp.step = 1; }
+    });
+    document.getElementById('smAddMinus').addEventListener('click', function() {
+      var inp = document.getElementById('smAddQty');
+      inp.value = Math.max(0, Number(inp.value || 0) - 1);
+    });
+    document.getElementById('smAddPlus').addEventListener('click', function() {
+      var inp = document.getElementById('smAddQty');
+      inp.value = Number(inp.value || 0) + 1;
+    });
+    document.getElementById('smRstUnit').addEventListener('change', function() {
+      var inp = document.getElementById('smRstQty');
+      if (this.value === 'pack') { inp.value = Number((dState.qty / dState.packSize).toFixed(1)); inp.step = 0.5; }
+      else { inp.value = Math.round(dState.qty); inp.step = 1; }
+      renderDiaperM();
+    });
+    document.getElementById('smRstQty').addEventListener('input', renderDiaperM);
+    document.getElementById('smRstMinus').addEventListener('click', function() {
+      var step = document.getElementById('smRstUnit').value === 'pack' ? 0.5 : 1;
+      var inp = document.getElementById('smRstQty');
+      inp.value = Math.max(0, Number((Number(inp.value || 0) - step).toFixed(1)));
+      renderDiaperM();
+    });
+    document.getElementById('smRstPlus').addEventListener('click', function() {
+      var step = document.getElementById('smRstUnit').value === 'pack' ? 0.5 : 1;
+      var inp = document.getElementById('smRstQty');
+      inp.value = Number((Number(inp.value || 0) + step).toFixed(1));
+      renderDiaperM();
+    });
+    document.getElementById('smCfgDate').addEventListener('change', function() { dState.bought = this.value; renderDiaperM(); });
+    document.getElementById('smSave').addEventListener('click', function() {
+      var finalQty = dState.qty;
+      var boughtDt = dState.bought;
+      if (dState.mode === 'add') {
+        var av = Number(document.getElementById('smAddQty').value || 0);
+        var au = document.getElementById('smAddUnit').value;
+        var delta = au === 'pack' ? Math.round(av * dState.packSize) : Math.round(av);
+        finalQty = Math.max(0, dState.qty + delta);
+        if (delta > 0) boughtDt = todayYMD();
+      } else {
+        finalQty = getDiaperRst();
+      }
+      postApi({
         action: 'updateStock',
         rowIndex: st.rowIndex,
-        name: document.getElementById('stNameInput').value.trim() || st.name,
-        qty: overrideQty != null ? overrideQty : (Number(document.getElementById('stQtyInput').value) || 0),
-        unit: document.getElementById('stUnitInput').value.trim() || curUnit,
-        boughtDate: overrideDate || document.getElementById('stDate').value,
-        packLabel: document.getElementById('stPackLabelInput').value.trim() || curPackLabel,
-        packSize: Number(document.getElementById('stPackSizeInput').value) || curPackSize,
+        name: dState.maker + ' ' + dState.size,
+        qty: finalQty,
+        unit: '枚',
+        packLabel: 'パック',
+        packSize: dState.packSize,
+        boughtDate: boughtDt,
         resetBaseline: true
-      };
-    }
-
-    document.getElementById('stSave').addEventListener('click', function() {
-      postApi(buildStockPayload(null, null), function() {
-        closeModal();
-        loadData(false);
-      });
-    });
-    document.getElementById('stAddPack').addEventListener('click', function() {
-      var cur = Number(document.getElementById('stQtyInput').value) || 0;
-      var ps = Number(document.getElementById('stPackSizeInput').value) || curPackSize;
-      postApi(buildStockPayload(cur + ps, todayYMD()), function() {
+      }, function() {
         closeModal();
         loadData(false);
       });
@@ -1763,7 +2091,21 @@
       tickClock();
       setInterval(tickClock, 15000);
       setInterval(renderAll, 30000);
-      setInterval(function() { loadData(false); }, 3 * 60 * 1000);
+      function checkAppUpdate() {
+    var modalEl = document.getElementById('modalBg');
+    if (modalEl && modalEl.classList.contains('open')) return;
+    fetch(window.location.pathname + '?_v=' + Date.now(), { cache: 'no-store' })
+      .then(function(r) { return r.ok ? r.text() : ''; })
+      .then(function(txt) {
+        if (!txt) return;
+        var m = txt.match(/<span class="ver-tag">(v[^<]+)<\/span>/);
+        if (m && m[1] && m[1] !== APP_VERSION) {
+          window.location.reload();
+        }
+      })
+      .catch(function() {});
+  }
+      setInterval(function() { loadData(false); checkAppUpdate(); }, 3 * 60 * 1000);
       setInterval(loadWeather, 30 * 60 * 1000);
       loadWeather();
     }
