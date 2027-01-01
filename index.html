@@ -161,9 +161,11 @@
     transition: transform 0.18s var(--ease), background-color 0.15s;
   }
   .primary-btn:hover { background: #1d4ed8; }
-  .feed-hero-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: nowrap; }
+  .feed-hero-row { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; flex-wrap: nowrap; }
+  .feed-hero-row .t-hero { white-space: nowrap; font-size: clamp(19px, min(2.45vw, 4.4dvh), 30px); }
+  .feed-hero-row .elapsed-unit { font-size: clamp(11.5px, 1.15vw, 13.5px); margin-left: 2px; }
   .feed-last-badge {
-    font-size: clamp(11px, 1.15vw, 13px); font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    font-size: clamp(10.5px, 1.08vw, 12.5px); font-weight: 800; padding: 2px 7px; border-radius: 999px;
     white-space: nowrap; flex-shrink: 0;
   }
   .feed-last-badge.formula { background: rgba(234, 88, 12, 0.14); color: #ea580c; }
@@ -246,6 +248,8 @@
   .card.poop { background: var(--card-poop); border-color: rgba(217, 119, 6, 0.18); }
   .card.stock-m { background: var(--card-stock-m); border-color: rgba(234, 88, 12, 0.15); }
   .card.stock-d { background: var(--card-stock-d); border-color: rgba(22, 163, 74, 0.15); }
+  .card.growth { background: linear-gradient(145deg, rgba(16, 185, 129, 0.11), rgba(14, 165, 233, 0.06)); border-color: rgba(16, 185, 129, 0.22); }
+  body.dark .card.growth { background: linear-gradient(145deg, rgba(16, 185, 129, 0.16), rgba(14, 165, 233, 0.08)); }
   .card.tap { cursor: pointer; }
   .card.tap:active { transform: scale(0.98); }
 
@@ -263,7 +267,16 @@
   .t-meta { font-size: clamp(11.5px, min(1.4vw, 2.1dvh), 15.5px); font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 
   .p1-main { flex: 68; min-height: 0; display: grid; grid-template-columns: 54fr 46fr; gap: 7px; }
-  .p1-left-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 7px; min-height: 0; }
+  .p1-left-grid { display: flex; flex-direction: column; gap: 7px; min-height: 0; }
+  .p1-left-top { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 7px; }
+  .p1-left-bot { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.12fr) minmax(0, 0.92fr); gap: 7px; }
+  .card.sleep .t-hero { font-size: clamp(18px, min(2.15vw, 3.8dvh), 26px); white-space: nowrap; }
+  .card.sleep .sleep-status-big { font-size: clamp(14px, min(1.55vw, 2.5dvh), 18px); }
+  .growth-body { display: flex; flex-direction: column; justify-content: center; gap: 5px; flex: 1; }
+  .growth-row { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; }
+  .growth-lbl { font-size: clamp(11px, 1.15vw, 13px); font-weight: 800; color: var(--muted); white-space: nowrap; }
+  .growth-num { font-size: clamp(19px, min(2.25vw, 3.8dvh), 27px); font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
+  .growth-unit { font-size: clamp(11px, 1.1vw, 13px); font-weight: 700; color: var(--muted); margin-left: 2px; }
   .p1-right-col { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
   .p1-env-wrap { flex: 60; min-height: 0; display: flex; }
   .p1-env-wrap .card { flex: 1; min-height: 0; }
@@ -354,11 +367,11 @@
   .swatch { width: 10px; height: 7px; border-radius: 3px; display: inline-block; }
   .swatch-halo { width: 14px; height: 8px; border-radius: 999px; display: inline-block; border: 2.5px solid #22d3ee; background: #0284c7; }
 
-  .pp-rows { display: flex; flex-direction: column; justify-content: center; gap: 8px; flex: 1; }
-  .pp-row { display: flex; align-items: center; justify-content: flex-start; gap: 10px; }
-  .pp-ic { font-size: 19px; width: 24px; text-align: center; flex-shrink: 0; }
-  .pp-dots { display: flex; align-items: center; gap: 5px; flex: 0 1 auto; overflow: hidden; }
-  .pp-dot { width: 13px; height: 13px; border-radius: 50%; flex-shrink: 0; }
+  .pp-rows { display: flex; flex-direction: column; justify-content: center; gap: 7px; flex: 1; }
+  .pp-row { display: flex; align-items: center; justify-content: flex-start; gap: 7px; }
+  .pp-ic { font-size: 17px; width: 20px; text-align: center; flex-shrink: 0; }
+  .pp-dots { display: flex; align-items: center; gap: 4px; flex: 0 1 auto; overflow: hidden; }
+  .pp-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
   .pp-dot.pee { background: var(--pee); }
   .pp-dot.poop { background: var(--poop); }
   .pp-dot.empty { background: var(--dot-empty); }
@@ -372,7 +385,7 @@
     display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     flex-shrink: 0;
   }
-  .stock-body { display: flex; flex-direction: column; gap: 3px; }
+  .stock-body { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 3px; flex: 1; }
   .stock-left { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
   .stock-right { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
   .low-badge { font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 8px; background: rgba(217, 119, 6, 0.16); color: var(--warn); }
@@ -408,6 +421,31 @@
     transform: translateY(18px) scale(0.95); transition: transform 0.3s var(--ease); overflow: hidden;
   }
   .overlay.open .modal { transform: translateY(0) scale(1); }
+  .modal.wide-modal { width: min(940px, 95vw); max-height: 88dvh; }
+  .ed-wrap { display: flex; flex-direction: column; gap: 8px; }
+  .ed-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .ed-range { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .ed-hint { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .ed-stage { position: relative; display: flex; align-items: stretch; height: min(330px, 52dvh); border: 1px solid var(--border); border-radius: 14px; background: var(--surface-sub); overflow: hidden; }
+  .ed-yaxis { width: 38px; flex-shrink: 0; background: var(--surface); z-index: 3; }
+  .ed-yaxis.left { border-right: 1px solid var(--border); }
+  .ed-yaxis.right { border-left: 1px solid var(--border); }
+  .ed-scroller { flex: 1; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; position: relative; display: flex; align-items: stretch; }
+  .ed-pull-pill {
+    position: absolute; left: 46px; top: 50%; transform: translateY(-50%) translateX(-12px);
+    z-index: 5; padding: 8px 13px; border-radius: 999px;
+    background: var(--surface); border: 1.5px solid var(--border); color: var(--text);
+    font-size: 12.5px; font-weight: 800; box-shadow: 0 6px 18px rgba(15,23,42,0.16);
+    opacity: 0; pointer-events: none; transition: opacity 0.16s, transform 0.16s, background-color 0.16s, color 0.16s;
+    white-space: nowrap;
+  }
+  .ed-pull-pill.show { opacity: 1; transform: translateY(-50%) translateX(0); }
+  .ed-pull-pill.ready { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+  .ed-older-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 9px; padding: 5px 10px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .ed-older-btn:disabled { opacity: 0.45; cursor: default; }
   .modal-head { display: flex; align-items: center; justify-content: space-between; }
   .modal-title { font-size: 18px; font-weight: 800; }
   .close-btn { width: 32px; height: 32px; border-radius: 999px; border: none; background: var(--surface-sub); color: var(--text); font-size: 16px; font-weight: 700; cursor: pointer; }
@@ -444,7 +482,7 @@
       <div class="sync-status" id="syncPill"><span class="spinner"></span><span>読み込み中</span></div>
       <button class="icon-btn" id="btnDark" title="ダークモード">🌙</button>
       <button class="icon-btn" id="btnSettings" title="設定">⚙️</button>
-      <span class="ver-tag">v12</span>
+      <span class="ver-tag">v13</span>
     </div>
   </header>
 
@@ -452,65 +490,86 @@
     <section class="page">
       <div class="p1-main">
         <div class="p1-left-grid">
-          <div class="card milk tap" id="cardMilk">
-            <div class="t-label">
-              <span>🍼 授乳・ミルク</span>
-              <div style="display:flex; gap:5px; align-items:center;">
-                <span class="memo-ic hidden" id="milkMemoBadge">📝</span>
-                <span class="t-meta" id="milkAvgLine" style="font-size:clamp(12px, 1.25vw, 14px); white-space:nowrap;">平均間隔 --・--</span>
+          <div class="p1-left-top">
+            <div class="card milk tap" id="cardMilk">
+              <div class="t-label">
+                <span>🍼 授乳・ミルク</span>
+                <div style="display:flex; gap:4px; align-items:center; min-width:0;">
+                  <span class="memo-ic hidden" id="milkMemoBadge">📝</span>
+                  <span class="t-meta" id="milkAvgLine" style="font-size:clamp(11px, 1.15vw, 13.5px); white-space:nowrap;">平均 --・--</span>
+                </div>
+              </div>
+              <div>
+                <div class="feed-hero-row">
+                  <div class="t-hero st-ok" id="milkElapsed">--<span class="elapsed-unit">経過</span></div>
+                  <span class="feed-last-badge formula hidden" id="milkLastBadge"></span>
+                </div>
+                <div class="prog-wrap"><div class="prog-track"><div class="prog-fill bg-ok" id="milkBar" style="width:0%;"></div></div></div>
+              </div>
+              <div class="meta-stack">
+                <div class="t-sub" id="milkNextLine">次回予想 --:-- 頃（3時間）</div>
+                <div class="t-meta" id="milkTodayLine">今日の累計 --ml・--回</div>
               </div>
             </div>
-            <div>
-              <div class="feed-hero-row">
-                <div class="t-hero st-ok" id="milkElapsed">--<span class="elapsed-unit">経過</span></div>
-                <span class="feed-last-badge formula hidden" id="milkLastBadge"></span>
+
+            <div class="card diaper tap" id="cardDiaper">
+              <div class="t-label">
+                <span>🩲 おむつ</span>
+                <div style="display:flex; gap:5px; align-items:center;">
+                  <span class="memo-ic hidden" id="diaperMemoBadge">📝</span>
+                  <span class="t-meta" id="diaperAvgLine" style="font-size:clamp(11.5px, 1.2vw, 14px); white-space:nowrap;">平均間隔 --</span>
+                </div>
               </div>
-              <div class="prog-wrap"><div class="prog-track"><div class="prog-fill bg-ok" id="milkBar" style="width:0%;"></div></div></div>
-            </div>
-            <div class="meta-stack">
-              <div class="t-sub" id="milkNextLine">次回予想 --:-- 頃（3時間）</div>
-              <div class="t-meta" id="milkTodayLine">今日の累計 --ml・--回</div>
+              <div>
+                <div class="t-hero st-ok" id="diaperElapsed">--<span class="elapsed-unit">経過</span></div>
+                <div class="prog-wrap"><div class="prog-track"><div class="prog-fill bg-ok" id="diaperBar" style="width:0%;"></div></div></div>
+              </div>
+              <div class="meta-stack">
+                <div class="t-sub" id="diaperLastText">前回の交換 --:--</div>
+              </div>
             </div>
           </div>
 
-          <div class="card diaper tap" id="cardDiaper">
-            <div class="t-label">
-              <span>🩲 おむつ</span>
-              <div style="display:flex; gap:5px; align-items:center;">
-                <span class="memo-ic hidden" id="diaperMemoBadge">📝</span>
-                <span class="t-meta" id="diaperAvgLine" style="font-size:clamp(12px, 1.25vw, 14px); white-space:nowrap;">平均間隔 --</span>
+          <div class="p1-left-bot">
+            <div class="card sleep tap" id="cardSleep">
+              <div class="t-label" style="font-size:clamp(13px, 1.45vw, 17px);">
+                <span>🌙 睡眠・活動</span>
+              </div>
+              <div class="sleep-hero-row">
+                <span class="sleep-status-big" id="sleepStatePill">--</span>
+                <div class="t-hero st-ok" id="sleepElapsed">--<span class="elapsed-unit">経過</span></div>
+              </div>
+              <div class="meta-stack">
+                <div class="t-sub" id="sleepTodayLine" style="font-size:clamp(12px, 1.3vw, 15px);">今日の累計 --</div>
+                <div class="t-meta" id="sleepAvgLine" style="font-size:clamp(11px, 1.15vw, 13.5px);">平均 --</div>
               </div>
             </div>
-            <div>
-              <div class="t-hero st-ok" id="diaperElapsed">--<span class="elapsed-unit">経過</span></div>
-              <div class="prog-wrap"><div class="prog-track"><div class="prog-fill bg-ok" id="diaperBar" style="width:0%;"></div></div></div>
-            </div>
-            <div class="meta-stack">
-              <div class="t-sub" id="diaperLastText">前回の交換 --:--</div>
-            </div>
-          </div>
 
-          <div class="card sleep tap" id="cardSleep">
-            <div class="t-label">
-              <span>🌙 睡眠・活動</span>
+            <div class="card poop tap" id="cardPoop">
+              <div class="t-label" style="font-size:clamp(13px, 1.4vw, 16.5px);">
+                <span>🚽 おしっこ・うんち</span>
+                <span class="t-meta" style="font-size:clamp(10.5px, 1.05vw, 12.5px); white-space:nowrap;">●平均</span>
+              </div>
+              <div class="pp-rows" id="ppRows"></div>
+              <div class="t-meta" id="ppAvgLine" style="font-size:clamp(11px, 1.15vw, 13.5px);">平均 💧-- ／ 💩--</div>
             </div>
-            <div class="sleep-hero-row">
-              <span class="sleep-status-big" id="sleepStatePill">--</span>
-              <div class="t-hero st-ok" id="sleepElapsed">--<span class="elapsed-unit">経過</span></div>
-            </div>
-            <div class="meta-stack">
-              <div class="t-sub" id="sleepTodayLine">今日の累計 --</div>
-              <div class="t-meta" id="sleepAvgLine">平均 --</div>
-            </div>
-          </div>
 
-          <div class="card poop tap" id="cardPoop">
-            <div class="t-label">
-              <span>🚽 おしっこ・うんち</span>
-              <span class="t-meta" style="font-size:clamp(12px, 1.25vw, 14px); white-space:nowrap;">●平均回数</span>
+            <div class="card growth tap" id="cardGrowth">
+              <div class="t-label" style="font-size:clamp(13px, 1.4vw, 16.5px);">
+                <span>📏 身長・体重</span>
+              </div>
+              <div class="growth-body">
+                <div class="growth-row">
+                  <span class="growth-lbl">身長</span>
+                  <span class="growth-num" id="latestHeightVal">--<span class="growth-unit">cm</span></span>
+                </div>
+                <div class="growth-row">
+                  <span class="growth-lbl">体重</span>
+                  <span class="growth-num" id="latestWeightVal">--<span class="growth-unit">kg</span></span>
+                </div>
+              </div>
+              <div class="t-meta" id="latestGrowthDate" style="font-size:clamp(10.5px, 1.1vw, 13px); white-space:nowrap;">測定 --</div>
             </div>
-            <div class="pp-rows" id="ppRows"></div>
-            <div class="t-meta" id="ppAvgLine">平均 💧-- ／ 💩--</div>
           </div>
         </div>
 
@@ -683,7 +742,7 @@
   var GAS_PW = '';
   var DATA = null;
   var WEATHER = null;
-  var APP_VERSION = 'v12';
+  var APP_VERSION = 'v13';
   var TIMERS_STARTED = false;
   var GROWTH_MODE = 'weight';
   var GROWTH_MONTHS = 3;
@@ -737,6 +796,10 @@
 
   function esc(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function fmtMD(ms) {
+    var d = new Date(ms);
+    return (d.getMonth() + 1) + '/' + d.getDate();
   }
   function fmtHM(ms) {
     if (!ms) return '--:--';
@@ -800,8 +863,10 @@
     if (!e.target.closest('.tl-hit') && !e.target.closest('#bubble')) hideBubble();
   });
 
-  function openModal(title, html) {
+  function openModal(title, html, isWide) {
     hideBubble();
+    var mBox = overlay.querySelector('.modal');
+    if (mBox) mBox.classList.toggle('wide-modal', !!isWide);
     document.getElementById('modalTitle').textContent = title;
     document.getElementById('modalBody').innerHTML = html;
     overlay.classList.add('open');
@@ -949,7 +1014,7 @@
         }
       }
       var cfgHrsStr = (cfgFeedMin % 60 === 0) ? (cfgFeedMin / 60) + '時間' : (Math.floor(cfgFeedMin / 60) + '時間' + (cfgFeedMin % 60) + '分');
-      document.getElementById('milkAvgLine').textContent = '平均間隔 ' + fmtShortDur(d.latest.feedAvgMin) + '・' + (d.latest.feedAvgMl ? d.latest.feedAvgMl + 'ml' : '--');
+      document.getElementById('milkAvgLine').textContent = '平均 ' + fmtShortDur(d.latest.feedAvgMin) + '・' + (d.latest.feedAvgMl ? d.latest.feedAvgMl + 'ml' : '--');
       document.getElementById('milkNextLine').textContent = '次回予想 ' + fmtHM(f.ms + cfgFeedMin * 60000) + ' 頃（' + cfgHrsStr + '）';
     }
     document.getElementById('milkTodayLine').textContent = '今日の累計 ' + (d.today.milkMl || 0) + 'ml・' + (d.today.feedCount || 0) + '回';
@@ -994,6 +1059,23 @@
     document.getElementById('sleepAvgLine').textContent = '平均 ' + avgSlTxt;
 
     document.getElementById('ppAvgLine').textContent = '平均 💧' + (d.avg7.pee != null ? d.avg7.pee : '--') + '回 ／ 💩' + (d.avg7.poop != null ? d.avg7.poop : '--') + '回';
+
+    var gObj = d.growth || {};
+    var hArr = gObj.heights || [];
+    var wArr = gObj.weights || [];
+    var lastH = hArr.length ? hArr[hArr.length - 1] : null;
+    var lastW = wArr.length ? wArr[wArr.length - 1] : null;
+    var hEl = document.getElementById('latestHeightVal');
+    var wEl = document.getElementById('latestWeightVal');
+    var gdEl = document.getElementById('latestGrowthDate');
+    if (hEl) hEl.innerHTML = (lastH ? lastH.cm.toFixed(1) : '--') + '<span class="growth-unit">cm</span>';
+    if (wEl) wEl.innerHTML = (lastW ? lastW.kg.toFixed(2) : '--') + '<span class="growth-unit">kg</span>';
+    if (gdEl) {
+      var latestGMs = Math.max(lastH ? lastH.ms : 0, lastW ? lastW.ms : 0);
+      var gDateStr = latestGMs ? ('測定 ' + fmtMD(latestGMs)) : '記録なし';
+      if (gObj.weightGainPerDay != null) gDateStr += ' (' + (gObj.weightGainPerDay >= 0 ? '+' : '') + gObj.weightGainPerDay + 'g/日)';
+      gdEl.textContent = gDateStr;
+    }
 
     if (d.env && d.env.latest) {
       var ev = d.env.latest;
@@ -1257,24 +1339,32 @@
     visOutPts.forEach(function(p) { if (p.ms >= startMs && p.ms <= endMs) allT.push(p.temp); });
     var tMin = allT.length ? Math.floor(Math.min.apply(null, allT) / 5) * 5 : 0;
     var tMax = allT.length ? Math.ceil(Math.max.apply(null, allT) / 5) * 5 : 25;
-    if (tMax - tMin < 20) tMax = tMin + 20;
+    var maxHum = 65;
+    roomPts.forEach(function(p) { if (p.hum > maxHum) maxHum = p.hum; });
+    var humBottom = 20;
+    var needHumSteps = Math.max(5, Math.ceil((maxHum - humBottom) / 10));
+    var tempSteps = Math.max(5, Math.round((tMax - tMin) / 5));
+    var gridSteps = Math.max(tempSteps, needHumSteps);
+    while (Math.round((tMax - tMin) / 5) < gridSteps) {
+      if (tMax < 40) tMax += 5; else tMin -= 5;
+    }
+    var humTop = humBottom + gridSteps * 10;
 
     function xOf(ms) { return padL + ((ms - startMs) / (endMs - startMs)) * cW; }
     function yTemp(t) { return padT + cH - ((t - tMin) / (tMax - tMin)) * cH; }
-    function yHumi(u) { return padT + cH - ((Math.max(20, Math.min(80, u)) - 20) / 60) * cH; }
+    function yHumi(u) { return padT + cH - ((Math.max(humBottom, Math.min(humTop, u)) - humBottom) / (humTop - humBottom)) * cH; }
 
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '">' +
       '<defs><clipPath id="envPlotClip"><rect x="' + padL + '" y="' + padT + '" width="' + cW + '" height="' + cH + '"/></clipPath></defs>';
 
-    for (var tv = tMin; tv <= tMax; tv += 5) {
+    for (var gi = 0; gi <= gridSteps; gi++) {
+      var tv = tMin + gi * 5;
+      var hv = humBottom + gi * 10;
       var gy = yTemp(tv);
       svg += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" stroke="' + gridColor + '" stroke-width="1"/>';
       svg += '<text x="' + (padL - 5) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="' + textColor + '">' + tv + '°</text>';
+      svg += '<text x="' + (W - padR + 5) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="start" font-size="10.5" font-weight="700" fill="' + humiColor + '">' + hv + '%</text>';
     }
-    [20, 40, 60, 80].forEach(function(u) {
-      var hy = yHumi(u);
-      svg += '<text x="' + (W - padR + 5) + '" y="' + (hy + 3.5).toFixed(1) + '" text-anchor="start" font-size="10.5" font-weight="700" fill="' + humiColor + '">' + u + '%</text>';
-    });
 
     var nowRed = dark ? '#f87171' : '#ef4444';
     for (var hStep = 0; hStep <= 24; hStep += 3) {
@@ -1669,13 +1759,340 @@
     openModal('🧷 おむつ替えの直近履歴', rows.length ? rows.join('') : '<div class="log-row">記録なし</div>');
   });
 
-  document.getElementById('cardEnv').addEventListener('click', function() {
-    var hist = (DATA && DATA.env && DATA.env.history) ? DATA.env.history.slice().reverse().slice(0, 14) : [];
-    var rows = hist.map(function(e) {
-      var hs = e.humiOn === true ? '💨 ON' : (e.humiOn === false ? 'OFF' : '--');
-      return '<div class="log-row"><span>' + fmtHM(e.ms) + ' 室温 ' + e.temp.toFixed(1) + '℃ ／ 湿度 ' + Math.round(e.hum) + '%</span><span class="t-meta">' + hs + '</span></div>';
+  var ENV_DET = {
+    roomPts: [],
+    outPts: [],
+    offsetDays: 0,
+    hasMore: true,
+    loading: false,
+    startMs: 0,
+    endMs: 0
+  };
+
+  function fmtYMDDash(ms) {
+    var d = new Date(ms);
+    var m = d.getMonth() + 1;
+    var dd = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd;
+  }
+
+  function mergeByMs(arrA, arrB) {
+    var map = {};
+    arrA.forEach(function(p) { map[p.ms] = p; });
+    arrB.forEach(function(p) { map[p.ms] = p; });
+    var keys = Object.keys(map).map(Number).sort(function(a, b) { return a - b; });
+    return keys.map(function(k) { return map[k]; });
+  }
+
+  function fetchEnvDetailWeek(isInitial) {
+    if (ENV_DET.loading) return;
+    if (!isInitial && !ENV_DET.hasMore) return;
+    ENV_DET.loading = true;
+    var rangeEl = document.getElementById('edRangeText');
+    var btnEl = document.getElementById('edOlderBtn');
+    if (rangeEl) rangeEl.textContent = isInitial ? '過去7日＋明日を読み込み中...' : 'さらに前の1週間を読み込み中...';
+    if (btnEl) btnEl.disabled = true;
+
+    var off = ENV_DET.offsetDays;
+    var nowMs = Date.now();
+    var gasUrl = GAS_URL + '?pw=' + encodeURIComponent(GAS_PW || '') + '&action=envHistory&days=7&offsetDays=' + off + '&_t=' + nowMs;
+    var wxUrl;
+    if (off === 0) {
+      wxUrl = 'https://api.open-meteo.com/v1/forecast?latitude=35.86&longitude=139.97&hourly=temperature_2m,weather_code&past_days=7&forecast_days=2&timezone=Asia%2FTokyo';
+    } else {
+      var wEnd = nowMs - off * 86400000;
+      var wStart = wEnd - 7 * 86400000;
+      wxUrl = 'https://archive-api.open-meteo.com/v1/archive?latitude=35.86&longitude=139.97&start_date=' + fmtYMDDash(wStart) + '&end_date=' + fmtYMDDash(wEnd) + '&hourly=temperature_2m,weather_code&timezone=Asia%2FTokyo';
+    }
+
+    var pGas = fetch(gasUrl).then(function(r) { return r.json(); }).catch(function() { return { points: [], hasMore: false }; });
+    var pWx = fetch(wxUrl).then(function(r) { return r.json(); }).catch(function() { return {}; });
+
+    Promise.all([pGas, pWx]).then(function(res) {
+      var gRes = res[0] || {};
+      var wRes = res[1] || {};
+      var newRoom = Array.isArray(gRes.points) ? gRes.points : [];
+      var newOut = [];
+      if (wRes.hourly && wRes.hourly.time) {
+        for (var i = 0; i < wRes.hourly.time.length; i++) {
+          var tVal = wRes.hourly.temperature_2m ? wRes.hourly.temperature_2m[i] : null;
+          if (tVal == null) continue;
+          newOut.push({
+            ms: new Date(wRes.hourly.time[i] + ':00+09:00').getTime(),
+            temp: tVal,
+            code: wRes.hourly.weather_code ? wRes.hourly.weather_code[i] : 0
+          });
+        }
+      }
+      var scroller = document.getElementById('edScroller');
+      var prevScrollW = scroller ? scroller.scrollWidth : 0;
+      var prevScrollL = scroller ? scroller.scrollLeft : 0;
+
+      ENV_DET.roomPts = mergeByMs(ENV_DET.roomPts, newRoom);
+      ENV_DET.outPts = mergeByMs(ENV_DET.outPts, newOut);
+      ENV_DET.offsetDays = off + 7;
+      ENV_DET.hasMore = gRes.hasMore !== false;
+      ENV_DET.endMs = nowMs + 24 * 3600000;
+      ENV_DET.startMs = nowMs - ENV_DET.offsetDays * 86400000;
+      ENV_DET.loading = false;
+
+      renderEnvDetailChart();
+
+      if (scroller) {
+        if (isInitial) {
+          scroller.scrollLeft = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+        } else {
+          var addedW = scroller.scrollWidth - prevScrollW;
+          scroller.scrollLeft = Math.max(0, prevScrollL + addedW);
+        }
+      }
     });
-    openModal('🏠 リビング環境・加湿器ログ', rows.length ? rows.join('') : '<div class="log-row">記録なし</div>');
+  }
+
+  function renderEnvDetailChart() {
+    var leftAx = document.getElementById('edAxisLeft');
+    var rightAx = document.getElementById('edAxisRight');
+    var scroller = document.getElementById('edScroller');
+    var rangeEl = document.getElementById('edRangeText');
+    var btnEl = document.getElementById('edOlderBtn');
+    if (!scroller || !leftAx || !rightAx) return;
+
+    var startMs = ENV_DET.startMs;
+    var endMs = ENV_DET.endMs;
+    var nowMs = Date.now();
+    var roomPts = ENV_DET.roomPts.filter(function(p) { return p.ms >= startMs && p.ms <= endMs; });
+    var outPts = ENV_DET.outPts.filter(function(p) { return p.ms >= startMs - 3600000 && p.ms <= endMs + 3600000; });
+
+    var H = Math.max(220, scroller.clientHeight || 290);
+    var padT = 34, padB = 26;
+    var cH = H - padT - padB;
+    var totalDays = Math.max(1, (endMs - startMs) / 86400000);
+    var pxPerDay = 260;
+    var W = Math.max(scroller.clientWidth || 600, Math.round(totalDays * pxPerDay));
+
+    var dark = isDark();
+    var gridColor = dark ? 'rgba(255,255,255,0.09)' : 'rgba(15,23,42,0.08)';
+    var dayLineColor = dark ? 'rgba(255,255,255,0.22)' : 'rgba(15,23,42,0.18)';
+    var textColor = dark ? '#94a3b8' : '#5a6574';
+    var tempColor = dark ? '#fb923c' : '#ea580c';
+    var humiColor = dark ? '#38bdf8' : '#0284c7';
+    var outColor = dark ? '#94a3b8' : '#64748b';
+    var nowRed = dark ? '#f87171' : '#ef4444';
+
+    var allT = [];
+    roomPts.forEach(function(p) { allT.push(p.temp); });
+    outPts.forEach(function(p) { if (p.ms >= startMs && p.ms <= endMs) allT.push(p.temp); });
+    var tMin = allT.length ? Math.floor(Math.min.apply(null, allT) / 5) * 5 : 0;
+    var tMax = allT.length ? Math.ceil(Math.max.apply(null, allT) / 5) * 5 : 25;
+    var maxHum = 65;
+    roomPts.forEach(function(p) { if (p.hum > maxHum) maxHum = p.hum; });
+    var humBottom = 20;
+    var needHumSteps = Math.max(5, Math.ceil((maxHum - humBottom) / 10));
+    var tempSteps = Math.max(5, Math.round((tMax - tMin) / 5));
+    var gridSteps = Math.max(tempSteps, needHumSteps);
+    while (Math.round((tMax - tMin) / 5) < gridSteps) {
+      if (tMax < 40) tMax += 5; else tMin -= 5;
+    }
+    var humTop = humBottom + gridSteps * 10;
+
+    function xOf(ms) { return ((ms - startMs) / (endMs - startMs)) * W; }
+    function yTemp(t) { return padT + cH - ((t - tMin) / (tMax - tMin)) * cH; }
+    function yHumi(u) { return padT + cH - ((Math.max(humBottom, Math.min(humTop, u)) - humBottom) / (humTop - humBottom)) * cH; }
+
+    var lSvg = '<svg viewBox="0 0 38 ' + H + '" width="38" height="' + H + '">';
+    var rSvg = '<svg viewBox="0 0 38 ' + H + '" width="38" height="' + H + '">';
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" style="flex-shrink:0; display:block;">' +
+      '<defs><clipPath id="edPlotClip"><rect x="0" y="' + padT + '" width="' + W + '" height="' + cH + '"/></clipPath></defs>';
+
+    for (var gi = 0; gi <= gridSteps; gi++) {
+      var tv = tMin + gi * 5;
+      var hv = humBottom + gi * 10;
+      var gy = yTemp(tv);
+      svg += '<line x1="0" y1="' + gy.toFixed(1) + '" x2="' + W + '" y2="' + gy.toFixed(1) + '" stroke="' + gridColor + '" stroke-width="1"/>';
+      lSvg += '<text x="33" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" font-size="10.5" font-weight="700" fill="' + textColor + '">' + tv + '°</text>';
+      rSvg += '<text x="5" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="start" font-size="10.5" font-weight="700" fill="' + humiColor + '">' + hv + '%</text>';
+    }
+    lSvg += '</svg>';
+    rSvg += '</svg>';
+    leftAx.innerHTML = lSvg;
+    rightAx.innerHTML = rSvg;
+
+    var firstDay = new Date(startMs);
+    firstDay.setHours(0, 0, 0, 0);
+    var dayCursor = firstDay.getTime();
+    var todayMid = new Date(nowMs);
+    todayMid.setHours(0, 0, 0, 0);
+    var todayMidMs = todayMid.getTime();
+
+    for (var dMs = dayCursor; dMs <= endMs + 86400000; dMs += 86400000) {
+      var dx = xOf(dMs);
+      if (dx >= 0 && dx <= W) {
+        svg += '<line x1="' + dx.toFixed(1) + '" y1="' + (padT - 18) + '" x2="' + dx.toFixed(1) + '" y2="' + (padT + cH) + '" stroke="' + dayLineColor + '" stroke-width="1.2" stroke-dasharray="3,3"/>';
+      }
+      var midX = xOf(dMs + 12 * 3600000);
+      if (midX >= 15 && midX <= W - 15) {
+        var dt = new Date(dMs);
+        var isTd = dMs === todayMidMs;
+        var dLbl = isTd ? '今日(' + (dt.getMonth() + 1) + '/' + dt.getDate() + ')' : ((dt.getMonth() + 1) + '/' + dt.getDate());
+        svg += '<text x="' + midX.toFixed(1) + '" y="14" text-anchor="middle" font-size="11" font-weight="800" fill="' + (isTd ? nowRed : textColor) + '">' + dLbl + '</text>';
+      }
+      [0, 6, 12, 18].forEach(function(hr) {
+        var hMs = dMs + hr * 3600000;
+        var hx = xOf(hMs);
+        if (hx < 12 || hx > W - 12) return;
+        svg += '<text x="' + hx.toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle" font-size="10" font-weight="700" fill="' + textColor + '">' + hr + '時</text>';
+        if (outPts.length && (hr === 6 || hr === 12 || hr === 18)) {
+          var nearest = outPts[0];
+          var bestD = Math.abs(outPts[0].ms - hMs);
+          for (var oi = 1; oi < outPts.length; oi++) {
+            var dd = Math.abs(outPts[oi].ms - hMs);
+            if (dd < bestD) { bestD = dd; nearest = outPts[oi]; }
+          }
+          if (bestD <= 3 * 3600000) {
+            svg += '<text x="' + hx.toFixed(1) + '" y="29" text-anchor="middle" font-size="13">' + wIcon(nearest.code) + '</text>';
+          }
+        }
+      });
+    }
+
+    var nowX = xOf(nowMs);
+    svg += '<line x1="' + nowX.toFixed(1) + '" y1="' + padT + '" x2="' + nowX.toFixed(1) + '" y2="' + (padT + cH) + '" stroke="' + nowRed + '" stroke-width="2" opacity="0.9"/>';
+    svg += '<text x="' + nowX.toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle" font-size="11" font-weight="900" fill="' + nowRed + '">いま</text>';
+
+    svg += '<g clip-path="url(#edPlotClip)">';
+    if (outPts.length >= 2) {
+      var pastOut = outPts.filter(function(p) { return p.ms <= nowMs + 1800000; });
+      var futOut = outPts.filter(function(p) { return p.ms >= nowMs - 3600000; });
+      if (pastOut.length >= 2) {
+        svg += '<polyline fill="none" stroke="' + outColor + '" stroke-width="2" points="' + pastOut.map(function(p) { return xOf(p.ms).toFixed(1) + ',' + yTemp(p.temp).toFixed(1); }).join(' ') + '"/>';
+      }
+      if (futOut.length >= 2) {
+        svg += '<polyline fill="none" stroke="' + outColor + '" stroke-width="2" stroke-dasharray="4,4" points="' + futOut.map(function(p) { return xOf(p.ms).toFixed(1) + ',' + yTemp(p.temp).toFixed(1); }).join(' ') + '"/>';
+      }
+    }
+    if (roomPts.length >= 2) {
+      for (var ri = 0; ri < roomPts.length - 1; ri++) {
+        var a = roomPts[ri], b = roomPts[ri + 1];
+        if (b.ms - a.ms > 3600000) continue;
+        if (a.humiOn === true) {
+          svg += '<line x1="' + xOf(a.ms).toFixed(1) + '" y1="' + yHumi(a.hum).toFixed(1) + '" x2="' + xOf(b.ms).toFixed(1) + '" y2="' + yHumi(b.hum).toFixed(1) + '" stroke="#22d3ee" stroke-width="9" stroke-linecap="round" opacity="' + (dark ? '0.45' : '0.52') + '"/>';
+        }
+        svg += '<line x1="' + xOf(a.ms).toFixed(1) + '" y1="' + yHumi(a.hum).toFixed(1) + '" x2="' + xOf(b.ms).toFixed(1) + '" y2="' + yHumi(b.hum).toFixed(1) + '" stroke="' + humiColor + '" stroke-width="2.4" stroke-linecap="round"/>';
+        svg += '<line x1="' + xOf(a.ms).toFixed(1) + '" y1="' + yTemp(a.temp).toFixed(1) + '" x2="' + xOf(b.ms).toFixed(1) + '" y2="' + yTemp(b.temp).toFixed(1) + '" stroke="' + tempColor + '" stroke-width="2.4" stroke-linecap="round"/>';
+      }
+    }
+    svg += '</g></svg>';
+    scroller.innerHTML = svg;
+
+    if (rangeEl) {
+      rangeEl.textContent = fmtMD(startMs) + ' 〜 ' + fmtMD(endMs) + '（過去' + ENV_DET.offsetDays + '日＋明日）';
+    }
+    if (btnEl) {
+      btnEl.disabled = !ENV_DET.hasMore;
+      btnEl.textContent = ENV_DET.hasMore ? '← 前の1週間を追加' : 'これより前の記録なし';
+    }
+  }
+
+  function bindEnvDetailPull() {
+    var scroller = document.getElementById('edScroller');
+    var pill = document.getElementById('edPullPill');
+    if (!scroller || !pill) return;
+    var startX = 0;
+    var pulling = false;
+    var pullDist = 0;
+    scroller.addEventListener('touchstart', function(e) {
+      if (scroller.scrollLeft <= 2 && e.touches && e.touches.length === 1 && ENV_DET.hasMore && !ENV_DET.loading) {
+        startX = e.touches[0].clientX;
+        pulling = true;
+        pullDist = 0;
+      } else {
+        pulling = false;
+      }
+    }, { passive: true });
+    scroller.addEventListener('touchmove', function(e) {
+      if (!pulling || !e.touches || e.touches.length !== 1) return;
+      var dx = e.touches[0].clientX - startX;
+      if (dx > 8 && scroller.scrollLeft <= 2) {
+        pullDist = dx;
+        pill.classList.add('show');
+        if (pullDist >= 55) {
+          pill.classList.add('ready');
+          pill.textContent = '↻ 離すと前の1週間を読み込み';
+        } else {
+          pill.classList.remove('ready');
+          pill.textContent = '← 引っ張って前の1週間を読み込み';
+        }
+      } else {
+        pill.classList.remove('show', 'ready');
+        pullDist = 0;
+      }
+    }, { passive: true });
+    scroller.addEventListener('touchend', function() {
+      if (pulling && pullDist >= 55 && ENV_DET.hasMore && !ENV_DET.loading) {
+        pill.classList.remove('show', 'ready');
+        fetchEnvDetailWeek(false);
+      } else {
+        pill.classList.remove('show', 'ready');
+      }
+      pulling = false;
+      pullDist = 0;
+    });
+  }
+
+  document.getElementById('cardEnv').addEventListener('click', function() {
+    ENV_DET.roomPts = [];
+    ENV_DET.outPts = [];
+    ENV_DET.offsetDays = 0;
+    ENV_DET.hasMore = true;
+    ENV_DET.loading = false;
+    var body = '<div class="ed-wrap">' +
+      '<div class="ed-bar">' +
+        '<span class="ed-range" id="edRangeText">読み込み中...</span>' +
+        '<div style="display:flex; align-items:center; gap:8px;">' +
+          '<span class="ed-hint">左端までスクロールして引っ張ると＋1週間</span>' +
+          '<button class="ed-older-btn" id="edOlderBtn">← 前の1週間を追加</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ed-stage">' +
+        '<div class="ed-yaxis left" id="edAxisLeft"></div>' +
+        '<div class="ed-pull-pill" id="edPullPill">← 引っ張って前の1週間を読み込み</div>' +
+        '<div class="ed-scroller" id="edScroller"></div>' +
+        '<div class="ed-yaxis right" id="edAxisRight"></div>' +
+      '</div>' +
+      '<div class="env-legend">' +
+        '<div class="leg-group">' +
+          '<span class="leg-item"><span class="swatch" style="background: var(--temp);"></span>室温</span>' +
+          '<span class="leg-item"><span class="swatch" style="background: var(--humi);"></span>湿度</span>' +
+          '<span class="leg-item"><span class="swatch" style="background: var(--out);"></span>外気</span>' +
+        '</div>' +
+        '<div class="leg-group">' +
+          '<span class="leg-item"><span class="swatch-halo"></span>加湿器 ON</span>' +
+          '<span class="env-src">天気データ: Open-Meteo</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+    openModal('🏠 リビング環境・天気 履歴', body, true);
+    document.getElementById('edOlderBtn').addEventListener('click', function() {
+      fetchEnvDetailWeek(false);
+    });
+    bindEnvDetailPull();
+    fetchEnvDetailWeek(true);
+  });
+
+  document.getElementById('cardGrowth').addEventListener('click', function() {
+    var g = (DATA && DATA.growth) ? DATA.growth : {};
+    var hs = (g.heights || []).slice().reverse().slice(0, 8);
+    var ws = (g.weights || []).slice().reverse().slice(0, 8);
+    var hRows = hs.map(function(x) { return '<div class="log-row"><span>📏 身長 ' + x.cm.toFixed(1) + ' cm</span><span class="t-meta">' + fmtMD(x.ms) + '</span></div>'; });
+    var wRows = ws.map(function(x) { return '<div class="log-row"><span>⚖️ 体重 ' + x.kg.toFixed(2) + ' kg</span><span class="t-meta">' + fmtMD(x.ms) + '</span></div>'; });
+    var htmlBody = (hRows.length || wRows.length) ? (hRows.concat(wRows).join('')) : '<div class="log-row">記録なし</div>';
+    htmlBody += '<div style="display:flex; justify-content:flex-end; margin-top:8px;"><button class="primary-btn" id="jumpGrowthCurveBtn">📈 成長曲線を見る</button></div>';
+    openModal('📏 身長・体重の記録', htmlBody);
+    document.getElementById('jumpGrowthCurveBtn').addEventListener('click', function() {
+      closeModal();
+      var pg = document.getElementById('pager');
+      if (pg) pg.scrollTo({ left: pg.clientWidth, behavior: 'smooth' });
+    });
   });
 
   document.getElementById('cardPoop').addEventListener('click', function() {
