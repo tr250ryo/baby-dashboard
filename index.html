@@ -41,6 +41,9 @@
     --dot-empty: rgba(15, 23, 42, 0.14);
     --track: rgba(15, 23, 42, 0.09);
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --fs-lg: clamp(22px, min(2.6vw, 4.3dvh), 31px);
+    --fs-md: clamp(13.5px, min(1.45vw, 2.35dvh), 16.5px);
+    --fs-sm: clamp(11px, min(1.12vw, 1.85dvh), 13px);
   }
   body.dark {
     --bg: #0e1115;
@@ -96,7 +99,7 @@
 
   .app {
     display: flex; flex-direction: column;
-    width: 100%; height: 100dvh;
+    width: 100%; height: 100dvh; overflow: hidden;
     padding: 6px 13px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 6px;
   }
 
@@ -110,11 +113,11 @@
     padding: 3px 8px; border-radius: 7px; background: var(--surface-sub);
     border: 1px solid var(--border); letter-spacing: 0.02em;
   }
-  .sleep-hero-row { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
-  .sleep-hero-row .t-hero { font-size: clamp(18px, min(2.2vw, 3.8dvh), 27px); white-space: nowrap; }
+  .sleep-hero-row { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; flex: 1; }
+  .sleep-hero-row .t-hero { font-size: var(--fs-lg); letter-spacing: -0.03em; white-space: nowrap; }
   .sleep-status-big {
-    font-size: clamp(22px, min(2.5vw, 4.2dvh), 30px); font-weight: 900; line-height: 1.08;
-    padding: 2px 10px; border-radius: 10px; white-space: nowrap; flex-shrink: 0;
+    font-size: clamp(16px, min(1.85vw, 3.0dvh), 22px); font-weight: 900; line-height: 1.1;
+    padding: 3px 14px; border-radius: 10px; white-space: nowrap; flex-shrink: 0;
     background: rgba(99, 102, 241, 0.16); color: var(--sleep);
   }
   .sleep-status-big.awake { background: rgba(234, 88, 12, 0.15); color: var(--temp); }
@@ -161,21 +164,22 @@
     transition: transform 0.18s var(--ease), background-color 0.15s;
   }
   .primary-btn:hover { background: #1d4ed8; }
-  .feed-hero-row { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; flex-wrap: nowrap; }
-  .feed-hero-row .t-hero { white-space: nowrap; font-size: clamp(19px, min(2.45vw, 4.4dvh), 30px); }
-  .feed-hero-row .elapsed-unit { font-size: clamp(11.5px, 1.15vw, 13.5px); margin-left: 2px; }
+  .milk-avg-stack { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.18; font-size: var(--fs-sm); font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hero-indent { padding-left: 8px; }
+  .feed-hero-col { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+  .feed-hero-col .t-hero { white-space: nowrap; font-size: var(--fs-lg); }
   .feed-last-badge {
-    font-size: clamp(10.5px, 1.08vw, 12.5px); font-weight: 800; padding: 2px 7px; border-radius: 999px;
-    white-space: nowrap; flex-shrink: 0;
+    font-size: var(--fs-sm); font-weight: 800; padding: 1px 8px; border-radius: 999px;
+    white-space: nowrap; display: inline-flex; align-items: center;
   }
   .feed-last-badge.formula { background: rgba(234, 88, 12, 0.14); color: #ea580c; }
   .feed-last-badge.expressed { background: rgba(202, 138, 4, 0.16); color: #a16207; }
   .feed-last-badge.breast { background: rgba(236, 72, 153, 0.15); color: #db2777; }
   body.dark .feed-last-badge.expressed { color: #facc15; }
   body.dark .feed-last-badge.breast { color: #f472b6; }
-  .stock-days-line { display: flex; align-items: baseline; gap: 4px; flex-wrap: nowrap; }
-  .stock-ato { font-size: clamp(13px, 1.35vw, 15px); font-weight: 800; color: var(--text); }
-  .stock-days-num { font-size: clamp(24px, min(2.6vw, 4.2dvh), 31px); font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .stock-days-line { display: flex; align-items: baseline; justify-content: center; gap: 4px; flex-wrap: nowrap; }
+  .stock-ato { font-size: var(--fs-sm); font-weight: 800; color: var(--text); }
+  .stock-days-num { font-size: var(--fs-lg); font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
   .stock-days-num.st-ok { color: var(--text); }
   .stock-days-num.st-warn { color: var(--warn); }
   .stock-days-num.st-over { color: var(--over); }
@@ -254,36 +258,34 @@
   .card.tap:active { transform: scale(0.98); }
 
   .t-label {
-    font-size: clamp(14.5px, min(1.8vw, 2.7dvh), 20px); white-space: nowrap; font-weight: 800; color: var(--text);
+    font-size: var(--fs-md); white-space: nowrap; font-weight: 800; color: var(--text);
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
     line-height: 1.2;
   }
   .t-hero {
-    font-size: clamp(21px, min(2.9vw, 4.8dvh), 34px); font-weight: 800; line-height: 1.08;
+    font-size: var(--fs-lg); font-weight: 800; line-height: 1.06;
     letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
     transition: color 0.3s var(--ease);
   }
-  .t-sub { font-size: clamp(13px, min(1.5vw, 2.5dvh), 17.5px); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .t-meta { font-size: clamp(11.5px, min(1.4vw, 2.1dvh), 15.5px); font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .t-sub { font-size: var(--fs-md); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .t-meta { font-size: var(--fs-sm); font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-  .p1-main { flex: 68; min-height: 0; display: grid; grid-template-columns: 54fr 46fr; gap: 7px; }
-  .p1-left-grid { display: flex; flex-direction: column; gap: 7px; min-height: 0; }
-  .p1-left-top { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 7px; }
-  .p1-left-bot { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.12fr) minmax(0, 0.92fr); gap: 7px; }
-  .card.sleep .t-hero { font-size: clamp(18px, min(2.15vw, 3.8dvh), 26px); white-space: nowrap; }
-  .card.sleep .sleep-status-big { font-size: clamp(14px, min(1.55vw, 2.5dvh), 18px); }
-  .growth-body { display: flex; flex-direction: column; justify-content: center; gap: 5px; flex: 1; }
-  .growth-row { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; }
-  .growth-lbl { font-size: clamp(11px, 1.15vw, 13px); font-weight: 800; color: var(--muted); white-space: nowrap; }
-  .growth-num { font-size: clamp(19px, min(2.25vw, 3.8dvh), 27px); font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
-  .growth-unit { font-size: clamp(11px, 1.1vw, 13px); font-weight: 700; color: var(--muted); margin-left: 2px; }
-  .p1-right-col { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
-  .p1-env-wrap { flex: 60; min-height: 0; display: flex; }
+  .p1-main { flex: 68 1 0%; min-height: 0; overflow: hidden; display: grid; grid-template-columns: 54fr 46fr; grid-template-rows: minmax(0, 1fr); gap: 7px; }
+  .p1-left-grid { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 7px; min-height: 0; overflow: hidden; }
+  .p1-left-top { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 7px; }
+  .p1-left-bot { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) minmax(0, 0.94fr); grid-template-rows: minmax(0, 1fr); gap: 7px; }
+  .growth-body { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; flex: 1; }
+  .growth-row { display: flex; align-items: baseline; justify-content: center; gap: 10px; width: 100%; }
+  .growth-lbl { font-size: var(--fs-sm); font-weight: 800; color: var(--muted); white-space: nowrap; min-width: 2.2em; text-align: right; }
+  .growth-num { font-size: var(--fs-lg); font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
+  .growth-unit { font-size: var(--fs-sm); font-weight: 700; color: var(--muted); margin-left: 2px; }
+  .p1-right-col { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden; }
+  .p1-env-wrap { flex: 60 1 0%; min-height: 0; display: flex; }
   .p1-env-wrap .card { flex: 1; min-height: 0; }
-  .p1-stock-grid { flex: 40; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .p1-stock-grid { flex: 40 1 0%; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); gap: 8px; }
 
   .tl-strip {
-    flex: 32; min-height: 0;
+    flex: 32 1 0%; min-height: 0; overflow: hidden;
     background: var(--surface); border: 1px solid var(--border);
     border-radius: 16px; box-shadow: var(--shadow);
     padding: 7px 13px 5px; display: flex; flex-direction: column; gap: 3px;
@@ -326,7 +328,7 @@
   .bg-warn { background: var(--warn); }
   .bg-over { background: var(--over); }
 
-  .elapsed-unit { font-size: 14px; font-weight: 700; color: var(--muted); margin-left: 3px; }
+  .elapsed-unit { font-size: var(--fs-sm); font-weight: 700; color: var(--muted); margin-left: 3px; }
   .badge-pill { font-size: 13px; font-weight: 800; padding: 2px 8px; border-radius: 9px; background: var(--surface-sub); color: var(--text); }
   .sleep-pill { font-size: 13px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: rgba(99, 102, 241, 0.16); color: var(--sleep); }
   .sleep-pill.awake { background: rgba(234, 88, 12, 0.14); color: var(--temp); }
@@ -347,7 +349,7 @@
   .env-kpis { display: flex; align-items: center; gap: 11px; flex-wrap: wrap; }
   .env-metric { display: inline-flex; align-items: baseline; gap: 4px; }
   .env-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; transform: translateY(-2px); }
-  .env-val { font-size: clamp(23px, 2.5vw, 28px); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+  .env-val { font-size: var(--fs-lg); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
   .env-unit { font-size: 14px; font-weight: 700; color: var(--muted); }
   .humi-pill {
     display: inline-flex; align-items: center; gap: 4px;
@@ -375,7 +377,7 @@
   .pp-dot.pee { background: var(--pee); }
   .pp-dot.poop { background: var(--poop); }
   .pp-dot.empty { background: var(--dot-empty); }
-  .pp-num { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 26px; text-align: right; }
+  .pp-num { font-size: var(--fs-lg); font-weight: 800; font-variant-numeric: tabular-nums; min-width: 26px; text-align: right; line-height: 1; }
 
   .stock-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .plus-btn {
@@ -482,7 +484,7 @@
       <div class="sync-status" id="syncPill"><span class="spinner"></span><span>読み込み中</span></div>
       <button class="icon-btn" id="btnDark" title="ダークモード">🌙</button>
       <button class="icon-btn" id="btnSettings" title="設定">⚙️</button>
-      <span class="ver-tag">v13</span>
+      <span class="ver-tag">v14</span>
     </div>
   </header>
 
@@ -492,15 +494,15 @@
         <div class="p1-left-grid">
           <div class="p1-left-top">
             <div class="card milk tap" id="cardMilk">
-              <div class="t-label">
+              <div class="t-label" style="align-items:flex-start;">
                 <span>🍼 授乳・ミルク</span>
-                <div style="display:flex; gap:4px; align-items:center; min-width:0;">
+                <div style="display:flex; gap:5px; align-items:center; min-width:0;">
                   <span class="memo-ic hidden" id="milkMemoBadge">📝</span>
-                  <span class="t-meta" id="milkAvgLine" style="font-size:clamp(11px, 1.15vw, 13.5px); white-space:nowrap;">平均 --・--</span>
+                  <div class="milk-avg-stack" id="milkAvgLine"><span>平均間隔 --</span><span>平均量 --</span></div>
                 </div>
               </div>
               <div>
-                <div class="feed-hero-row">
+                <div class="feed-hero-col hero-indent">
                   <div class="t-hero st-ok" id="milkElapsed">--<span class="elapsed-unit">経過</span></div>
                   <span class="feed-last-badge formula hidden" id="milkLastBadge"></span>
                 </div>
@@ -517,11 +519,11 @@
                 <span>🩲 おむつ</span>
                 <div style="display:flex; gap:5px; align-items:center;">
                   <span class="memo-ic hidden" id="diaperMemoBadge">📝</span>
-                  <span class="t-meta" id="diaperAvgLine" style="font-size:clamp(11.5px, 1.2vw, 14px); white-space:nowrap;">平均間隔 --</span>
+                  <span class="t-meta" id="diaperAvgLine" style="white-space:nowrap;">平均間隔 --</span>
                 </div>
               </div>
               <div>
-                <div class="t-hero st-ok" id="diaperElapsed">--<span class="elapsed-unit">経過</span></div>
+                <div class="t-hero st-ok hero-indent" id="diaperElapsed">--<span class="elapsed-unit">経過</span></div>
                 <div class="prog-wrap"><div class="prog-track"><div class="prog-fill bg-ok" id="diaperBar" style="width:0%;"></div></div></div>
               </div>
               <div class="meta-stack">
@@ -532,7 +534,7 @@
 
           <div class="p1-left-bot">
             <div class="card sleep tap" id="cardSleep">
-              <div class="t-label" style="font-size:clamp(13px, 1.45vw, 17px);">
+              <div class="t-label">
                 <span>🌙 睡眠・活動</span>
               </div>
               <div class="sleep-hero-row">
@@ -540,22 +542,21 @@
                 <div class="t-hero st-ok" id="sleepElapsed">--<span class="elapsed-unit">経過</span></div>
               </div>
               <div class="meta-stack">
-                <div class="t-sub" id="sleepTodayLine" style="font-size:clamp(12px, 1.3vw, 15px);">今日の累計 --</div>
-                <div class="t-meta" id="sleepAvgLine" style="font-size:clamp(11px, 1.15vw, 13.5px);">平均 --</div>
+                <div class="t-sub" id="sleepTodayLine">今日の累計 --</div>
+                <div class="t-meta" id="sleepAvgLine">平均 --</div>
               </div>
             </div>
 
             <div class="card poop tap" id="cardPoop">
-              <div class="t-label" style="font-size:clamp(13px, 1.4vw, 16.5px);">
+              <div class="t-label">
                 <span>🚽 おしっこ・うんち</span>
-                <span class="t-meta" style="font-size:clamp(10.5px, 1.05vw, 12.5px); white-space:nowrap;">●平均</span>
               </div>
               <div class="pp-rows" id="ppRows"></div>
-              <div class="t-meta" id="ppAvgLine" style="font-size:clamp(11px, 1.15vw, 13.5px);">平均 💧-- ／ 💩--</div>
+              <div class="t-meta" id="ppAvgLine">平均 💧-- ／ 💩--</div>
             </div>
 
             <div class="card growth tap" id="cardGrowth">
-              <div class="t-label" style="font-size:clamp(13px, 1.4vw, 16.5px);">
+              <div class="t-label">
                 <span>📏 身長・体重</span>
               </div>
               <div class="growth-body">
@@ -568,7 +569,7 @@
                   <span class="growth-num" id="latestWeightVal">--<span class="growth-unit">kg</span></span>
                 </div>
               </div>
-              <div class="t-meta" id="latestGrowthDate" style="font-size:clamp(10.5px, 1.1vw, 13px); white-space:nowrap;">測定 --</div>
+              <div class="t-meta" id="latestGrowthDate" style="white-space:nowrap;">測定 --</div>
             </div>
           </div>
         </div>
@@ -610,7 +611,7 @@
           <div class="p1-stock-grid">
             <div class="card stock-m tap" id="cardStockMilk">
               <div class="stock-head">
-                <span class="t-label" id="milkStockName" style="font-size:clamp(14.5px,1.5vw,17px);">🍼 粉ミルク在庫</span>
+                <span class="t-label" id="milkStockName">🍼 粉ミルク在庫</span>
                 <button class="plus-btn" title="在庫を編集">＋</button>
               </div>
               <div class="stock-body">
@@ -618,14 +619,14 @@
                 <div class="stock-est-note">※7日平均消費から推定</div>
               </div>
               <div class="stock-right">
-                <span class="t-sub" id="milkRem" style="font-size:clamp(13.5px,1.45vw,16px); color:var(--text);">残 --g</span>
+                <span class="t-sub" id="milkRem" style="color:var(--text);">残 --g</span>
                 <span class="t-meta" id="milkBought" style="font-size:12px;">購入 --</span>
               </div>
             </div>
 
             <div class="card stock-d tap" id="cardStockDiaper">
               <div class="stock-head">
-                <span class="t-label" id="diaperStockName" style="font-size:clamp(14.5px,1.5vw,17px);">🩲 おむつ在庫</span>
+                <span class="t-label" id="diaperStockName">🩲 おむつ在庫</span>
                 <button class="plus-btn" title="在庫を編集">＋</button>
               </div>
               <div class="stock-body">
@@ -633,7 +634,7 @@
                 <div class="stock-est-note">※7日平均消費から推定</div>
               </div>
               <div class="stock-right">
-                <span class="t-sub" id="diaperRem" style="font-size:clamp(13.5px,1.45vw,16px); color:var(--text);">残 --枚</span>
+                <span class="t-sub" id="diaperRem" style="color:var(--text);">残 --枚</span>
                 <span class="t-meta" id="diaperBought" style="font-size:12px;">購入 --</span>
               </div>
             </div>
@@ -742,7 +743,7 @@
   var GAS_PW = '';
   var DATA = null;
   var WEATHER = null;
-  var APP_VERSION = 'v13';
+  var APP_VERSION = 'v14';
   var TIMERS_STARTED = false;
   var GROWTH_MODE = 'weight';
   var GROWTH_MONTHS = 3;
@@ -971,7 +972,7 @@
     var ratio = targetMin > 0 ? elapsedMin / targetMin : 0;
     var pct = Math.max(0, Math.min(100, Math.round(ratio * 100)));
     var st = ratio >= 1 ? 'over' : (ratio >= 0.8 ? 'warn' : 'ok');
-    elText.className = 't-hero st-' + st;
+    elText.className = 't-hero st-' + st + (elText.id === 'diaperElapsed' ? ' hero-indent' : '');
     elBar.className = 'prog-fill bg-' + st;
     elBar.style.width = pct + '%';
   }
@@ -1014,7 +1015,7 @@
         }
       }
       var cfgHrsStr = (cfgFeedMin % 60 === 0) ? (cfgFeedMin / 60) + '時間' : (Math.floor(cfgFeedMin / 60) + '時間' + (cfgFeedMin % 60) + '分');
-      document.getElementById('milkAvgLine').textContent = '平均 ' + fmtShortDur(d.latest.feedAvgMin) + '・' + (d.latest.feedAvgMl ? d.latest.feedAvgMl + 'ml' : '--');
+      document.getElementById('milkAvgLine').innerHTML = '<span>平均間隔 ' + fmtShortDur(d.latest.feedAvgMin) + '</span><span>平均量 ' + (d.latest.feedAvgMl ? d.latest.feedAvgMl + 'ml' : '--') + '</span>';
       document.getElementById('milkNextLine').textContent = '次回予想 ' + fmtHM(f.ms + cfgFeedMin * 60000) + ' 頃（' + cfgHrsStr + '）';
     }
     document.getElementById('milkTodayLine').textContent = '今日の累計 ' + (d.today.milkMl || 0) + 'ml・' + (d.today.feedCount || 0) + '回';
