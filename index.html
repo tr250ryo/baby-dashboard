@@ -203,9 +203,9 @@
   .sm-panel select, .sm-panel input[type="number"], .sm-cfg input { height: 42px; padding: 0 10px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font-size: 14.5px; font-weight: 800; width: 100%; }
   .sm-3col { display: grid; grid-template-columns: 1.2fr 0.9fr 0.9fr; gap: 8px; }
   .sm-2col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; }
-  .sm-pack-wrap { position: relative; display: flex; align-items: center; }
-  .sm-pack-wrap input { padding-right: 26px; text-align: right; font-variant-numeric: tabular-nums; }
-  .sm-pack-wrap span { position: absolute; right: 9px; font-size: 12px; font-weight: 800; color: var(--muted); pointer-events: none; }
+  .sm-pack-wrap { display: flex; align-items: center; gap: 5px; }
+  .sm-pack-wrap input { flex: 1; min-width: 0; padding: 0 8px; text-align: center; font-variant-numeric: tabular-nums; }
+  .sm-pack-wrap span { font-size: 12.5px; font-weight: 800; color: var(--muted); flex-shrink: 0; white-space: nowrap; }
   .sm-qrow { display: flex; align-items: flex-end; gap: 10px; }
   .sm-step { display: flex; align-items: center; gap: 6px; flex: 1; }
   .sm-sbtn { width: 42px; height: 42px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font-size: 21px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
@@ -275,8 +275,8 @@
   .p1-left-top { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 7px; }
   .p1-left-bot { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) minmax(0, 0.94fr); grid-template-rows: minmax(0, 1fr); gap: 7px; }
   .growth-body { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; flex: 1; }
-  .growth-row { display: flex; align-items: baseline; justify-content: center; gap: 10px; width: 100%; }
-  .growth-lbl { font-size: var(--fs-sm); font-weight: 800; color: var(--muted); white-space: nowrap; min-width: 2.2em; text-align: right; }
+  .growth-row { display: flex; align-items: baseline; justify-content: center; gap: 8px; width: 100%; }
+  .growth-lbl { font-size: var(--fs-sm); font-weight: 800; color: var(--muted); white-space: nowrap; min-width: 3.6em; text-align: right; }
   .growth-num { font-size: var(--fs-lg); font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
   .growth-unit { font-size: var(--fs-sm); font-weight: 700; color: var(--muted); margin-left: 2px; }
   .p1-right-col { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden; }
@@ -505,7 +505,7 @@
       <div class="sync-status" id="syncPill"><span class="spinner"></span><span>読み込み中</span></div>
       <button class="icon-btn" id="btnDark" title="ダークモード">🌙</button>
       <button class="icon-btn" id="btnSettings" title="設定">⚙️</button>
-      <span class="ver-tag">v17</span>
+      <span class="ver-tag">v18</span>
     </div>
   </header>
 
@@ -578,15 +578,15 @@
 
             <div class="card growth tap" id="cardGrowth">
               <div class="t-label">
-                <span>📏 身長・体重</span>
+                <span>👶 身長・体重</span>
               </div>
               <div class="growth-body">
                 <div class="growth-row">
-                  <span class="growth-lbl">身長</span>
+                  <span class="growth-lbl">📏 身長</span>
                   <span class="growth-num" id="latestHeightVal">--<span class="growth-unit">cm</span></span>
                 </div>
                 <div class="growth-row">
-                  <span class="growth-lbl">体重</span>
+                  <span class="growth-lbl">⚖️ 体重</span>
                   <span class="growth-num" id="latestWeightVal">--<span class="growth-unit">kg</span></span>
                 </div>
               </div>
@@ -764,7 +764,7 @@
   var GAS_PW = '';
   var DATA = null;
   var WEATHER = null;
-  var APP_VERSION = 'v17';
+  var APP_VERSION = 'v18';
   var TIMERS_STARTED = false;
   var GROWTH_MODE = 'weight';
   var GROWTH_MONTHS = 3;
@@ -2405,7 +2405,7 @@
 
     var days = MILK_DET.days || [];
     var H = Math.max(260, scroller.clientHeight || 340);
-    var pxPerDay = 60;
+    var pxPerDay = 70;
     var leftPad = !MILK_DET.hasMore ? 22 : 8;
     var W = Math.max(scroller.clientWidth || 640, leftPad + days.length * pxPerDay + 12);
 
@@ -2420,11 +2420,11 @@
     var bCol = dark ? '#f472b6' : '#db2777';
     var todayRed = dark ? '#f87171' : '#ef4444';
 
-    var topPad = 20;
-    var topH = Math.round((H - 54) * 0.66);
+    var topPad = 22;
+    var topH = Math.round((H - 72) * 0.64);
     var midY = topPad + topH;
     var dateRowH = 22;
-    var botTop = midY + dateRowH + 8;
+    var botTop = midY + dateRowH + 22;
     var botH = Math.max(50, H - botTop - 10);
 
     var maxMl = 500;
@@ -2459,7 +2459,7 @@
     }
 
     svg += '<line x1="0" y1="' + (midY + dateRowH).toFixed(1) + '" x2="' + W + '" y2="' + (midY + dateRowH).toFixed(1) + '" stroke="' + divColor + '" stroke-width="1"/>';
-    lSvg += '<text x="38" y="' + (botTop - 2) + '" text-anchor="end" font-size="9" font-weight="800" fill="' + bCol + '">母乳分</text>';
+    lSvg += '<text x="38" y="' + (botTop - 10) + '" text-anchor="end" font-size="9.5" font-weight="800" fill="' + bCol + '">母乳分</text>';
     for (var bi = 0; bi <= 2; bi++) {
       var bv = Math.round((maxBr * bi) / 2);
       var by = yBotBr(bv);
@@ -2494,7 +2494,8 @@
         svg += '<rect x="' + x.toFixed(1) + '" y="' + curY.toFixed(1) + '" width="' + bw + '" height="' + eh.toFixed(1) + '" rx="3" fill="' + eCol + '" opacity="' + op + '"/>';
       }
       if ((d.totalMl || 0) > 0) {
-        svg += '<text x="' + cx.toFixed(1) + '" y="' + Math.max(12, curY - 4).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="800" fill="' + titleColor + '">' + d.totalMl + '</text>';
+        var mTotLbl = d.totalMl + (d.feedCount > 0 ? '(' + d.feedCount + ')' : '');
+        svg += '<text x="' + cx.toFixed(1) + '" y="' + Math.max(13, curY - 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="800" fill="' + titleColor + '">' + mTotLbl + '</text>';
       }
       if ((d.avgMl || 0) > 0) {
         avgPts.push({ x: cx, y: yTopAvg(d.avgMl), val: d.avgMl });
@@ -2508,9 +2509,9 @@
         var brH = Math.max(4, (bm / maxBr) * botH);
         var brY = botTop + botH - brH;
         svg += '<rect x="' + x.toFixed(1) + '" y="' + brY.toFixed(1) + '" width="' + bw + '" height="' + brH.toFixed(1) + '" rx="3" fill="' + bCol + '" opacity="' + op + '"/>';
-        svg += '<text x="' + cx.toFixed(1) + '" y="' + Math.max(botTop + 8, brY - 3).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + bCol + '">' + bm + '分' + (bc > 0 ? '(' + bc + ')' : '') + '</text>';
+        svg += '<text x="' + cx.toFixed(1) + '" y="' + Math.max(botTop - 2, brY - 4).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + bCol + '">' + bm + '分' + (bc > 0 ? '(' + bc + ')' : '') + '</text>';
       } else if (bc > 0) {
-        svg += '<text x="' + cx.toFixed(1) + '" y="' + (botTop + botH - 4).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + bCol + '">' + bc + '回</text>';
+        svg += '<text x="' + cx.toFixed(1) + '" y="' + (botTop + botH - 4).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + bCol + '">' + bc + '回</text>';
       }
     });
 
@@ -2612,27 +2613,28 @@
     if (!box || !DATA || !DATA.growth) return;
     var W = Math.max(520, Math.round(box.clientWidth || 860));
     var H = Math.max(260, Math.round(box.clientHeight || 340));
-    var padL = 44, padR = 44, padT = 24, padB = 28;
+    var padL = 44, padR = 44, padT = 24, padB = 42;
     var cW = W - padL - padR, cH = H - padT - padB;
     var dark = isDark();
     var textColor = dark ? '#94a3b8' : '#5a6574';
     var gridColor = dark ? 'rgba(255,255,255,0.09)' : 'rgba(15,23,42,0.08)';
+    var guideColor = dark ? 'rgba(255,255,255,0.22)' : 'rgba(15,23,42,0.18)';
     var hCol = dark ? '#38bdf8' : '#0ea5e9';
     var wCol = dark ? '#fb923c' : '#ea580c';
 
     var maxM = GD_MONTHS;
-    var hMin = maxM <= 1 ? 42 : (maxM <= 3 ? 35 : (maxM <= 6 ? 35 : 40));
+    var hMin = maxM <= 1 ? 34 : (maxM <= 3 ? 35 : (maxM <= 6 ? 35 : 40));
     var hMax = maxM <= 1 ? 62 : (maxM <= 3 ? 70 : (maxM <= 6 ? 80 : 88));
-    var wMin = maxM <= 1 ? 2.0 : 1.5;
-    var wMax = maxM <= 1 ? 6.5 : (maxM <= 3 ? 11.5 : (maxM <= 6 ? 14.0 : 16.5));
+    var wMin = maxM <= 1 ? 1.8 : 1.5;
+    var wMax = maxM <= 1 ? 9.8 : (maxM <= 3 ? 11.5 : (maxM <= 6 ? 14.0 : 16.5));
 
     function xM(m) { return padL + (m / maxM) * cW; }
     function yH(v) { return padT + cH - ((v - hMin) / (hMax - hMin)) * cH; }
     function yW(v) { return padT + cH - ((v - wMin) / (wMax - wMin)) * cH; }
 
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '">';
-    svg += '<text x="' + (padL - 6) + '" y="14" text-anchor="end" font-size="10.5" font-weight="800" fill="' + hCol + '">身長(cm)</text>';
-    svg += '<text x="' + (W - padR + 6) + '" y="14" text-anchor="start" font-size="10.5" font-weight="800" fill="' + wCol + '">体重(kg)</text>';
+    svg += '<text x="6" y="14" text-anchor="start" font-size="10.5" font-weight="800" fill="' + hCol + '">身長(cm)</text>';
+    svg += '<text x="' + (W - 6) + '" y="14" text-anchor="end" font-size="10.5" font-weight="800" fill="' + wCol + '">体重(kg)</text>';
 
     for (var ti = 0; ti <= 5; ti++) {
       var gy = padT + cH - (cH * ti) / 5;
@@ -2647,14 +2649,14 @@
       for (var dTick = 0; dTick <= 30; dTick += 5) {
         var tx = xM(dTick / 30.4375);
         svg += '<line x1="' + tx.toFixed(1) + '" y1="' + padT + '" x2="' + tx.toFixed(1) + '" y2="' + (padT + cH) + '" stroke="' + gridColor + '" stroke-width="1"/>';
-        svg += '<text x="' + tx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + textColor + '">生後' + dTick + '日</text>';
+        svg += '<text x="' + tx.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + textColor + '">生後' + dTick + '日</text>';
       }
     } else {
       var stepM = maxM <= 6 ? 1 : 2;
       for (var m = 0; m <= maxM; m += stepM) {
         var mx = xM(m);
         svg += '<line x1="' + mx.toFixed(1) + '" y1="' + padT + '" x2="' + mx.toFixed(1) + '" y2="' + (padT + cH) + '" stroke="' + gridColor + '" stroke-width="1"/>';
-        svg += '<text x="' + mx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + textColor + '">' + m + 'ヶ月</text>';
+        svg += '<text x="' + mx.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + textColor + '">' + m + 'ヶ月</text>';
       }
     }
 
@@ -2674,6 +2676,27 @@
     svg += '<polyline fill="none" stroke="' + wCol + '" stroke-width="1.3" stroke-dasharray="4,4" opacity="0.6" points="' + wMid.join(' ') + '"/>';
 
     var hPts = (DATA.growth.heights || []).filter(function(p) { return p.dayAge != null && p.dayAge >= 0 && (p.dayAge / 30.4375) <= maxM + 0.05; });
+    var wPts = (DATA.growth.weights || []).filter(function(p) { return p.dayAge != null && p.dayAge >= 0 && (p.dayAge / 30.4375) <= maxM + 0.05; });
+
+    var dateMarkers = [];
+    var seenDate = {};
+    hPts.concat(wPts).forEach(function(p) {
+      var dk = fmtMD(p.ms);
+      if (!seenDate[dk]) {
+        seenDate[dk] = true;
+        dateMarkers.push({ x: xM(Math.min(maxM, p.dayAge / 30.4375)), label: dk });
+      }
+    });
+    dateMarkers.sort(function(a, b) { return a.x - b.x; });
+    var lastDateX = -999;
+    dateMarkers.forEach(function(dm) {
+      svg += '<line x1="' + dm.x.toFixed(1) + '" y1="' + padT + '" x2="' + dm.x.toFixed(1) + '" y2="' + (padT + cH + 3) + '" stroke="' + guideColor + '" stroke-width="1" stroke-dasharray="2,3"/>';
+      if (dm.x - lastDateX >= 34) {
+        svg += '<text x="' + dm.x.toFixed(1) + '" y="' + (padT + cH + 14) + '" text-anchor="middle" font-size="10" font-weight="800" fill="' + (dark ? '#e2e8f0' : '#334155') + '">' + dm.label + '</text>';
+        lastDateX = dm.x;
+      }
+    });
+
     if (hPts.length) {
       var hpStr = hPts.map(function(p) { return xM(Math.min(maxM, p.dayAge / 30.4375)).toFixed(1) + ',' + yH(p.cm).toFixed(1); }).join(' ');
       if (hPts.length >= 2) {
@@ -2683,15 +2706,16 @@
       hPts.forEach(function(p, idx) {
         var cx = xM(Math.min(maxM, p.dayAge / 30.4375));
         var cy = yH(p.cm);
-        svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.8" fill="' + hCol + '" stroke="' + (dark ? '#181c22' : '#ffffff') + '" stroke-width="1.8"/>';
-        var flip = (cx - lastLblX < 68) && (idx % 2 === 1);
-        var ly = flip ? (cy + 16) : (cy - 10);
-        lastLblX = cx;
-        svg += '<text x="' + cx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + hCol + '">' + fmtMD(p.ms) + ' ' + p.cm.toFixed(1) + 'cm</text>';
+        svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.6" fill="' + hCol + '" stroke="' + (dark ? '#181c22' : '#ffffff') + '" stroke-width="1.8"/>';
+        var close = (cx - lastLblX < 36);
+        var ly = (close && idx % 2 === 1) ? (cy + 16) : (cy - 9);
+        if (!close || idx === hPts.length - 1 || idx % 2 === 1) {
+          svg += '<text x="' + cx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + hCol + '">' + p.cm.toFixed(1) + '</text>';
+          lastLblX = cx;
+        }
       });
     }
 
-    var wPts = (DATA.growth.weights || []).filter(function(p) { return p.dayAge != null && p.dayAge >= 0 && (p.dayAge / 30.4375) <= maxM + 0.05; });
     if (wPts.length) {
       var wpStr = wPts.map(function(p) { return xM(Math.min(maxM, p.dayAge / 30.4375)).toFixed(1) + ',' + yW(p.kg).toFixed(1); }).join(' ');
       if (wPts.length >= 2) {
@@ -2701,11 +2725,13 @@
       wPts.forEach(function(p, idx) {
         var cx = xM(Math.min(maxM, p.dayAge / 30.4375));
         var cy = yW(p.kg);
-        svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.8" fill="' + wCol + '" stroke="' + (dark ? '#181c22' : '#ffffff') + '" stroke-width="1.8"/>';
-        var flip = (cx - lastWLblX < 68) && (idx % 2 === 1);
-        var ly = flip ? (cy - 10) : (cy + 16);
-        lastWLblX = cx;
-        svg += '<text x="' + cx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + wCol + '">' + fmtMD(p.ms) + ' ' + p.kg.toFixed(2) + 'kg</text>';
+        svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.6" fill="' + wCol + '" stroke="' + (dark ? '#181c22' : '#ffffff') + '" stroke-width="1.8"/>';
+        var close = (cx - lastWLblX < 36);
+        var ly = (close && idx % 2 === 1) ? (cy - 9) : (cy + 16);
+        if (!close || idx === wPts.length - 1 || idx % 2 === 1) {
+          svg += '<text x="' + cx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + wCol + '">' + p.kg.toFixed(2) + '</text>';
+          lastWLblX = cx;
+        }
       });
     }
 
