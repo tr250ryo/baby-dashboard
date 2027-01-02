@@ -507,7 +507,7 @@
       <div class="sync-status" id="syncPill"><span class="spinner"></span><span>読み込み中</span></div>
       <button class="icon-btn" id="btnDark" title="ダークモード">🌙</button>
       <button class="icon-btn" id="btnSettings" title="設定">⚙️</button>
-      <span class="ver-tag">v20</span>
+      <span class="ver-tag">v21</span>
     </div>
   </header>
 
@@ -766,7 +766,7 @@
   var GAS_PW = '';
   var DATA = null;
   var WEATHER = null;
-  var APP_VERSION = 'v20';
+  var APP_VERSION = 'v21';
   var TIMERS_STARTED = false;
   var GROWTH_MODE = 'weight';
   var GROWTH_MONTHS = 3;
@@ -928,7 +928,7 @@
     renderAllCharts();
   });
 
-  document.getElementById('btnSync').addEventListener('click', function() { loadData(true); });
+  document.getElementById('btnSync').addEventListener('click', function() { loadData(true); loadWeather(); });
 
   function postApi(body, cb) {
     body.pw = GAS_PW;
@@ -961,7 +961,7 @@
 
   function loadWeather() {
     var url = 'https://api.open-meteo.com/v1/forecast?latitude=35.86&longitude=139.97&current=temperature_2m&hourly=temperature_2m,weather_code&past_hours=12&forecast_hours=12&daily=weather_code&timezone=Asia%2FTokyo&forecast_days=2';
-    fetch(url).then(function(r) { return r.json(); }).then(function(j) {
+    fetch(url, { cache: 'no-store' }).then(function(r) { return r.json(); }).then(function(j) {
       var hourly = [];
       if (j.hourly && j.hourly.time) {
         for (var i = 0; i < j.hourly.time.length; i++) {
@@ -975,6 +975,7 @@
       var dCodes = (j.daily && j.daily.weather_code) ? j.daily.weather_code : [];
       WEATHER = {
         currentTemp: j.current ? j.current.temperature_2m : null,
+        fetchedAt: Date.now(),
         hourly: hourly,
         todayIcon: dCodes.length > 0 ? wIcon(dCodes[0]) : '--',
         tomIcon: dCodes.length > 1 ? wIcon(dCodes[1]) : '--'
@@ -1442,15 +1443,28 @@
     }
     svg += '</g>';
 
-    if (WEATHER && WEATHER.currentTemp != null) {
-      var outNowY = yTemp(WEATHER.currentTemp);
+    var outNowTemp = null;
+    if (WEATHER && WEATHER.currentTemp != null && WEATHER.fetchedAt && (nowMs - WEATHER.fetchedAt) <= 25 * 60000) {
+      outNowTemp = WEATHER.currentTemp;
+    } else if (outPts.length >= 2) {
+      for (var ii = 0; ii < outPts.length - 1; ii++) {
+        if (outPts[ii].ms <= nowMs && outPts[ii + 1].ms >= nowMs) {
+          var frac = (nowMs - outPts[ii].ms) / Math.max(1, outPts[ii + 1].ms - outPts[ii].ms);
+          outNowTemp = outPts[ii].temp + (outPts[ii + 1].temp - outPts[ii].temp) * frac;
+          break;
+        }
+      }
+    }
+    if (outNowTemp == null && WEATHER && WEATHER.currentTemp != null) outNowTemp = WEATHER.currentTemp;
+    if (outNowTemp != null) {
+      var outNowY = yTemp(outNowTemp);
       svg += '<circle cx="' + nowX.toFixed(1) + '" cy="' + outNowY.toFixed(1) + '" r="3.5" fill="' + outColor + '"/>';
       var tagBg = dark ? '#28313d' : '#ffffff';
       var tagTx = dark ? '#e2e8f0' : '#334155';
       var tagY = Math.max(padT + 2, Math.min(padT + cH - 22, outNowY - 11));
       var tagStroke = dark ? 'rgba(251,146,60,0.45)' : 'rgba(217,102,58,0.45)';
       svg += '<rect x="' + (nowX + 6).toFixed(1) + '" y="' + tagY.toFixed(1) + '" width="82" height="21" rx="7" fill="' + tagBg + '" stroke="' + tagStroke + '" stroke-width="1.2"/>';
-      svg += '<text x="' + (nowX + 47).toFixed(1) + '" y="' + (tagY + 14).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + tagTx + '">外🌡️ ' + WEATHER.currentTemp.toFixed(1) + '℃</text>';
+      svg += '<text x="' + (nowX + 47).toFixed(1) + '" y="' + (tagY + 14).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + tagTx + '">外🌡️ ' + outNowTemp.toFixed(1) + '℃</text>';
     }
 
     svg += '</svg>';
@@ -3230,7 +3244,7 @@
       .catch(function() {});
   }
       setInterval(function() { loadData(false); checkAppUpdate(); }, 3 * 60 * 1000);
-      setInterval(loadWeather, 30 * 60 * 1000);
+      setInterval(loadWeather, 15 * 60 * 1000);
       loadWeather();
     }
     loadData(false);
