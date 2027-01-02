@@ -98,8 +98,9 @@
   .err-text { color: var(--over); font-size: 14px; font-weight: 700; margin-top: 8px; }
 
   .app {
+    position: fixed; top: 0; left: 0; right: 0;
     display: flex; flex-direction: column;
-    width: 100%; height: 100dvh; overflow: hidden;
+    width: 100%; height: var(--app-h, 100%); overflow: hidden;
     padding: 6px 13px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 6px;
   }
 
@@ -507,7 +508,7 @@
       <div class="sync-status" id="syncPill"><span class="spinner"></span><span>読み込み中</span></div>
       <button class="icon-btn" id="btnDark" title="ダークモード">🌙</button>
       <button class="icon-btn" id="btnSettings" title="設定">⚙️</button>
-      <span class="ver-tag">v21</span>
+      <span class="ver-tag">v22</span>
     </div>
   </header>
 
@@ -766,7 +767,7 @@
   var GAS_PW = '';
   var DATA = null;
   var WEATHER = null;
-  var APP_VERSION = 'v21';
+  var APP_VERSION = 'v22';
   var TIMERS_STARTED = false;
   var GROWTH_MODE = 'weight';
   var GROWTH_MONTHS = 3;
@@ -3243,12 +3244,41 @@
       })
       .catch(function() {});
   }
-      setInterval(function() { loadData(false); checkAppUpdate(); }, 3 * 60 * 1000);
+      setInterval(function() { syncViewportHeight(); loadData(false); checkAppUpdate(); }, 3 * 60 * 1000);
       setInterval(loadWeather, 15 * 60 * 1000);
       loadWeather();
     }
+    syncViewportHeight();
     loadData(false);
   }
+
+  function syncViewportHeight() {
+    var ae = document.activeElement;
+    if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) return;
+    var vv = window.visualViewport;
+    var candidates = [];
+    if (window.innerHeight && window.innerHeight > 200) candidates.push(window.innerHeight);
+    if (document.documentElement && document.documentElement.clientHeight && document.documentElement.clientHeight > 200) {
+      candidates.push(document.documentElement.clientHeight);
+    }
+    if (vv && vv.height && vv.height > 200) candidates.push(vv.height);
+    if (candidates.length) {
+      var h = Math.floor(Math.min.apply(null, candidates));
+      document.documentElement.style.setProperty('--app-h', h + 'px');
+    }
+    if (window.scrollY || window.scrollX) window.scrollTo(0, 0);
+  }
+  syncViewportHeight();
+  window.addEventListener('resize', syncViewportHeight);
+  window.addEventListener('pageshow', function() { syncViewportHeight(); setTimeout(syncViewportHeight, 200); });
+  window.addEventListener('orientationchange', function() { setTimeout(syncViewportHeight, 150); setTimeout(syncViewportHeight, 500); });
+  document.addEventListener('visibilitychange', function() { if (!document.hidden) { syncViewportHeight(); setTimeout(syncViewportHeight, 250); } });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncViewportHeight);
+  }
+  setTimeout(syncViewportHeight, 150);
+  setTimeout(syncViewportHeight, 600);
+  setTimeout(syncViewportHeight, 1500);
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(function() {});
